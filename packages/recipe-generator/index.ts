@@ -1,0 +1,262 @@
+import type { Item, PlanRequest } from '../domain/index.js'
+import type { GraphResult, ActionDetail, Resource } from '../crafting-engine/types.js'
+import { choose, remainingAfter, type Strategy } from '../optimization-engine/index.js'
+
+export type Row = Resource & {
+  expected: number
+  extra: number
+  initial: number
+  conditional: boolean
+  stepIds: string[]
+  additional: number | null
+}
+export type Branch = {
+  id: string
+  label: string
+  p: number
+  additional: number
+  to: string
+  after: Item | null
+  complete: boolean
+  nextStepId: string | null
+  decision: 'success' | 'continue' | 'restart' | 'recover' | 'stop'
+}
+export type Step = Omit<ActionDetail, 'id' | 'labels'> & {
+  id: string
+  actionId: string
+  stateId: string
+  before: Item | null
+  cost: number | null
+  outcomes: Branch[]
+}
+export type Recipe = {
+  id: string
+  patch: string
+  objective: PlanRequest['objective']
+  priced: boolean
+  steps: Step[]
+  shopping: Row[]
+  optionalHits: number
+  optionalTotal: number
+  knownMinimum: number
+  initial: Item | null
+  start: string
+  budget: number
+  economicCost: number | null
+  conditionalCost: number | null
+  metrics: Pick<
+    Strategy,
+    | 'expectedCost'
+    | 'spentToSuccess'
+    | 'probability'
+    | 'effectiveBudget'
+    | 'curve'
+    | 'stdDev'
+    | 'percentiles'
+    | 'optimal'
+  > | null
+  policy: Pick<Strategy, 'objective' | 'policy' | 'budgetPolicy' | 'budgetScale' | 'effectiveBudget'>
+}
+
+function select(recipe: Recipe, state: string, budget: number) {
+  const id = choose(recipe.policy, state, budget)
+  return recipe.steps.find((s) => s.stateId === state && s.actionId === id)
+}
+export function advance(recipe: Recipe, stepId: string, outcomeId: string, budget = recipe.budget) {
+  if (!recipe.priced && recipe.objective === 'chance')
+    throw new Error('Preencha os preços antes de executar um plano com orçamento limitado.')
+  return project(recipe, stepId, outcomeId, budget)
+}
+function project(recipe: Recipe, stepId: string, outcomeId: string, budget = recipe.budget) {
+  const step = recipe.steps.find((s) => s.id === stepId)
+  const outcome = step?.outcomes.find((o) => o.id === outcomeId)
+  if (!step || !outcome) throw new Error('Etapa ou resultado inválido.')
+  if (!Number.isFinite(budget) || budget < 0 || select(recipe, step.stateId, budget)?.id !== stepId)
+    throw new Error('O saldo alterou a decisão. Recalcule o plano a partir deste item.')
+  const balance = remainingAfter(recipe.policy, budget, step.cost ?? 0, outcome.additional)
+  const next = outcome.complete ? undefined : select(recipe, outcome.to, balance)
+  const decision = outcome.complete
+    ? 'success'
+    : !next
+      ? 'stop'
+      : outcome.to === recipe.start
+        ? 'restart'
+        : !outcome.after || Number(next.id) <= Number(stepId)
+          ? 'recover'
+          : 'continue'
+  return {
+    item: outcome.after,
+    remaining: balance,
+    cost: step.cost === null ? null : step.cost + outcome.additional,
+    nextStepId: next?.id ?? null,
+    decision,
+  } as const
+}
+
+/** A política decide a continuação com o saldo observado. As referências visíveis usam a primeira visita. */
+export function recipeFrom(
+  result: GraphResult,
+  plan: Strategy,
+  request: PlanRequest,
+  patch: string,
+  priced: boolean,
+): Recipe {
+  const graph = priced ? result.graph : result.unpricedGraph
+  const {
+    objective,
+    policy,
+    budgetPolicy,
+    budgetScale,
+    effectiveBudget,
+    expectedCost,
+    spentToSuccess,
+    probability,
+    curve,
+    stdDev,
+    percentiles,
+    optimal,
+  } = plan
+  const recipe: Recipe = {
+    id: crypto.randomUUID(),
+    patch,
+    objective: request.objective,
+    priced,
+    steps: [],
+    shopping: [],
+    optionalHits: 0,
+    optionalTotal: 0,
+    knownMinimum: 0,
+    initial: result.states[graph.start] ?? null,
+    start: graph.start,
+    budget: request.budget,
+    economicCost: priced ? expectedCost : null,
+    conditionalCost: priced ? 0 : null,
+    policy: { objective, policy, budgetPolicy, budgetScale, effectiveBudget },
+    metrics: priced
+      ? {
+          expectedCost,
+          spentToSuccess,
+          probability,
+          effectiveBudget,
+          curve,
+          stdDev,
+          percentiles,
+          optimal,
+        }
+      : null,
+  }
+  const entries = new Map<string, Row>()
+  const pending = [
+    { state: graph.start, budget: objective === 'chance' ? effectiveBudget : request.budget },
+  ]
+  const seen = new Set<string>()
+  const balances = new Map<string, number>()
+  let certain = true
+  let i = 0
+  for (let pass = 0; pass < 2; pass++) {
+    for (; i < pending.length; i++) {
+      const { state, budget } = pending[i]!
+      const actionId = choose(plan, state, budget)
+      if (actionId == null) continue
+      const visit = JSON.stringify([state, actionId])
+      if (seen.has(visit)) continue
+      seen.add(visit)
+      const action = graph.states[state]!.actions.find((a) => a.id === actionId)
+      const detail = result.details[state]?.[actionId]
+      if (!detail || !action) throw new Error('A política perdeu a referência à ação original.')
+      const id = String(recipe.steps.length + 1)
+      balances.set(id, budget)
+      const { id: _, labels, ...content } = detail
+      const known = detail.resources.every((r) => r.price != null || r.owned >= r.quantity)
+      const cost = priced
+        ? action.cost
+        : known
+          ? detail.resources.reduce((s, r) => s + Math.max(0, r.quantity - r.owned) * (r.price ?? 0), 0)
+          : null
+      const step: Step = {
+        ...content,
+        id,
+        actionId,
+        stateId: state,
+        before: result.states[state] ?? null,
+        cost,
+        outcomes: [],
+      }
+      recipe.steps.push(step)
+      const visits = plan.usageByAction[state]?.[actionId] ?? 0
+      for (const r of detail.resources) {
+        const row = entries.get(r.id) ?? {
+          ...r,
+          quantity: 0,
+          owned: 0,
+          expected: 0,
+          extra: 0,
+          initial: 0,
+          conditional: !certain,
+          additional: 0,
+          stepIds: [],
+        }
+        row.quantity += r.quantity
+        row.owned += r.owned
+        row.expected += visits * r.quantity
+        if (certain) row.initial += Math.max(0, r.quantity - r.owned)
+        row.stepIds.push(id)
+        const missing = Math.max(0, r.quantity - r.owned)
+        row.extra += visits * missing
+        if (visits > 0 && r.price === null) recipe.economicCost = null
+        else if (recipe.economicCost !== null) recipe.economicCost += visits * r.owned * (r.price ?? 0)
+        if (row.additional !== null && visits * missing > 0)
+          row.additional = r.price === null ? null : row.additional + visits * missing * r.price
+        entries.set(r.id, row)
+      }
+      if (action.outcomes.length > 1) certain = false
+      action.outcomes.forEach((edge, j) => {
+        if (!edge.p) return
+        if (recipe.conditionalCost !== null) recipe.conditionalCost += visits * edge.p * (edge.cost ?? 0)
+        const complete = !!graph.states[edge.to]?.goal
+        step.outcomes.push({
+          id: String(j),
+          label: labels[j]!,
+          p: edge.p,
+          additional: priced ? (edge.cost ?? 0) : 0,
+          to: edge.to,
+          after: result.states[edge.to] ?? null,
+          complete,
+          nextStepId: null,
+          decision: 'stop',
+        })
+        if (!complete)
+          pending.push({
+            state: edge.to,
+            budget: remainingAfter(plan, budget, cost ?? 0, priced ? edge.cost : 0),
+          })
+      })
+    }
+    // Uma revisita com menos saldo pode exigir outra ação mesmo no mesmo estado.
+    if (!pass && objective === 'chance') {
+      for (const [s, byAction] of Object.entries(plan.usageByAction))
+        for (const [act, n] of Object.entries(byAction)) {
+          if (!n || seen.has(JSON.stringify([s, act]))) continue
+          const point = budgetPolicy[s]?.find((p) => p.action === act)
+          if (point) pending.push({ state: s, budget: point.from })
+        }
+    }
+  }
+  for (const step of recipe.steps)
+    for (const o of step.outcomes) {
+      const { decision, nextStepId } = project(recipe, step.id, o.id, balances.get(step.id))
+      o.decision = decision
+      o.nextStepId = nextStepId
+    }
+  recipe.shopping = [...entries.values()].map((row) => ({
+    ...row,
+    owned: Math.min(row.owned, request.owned[row.id] ?? row.owned),
+    extra: Math.max(0, row.extra - row.initial),
+  }))
+  // Limite inferior dos insumos necessários até a primeira bifurcação, sem estimar os desconhecidos.
+  recipe.knownMinimum = recipe.shopping.reduce(
+    (n, r) => (r.price === null ? n : n + r.price * r.initial),
+    0,
+  )
+  return recipe
+}

@@ -1,0 +1,44 @@
+# Desecration e Well of Souls
+
+Verificação de 14/12/2026 para [1.0.0 Hotfix 9, Conquerors of Wraeclast](../GAME_VERSION.md). A recomendação é admitir a meta isolada **“possui um afixo Desecrated ainda oculto”** em um Rare elegível. Uma aplicação válida do material acrescenta a linha oculta. A revelação seguinte é opcional para esse alvo. Nenhum peso de geração é necessário para atestar a existência da linha.
+
+## Evidência para a decisão
+
+| Fato                                                                    | Evidência atual                                                                                                                                                                                                                       | Alcance                                                                                                                                                  |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linhas Desecrated estão ativas e não podem ser fraturadas               | [GGG, versão 1.0.0](https://pathofexile2.com/community/post/683/comment/1453), mudanças em Foci, Wands, Jewels e Fracturing Orbs                                                                                                      | A GGG alterou opções e restrições. Não há tabela oficial de probabilidades nesse anúncio.                                                                |
+| Uso direto do material em Rare                                          | [RePoE, build 1.0.0.2.8](https://repoe-fork.github.io/poe2/base_items.min.json), [PoE2DB](https://poe2db.tw/us/Desecrated_Modifiers), [IDs com trocas na liga](../../scripts/research/exchange-evidence.json)                         | As instruções dos quatro Preserved abaixo correspondem às classes de entrada e os IDs foram observados no snapshot 458932.                               |
+| A linha começa oculta, ocupa uma posição e impede outra aplicação comum | [Desecrated modifier, revisão 138150](https://www.poe2wiki.net/index.php?title=Desecrated_modifier&oldid=138150) e [Abyss, revisão 138325](https://www.poe2wiki.net/index.php?title=Abyss&oldid=138325), ambas editadas em 11/12/2026 | O ícone e uma linha de símbolos verdes identificam a ocorrência. Item cheio também perde uma linha aleatória. Os dois artigos compartilham a mesma wiki. |
+| Revelar exige acesso à área                                             | [The Well of Souls](https://poe2db.tw/us/The_Well_of_Souls), missão AbyssTutorial em Lightless Passage, Ato 2, área Abyss_Hub                                                                                                         | A etapa de missão libera a revelação. Kulemak’s Invitation está ligada ao encontro de chefe.                                                             |
+| É possível escolher uma das três linhas oferecidas                      | [Descrição de Desecrated modifier](https://www.poe2wiki.net/index.php?title=Desecrated_modifier&oldid=138150) e [Abyss no PoE2DB](https://poe2db.tw/us/Abyss)                                                                         | O lado está definido quando a linha é adicionada. As ofertas correspondem a esse lado. Pode haver linhas exclusivas.                                     |
+| Uma renovação opcional das ofertas                                      | [Omen of Abyssal Echoes](https://poe2db.tw/us/Omen_of_Abyssal_Echoes) e `Metadata/Items/Currency/OmenOnAbyssRerollOptions` no RePoE                                                                                                   | Ativar antes de revelar. É consumido ao disparar. Não inferir seis sorteios independentes.                                                               |
+
+## Entrada e saída para o alvo isolado
+
+O recorte abaixo é conservador. Restringe a implantação à transformação simples comprovada. Uma exclusão deste recorte não implica impossibilidade geral no jogo.
+
+| Classe de entrada Rare | Uma unidade por aplicação                                         | ID em `data/reference/actions.json`        |
+| ---------------------- | ----------------------------------------------------------------- | ------------------------------------------ |
+| Weapon ou Quiver       | [Preserved Jawbone](https://poe2db.tw/us/Preserved_Jawbone)       | `use.Currency/AbyssalBenchTicketWeapon`    |
+| Armour                 | [Preserved Rib](https://poe2db.tw/us/Preserved_Rib)               | `use.Currency/AbyssalBenchTicketArmour`    |
+| Amulet, Ring ou Belt   | [Preserved Collarbone](https://poe2db.tw/us/Preserved_Collarbone) | `use.Currency/AbyssalBenchTicketJewellery` |
+| Jewel                  | [Preserved Cranium](https://poe2db.tw/us/Preserved_Cranium)       | `use.Currency/AbyssalBenchTicketJewel`     |
+
+1. Partir de um Rare comum identificado, modificável, sem espelhamento, corrupção, santificação ou prévia ativa. Confirmar ausência de linha Desecrated revelada ou oculta e de Omens que afetem a próxima ação. Se a informação não estiver presente na importação, pedir confirmação antes do gasto.
+2. Exigir classe, base e capacidade efetiva conhecidas, com pelo menos uma vaga de cada lado, sem linha protegida, afixo de estado desconhecido ou Mark of the Abyssal Lord. O [PoE2DB](https://poe2db.tw/us/Desecrated_Modifiers) registra que a marca de Essence of the Abyss é substituída por uma linha oculta de tier superior mesmo quando há espaço. Essa restrição evita simular qual linha seria removida e qual lado seria ocupado. Bloquear peças com regras especiais não resolvidas.
+3. Consumir uma unidade do material compatível. No inventário, usar o botão direito no material e o esquerdo na peça. Conferir o ícone e a linha oculta. Encerrar a receita deste alvo nesse ponto.
+4. Para o domínio, representar o estágio por `none`, `hidden`, `offered` ou `revealed`. Manter estado ausente como desconhecido se a entrada não comprovar ausência. Ao passar a `hidden`, preservar os afixos anteriores e registrar **uma** posição ocupada sem escolher prefixo ou sufixo. Se a contagem usar `unknownAffixes`, evitar computar essa mesma linha outra vez. Não permitir conclusão simultânea de objetivos de vaga exata, tier, valor numérico, grupo ou resultado específico de revelação.
+
+A descrição de [Gnawed e Ancient](https://poe2db.tw/us/Desecrated_Modifiers) diferencia o ilvl máximo 64 de Gnawed e o nível mínimo de modificador 40 de Ancient. Manter a restrição da variante ao ampliar as alternativas. Altered Collarbone tem efeito adicional. Preserved Vertebrae permanece sem comprovação de obtenção na liga.
+
+## Decisão posterior e custo
+
+A revelação é uma observação em `well.reveal`. Na interface do Well, registrar as três opções reais. Uma vez conhecidas, escolher uma delas constitui uma decisão do jogador. Aplicar **somente a opção escolhida** à vaga já ocupada e registrar o resultado revelado, inclusive o grupo, o lado e o valor efetivamente observado. A origem Desecrated permanece. O item continua inelegível para a segunda aplicação comum. Caso Echoes esteja ativo e o jogador opte pela renovação, ler o novo conjunto e considerar apenas as alternativas agora exibidas.
+
+O preço de uma aplicação simples é o custo de aquisição do material adequado, descontado o estoque disponível. A aquisição da peça deve ser contabilizada separadamente. Nenhuma das fontes atuais consultadas explicita uma tarifa de ouro ou um segundo consumível obrigatório pelo ato de revelar. **O custo adicional da revelação permanece desconhecido.** O valor marcado Currency Exchange em páginas de itens é associado à troca. Não deve ser atribuído ao Well. Cobrar o Omen apenas conforme seu uso e gatilho. Nenhum orçamento até um modificador específico pode ser inferido sem custos e distribuições validados.
+
+## Verificações de aceitação propostas
+
+- Rare comum com vagas dos dois lados e um Preserved compatível gera uma única linha oculta. O objetivo de existência termina com uma unidade gasta e sem operação de revelação obrigatória.
+- Material incompatível, entrada cheia, lado cheio sem modelo específico, estado desconhecido ou uma linha Desecrated já existente bloqueiam essa projeção simples. O jogo permite casos adicionais com perda aleatória ou efeitos especiais.
+- Três alternativas observadas oferecem três escolhas. Nenhuma recebe probabilidade de um terço. A renovação autorizada substitui a oferta uma única vez. O custo da revelação exige verificação própria.

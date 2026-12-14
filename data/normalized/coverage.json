@@ -1,0 +1,916 @@
+{
+  "patch": "1.0.0 Hotfix 9",
+  "incomplete": true,
+  "bases": 2829,
+  "classes": 56,
+  "modifiers": 1100,
+  "tiers": 2382,
+  "unknownWeights": 2382,
+  "actions": 865,
+  "pairs": {
+    "unknown": 43036,
+    "conditional": 4844,
+    "excluded": 560
+  },
+  "byClass": {
+    "Active Skill Gem": {
+      "unknown": 803,
+      "excluded": 10,
+      "conditional": 52,
+      "verified": 44
+    },
+    "Amulet": {
+      "unknown": 746,
+      "conditional": 109,
+      "verified": 63,
+      "excluded": 10
+    },
+    "AssassinCoin": {
+      "unknown": 854,
+      "conditional": 1,
+      "excluded": 10
+    },
+    "AtlasCurrency": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "Belt": {
+      "unknown": 766,
+      "conditional": 89,
+      "excluded": 10,
+      "verified": 46
+    },
+    "Body Armour": {
+      "unknown": 672,
+      "conditional": 183,
+      "excluded": 10,
+      "verified": 136
+    },
+    "Boots": {
+      "unknown": 666,
+      "conditional": 189,
+      "excluded": 10,
+      "verified": 144
+    },
+    "Bow": {
+      "unknown": 657,
+      "conditional": 198,
+      "excluded": 10,
+      "verified": 144
+    },
+    "Breachstone": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "BrequelFruit": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "Buckler": {
+      "unknown": 699,
+      "conditional": 156,
+      "excluded": 10,
+      "verified": 115
+    },
+    "CrestShield": {
+      "unknown": 694,
+      "conditional": 161,
+      "excluded": 10,
+      "verified": 118
+    },
+    "Crossbow": {
+      "unknown": 659,
+      "conditional": 196,
+      "excluded": 10,
+      "verified": 142
+    },
+    "Dagger": {
+      "unknown": 662,
+      "conditional": 193,
+      "excluded": 10,
+      "verified": 140
+    },
+    "Expedition2Logbooks": {
+      "unknown": 851,
+      "excluded": 10,
+      "conditional": 4,
+      "verified": 4
+    },
+    "Focus": {
+      "unknown": 688,
+      "conditional": 167,
+      "excluded": 10,
+      "verified": 122
+    },
+    "Gloves": {
+      "unknown": 656,
+      "conditional": 199,
+      "excluded": 10,
+      "verified": 149
+    },
+    "Helmet": {
+      "unknown": 660,
+      "conditional": 195,
+      "excluded": 10,
+      "verified": 150
+    },
+    "IncubatorStackable": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "IncursionArm": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "IncursionLeg": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "ItemisedSanctum": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "Jewel": {
+      "unknown": 773,
+      "conditional": 82,
+      "excluded": 10,
+      "verified": 26
+    },
+    "LifeFlask": {
+      "unknown": 840,
+      "excluded": 10,
+      "conditional": 15,
+      "verified": 13
+    },
+    "ManaFlask": {
+      "unknown": 840,
+      "excluded": 10,
+      "conditional": 15,
+      "verified": 13
+    },
+    "Map": {
+      "unknown": 810,
+      "conditional": 45,
+      "verified": 25,
+      "excluded": 10
+    },
+    "MapFragment": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "Meta Skill Gem": {
+      "unknown": 803,
+      "excluded": 10,
+      "conditional": 52,
+      "verified": 24
+    },
+    "Omen": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "One Hand Mace": {
+      "unknown": 659,
+      "conditional": 196,
+      "excluded": 10,
+      "verified": 142
+    },
+    "One Hand Sword": {
+      "unknown": 662,
+      "conditional": 193,
+      "excluded": 10,
+      "verified": 140
+    },
+    "PinnacleKeyStackable": {
+      "unknown": 854,
+      "conditional": 1,
+      "verified": 1,
+      "excluded": 10
+    },
+    "Quiver": {
+      "unknown": 790,
+      "conditional": 65,
+      "excluded": 10,
+      "verified": 27
+    },
+    "Relic": {
+      "unknown": 841,
+      "conditional": 14,
+      "excluded": 10,
+      "verified": 11
+    },
+    "Ring": {
+      "unknown": 749,
+      "conditional": 106,
+      "excluded": 10,
+      "verified": 61
+    },
+    "Sceptre": {
+      "unknown": 717,
+      "conditional": 138,
+      "excluded": 10,
+      "verified": 89
+    },
+    "SoulCore": {
+      "unknown": 824,
+      "conditional": 31,
+      "verified": 29,
+      "excluded": 10
+    },
+    "Spear": {
+      "unknown": 659,
+      "conditional": 196,
+      "excluded": 10,
+      "verified": 142
+    },
+    "StackableCurrency": {
+      "unknown": 800,
+      "conditional": 55,
+      "verified": 53,
+      "excluded": 10
+    },
+    "Staff": {
+      "unknown": 693,
+      "conditional": 162,
+      "excluded": 10,
+      "verified": 110
+    },
+    "Support Skill Gem": {
+      "unknown": 849,
+      "excluded": 10,
+      "conditional": 6,
+      "verified": 6
+    },
+    "Talisman": {
+      "unknown": 660,
+      "conditional": 195,
+      "excluded": 10,
+      "verified": 141
+    },
+    "Targe": {
+      "unknown": 693,
+      "conditional": 162,
+      "excluded": 10,
+      "verified": 119
+    },
+    "TowerAugmentation": {
+      "unknown": 841,
+      "excluded": 10,
+      "conditional": 14,
+      "verified": 7
+    },
+    "TowerShield": {
+      "unknown": 694,
+      "conditional": 161,
+      "excluded": 10,
+      "verified": 118
+    },
+    "TrapTool": {
+      "unknown": 769,
+      "conditional": 86,
+      "excluded": 10,
+      "verified": 41
+    },
+    "Two Hand Mace": {
+      "unknown": 660,
+      "conditional": 195,
+      "excluded": 10,
+      "verified": 141
+    },
+    "Two Hand Sword": {
+      "unknown": 662,
+      "conditional": 193,
+      "excluded": 10,
+      "verified": 140
+    },
+    "UltimatumKey": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "UncutReservationGemStackable": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "UncutSkillGemStackable": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "UncutSupportGemStackable": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "UtilityFlask": {
+      "unknown": 841,
+      "excluded": 10,
+      "conditional": 14,
+      "verified": 12
+    },
+    "VaultKey": {
+      "unknown": 855,
+      "excluded": 10
+    },
+    "Wand": {
+      "unknown": 691,
+      "conditional": 164,
+      "excluded": 10,
+      "verified": 112
+    },
+    "Warstaff": {
+      "unknown": 659,
+      "conditional": 196,
+      "excluded": 10,
+      "verified": 142
+    }
+  },
+  "byFamily": {
+    "access": {
+      "unknown": 1008
+    },
+    "encounter": {
+      "unknown": 391,
+      "conditional": 1
+    },
+    "acquisition": {
+      "unknown": 215,
+      "conditional": 65,
+      "verified": 38
+    },
+    "reforge": {
+      "unknown": 5423,
+      "conditional": 121,
+      "verified": 89
+    },
+    "combine": {
+      "unknown": 498,
+      "conditional": 6,
+      "verified": 6
+    },
+    "unique-recipes": {
+      "unknown": 112
+    },
+    "castle": {
+      "unknown": 1147,
+      "conditional": 29
+    },
+    "class-specific": {
+      "unknown": 110,
+      "conditional": 2
+    },
+    "instilling": {
+      "unknown": 111,
+      "conditional": 1,
+      "verified": 1
+    },
+    "runeshaping": {
+      "unknown": 56
+    },
+    "augments": {
+      "unknown": 15741,
+      "conditional": 1899,
+      "verified": 1850,
+      "excluded": 224
+    },
+    "recombination": {
+      "excluded": 56
+    },
+    "runeforging": {
+      "unknown": 864,
+      "conditional": 32
+    },
+    "exchange": {
+      "unknown": 784
+    },
+    "gems": {
+      "conditional": 99,
+      "verified": 65,
+      "unknown": 3541
+    },
+    "salvage": {
+      "unknown": 56
+    },
+    "temple": {
+      "unknown": 840
+    },
+    "breach": {
+      "unknown": 280
+    },
+    "desecration": {
+      "unknown": 615,
+      "conditional": 113,
+      "verified": 110
+    },
+    "augment-sockets": {
+      "unknown": 35,
+      "conditional": 21,
+      "verified": 21
+    },
+    "affixes": {
+      "unknown": 447,
+      "conditional": 561,
+      "verified": 420
+    },
+    "gem-sockets": {
+      "conditional": 6,
+      "verified": 6,
+      "unknown": 162
+    },
+    "conversion": {
+      "unknown": 116,
+      "conditional": 108,
+      "verified": 48
+    },
+    "quality": {
+      "unknown": 1671,
+      "conditional": 65,
+      "verified": 65
+    },
+    "corruption": {
+      "conditional": 93,
+      "verified": 33,
+      "unknown": 243
+    },
+    "essences": {
+      "unknown": 3947,
+      "conditional": 645,
+      "verified": 439
+    },
+    "copy": {
+      "unknown": 29,
+      "conditional": 27,
+      "verified": 27
+    },
+    "fracture": {
+      "unknown": 29,
+      "conditional": 27,
+      "verified": 27
+    },
+    "preview": {
+      "unknown": 29,
+      "conditional": 27
+    },
+    "identify": {
+      "unknown": 22,
+      "conditional": 34,
+      "verified": 34
+    },
+    "infusion": {
+      "unknown": 200,
+      "conditional": 24
+    },
+    "extraction": {
+      "unknown": 34,
+      "conditional": 22,
+      "verified": 22
+    },
+    "sacrifice": {
+      "unknown": 197,
+      "conditional": 27
+    },
+    "siphon": {
+      "unknown": 53,
+      "conditional": 3
+    },
+    "special": {
+      "unknown": 56
+    },
+    "unique": {
+      "unknown": 28,
+      "conditional": 28
+    },
+    "alloys": {
+      "unknown": 606,
+      "conditional": 122
+    },
+    "jewel-crafting": {
+      "unknown": 1430,
+      "conditional": 26
+    },
+    "auxiliary-effects": {
+      "unknown": 504
+    },
+    "omens": {
+      "unknown": 1130,
+      "conditional": 606,
+      "verified": 97,
+      "excluded": 280
+    },
+    "sagas": {
+      "unknown": 276,
+      "conditional": 4,
+      "verified": 4
+    }
+  },
+  "pairsByStage": {
+    "engine": 3432,
+    "planner": 3432,
+    "tutorial": 3432,
+    "verified": 3402
+  },
+  "families": 41,
+  "actionsByStage": {
+    "engine": 464,
+    "planner": 464,
+    "tutorial": 464,
+    "verified": 462
+  },
+  "availability": {
+    "unknown": 245,
+    "available": 610,
+    "unavailable": 10
+  },
+  "unresolvedEssenceEffects": 197,
+  "missingCases": [
+    "access.audience",
+    "access.barya",
+    "access.breach",
+    "access.breachstone",
+    "access.calamity",
+    "access.crisis",
+    "access.king",
+    "access.kulemak",
+    "access.logbook",
+    "access.origin",
+    "access.raven",
+    "access.reliquary",
+    "access.sevira",
+    "access.trial",
+    "access.triskelion",
+    "access.ultimatum",
+    "access.vault",
+    "atlas.essence",
+    "atlas.grant",
+    "atlas.rare-tablet",
+    "bench.random.catalyst",
+    "bench.random.greater",
+    "bench.random.perfect",
+    "bench.random.soul",
+    "bench.random.wombgift",
+    "bench.reroll",
+    "bench.special.FourAmulet11",
+    "bench.special.JewelDiamond",
+    "bench.special.JewelRadiusDiamond",
+    "bench.tablet",
+    "breach.mail",
+    "castle.reforge",
+    "castle.treasury",
+    "class.legacy",
+    "class.prospero",
+    "delirium.raven",
+    "expedition.inscribe",
+    "expedition.legacy",
+    "expedition.runeforge",
+    "expedition.unique",
+    "npc.buy",
+    "npc.disenchant.magic",
+    "npc.disenchant.rare",
+    "npc.disenchant.unique",
+    "npc.gamble",
+    "npc.sell",
+    "npc.split.CurrencyAddModToMagic2",
+    "npc.split.CurrencyAddModToMagic3",
+    "npc.split.CurrencyAddModToRare2",
+    "npc.split.CurrencyAddModToRare3",
+    "npc.split.CurrencyRerollRare2",
+    "npc.split.CurrencyRerollRare3",
+    "npc.split.CurrencyUpgradeMagicToRare2",
+    "npc.split.CurrencyUpgradeMagicToRare3",
+    "npc.split.CurrencyUpgradeToMagic2",
+    "npc.split.CurrencyUpgradeToMagic3",
+    "ritual.favours",
+    "salvage.destroy",
+    "temple.alchemy",
+    "temple.core",
+    "temple.corrupt",
+    "temple.exalt",
+    "temple.extract",
+    "temple.gemcorrupt",
+    "temple.gemquality",
+    "temple.limb",
+    "temple.masterwork",
+    "temple.morph",
+    "temple.quality",
+    "temple.regal",
+    "temple.second",
+    "temple.socket",
+    "temple.tablet",
+    "unique.taming",
+    "use.Brequel/FruitAmulet",
+    "use.Brequel/FruitBelt",
+    "use.Brequel/FruitBreachstone",
+    "use.Brequel/FruitCurrency",
+    "use.Brequel/FruitRing",
+    "use.Currency/AbyssalBenchTicketBreach",
+    "use.Currency/AbyssalBenchTicketWaystone",
+    "use.Currency/ConquerorsBloodmoon",
+    "use.Currency/ConquerorsReforgeArmour",
+    "use.Currency/ConquerorsReforgeArmourHigh",
+    "use.Currency/ConquerorsReforgeArmourLow",
+    "use.Currency/ConquerorsReforgeArmourModTier",
+    "use.Currency/ConquerorsReforgeEzomyte",
+    "use.Currency/ConquerorsReforgeJewel",
+    "use.Currency/ConquerorsReforgeJewellery",
+    "use.Currency/ConquerorsReforgeJewelleryHigh",
+    "use.Currency/ConquerorsReforgeJewelleryLow",
+    "use.Currency/ConquerorsReforgeJewelleryModTier",
+    "use.Currency/ConquerorsReforgeKarui",
+    "use.Currency/ConquerorsReforgeMaraketh",
+    "use.Currency/ConquerorsReforgeVampireJewel",
+    "use.Currency/ConquerorsReforgeVampireJewellery",
+    "use.Currency/ConquerorsReforgeWeapon",
+    "use.Currency/ConquerorsReforgeWeaponHigh",
+    "use.Currency/ConquerorsReforgeWeaponLow",
+    "use.Currency/ConquerorsReforgeWeaponLowQuest",
+    "use.Currency/ConquerorsReforgeWeaponModTier",
+    "use.Currency/CurrencyCorruptedEssenceAbyss",
+    "use.Currency/CurrencyCorruptedEssenceBreach",
+    "use.Currency/CurrencyCorruptedEssenceDelirium",
+    "use.Currency/CurrencyCorruptedEssenceHorror",
+    "use.Currency/CurrencyCorruptedEssenceHysteria",
+    "use.Currency/CurrencyCorruptedEssenceInsanity",
+    "use.Currency/CurrencyEssenceAttribute",
+    "use.Currency/CurrencyEssenceDefences",
+    "use.Currency/CurrencyGreaterEssenceAttribute",
+    "use.Currency/CurrencyGreaterEssenceDefences",
+    "use.Currency/CurrencyHinekorasLock",
+    "use.Currency/CurrencyIncursionCasterWeaponQuality",
+    "use.Currency/CurrencyIncursionCorruptTablet",
+    "use.Currency/CurrencyIncursionDoubleCorrupt",
+    "use.Currency/CurrencyIncursionDoubleCorruptGem",
+    "use.Currency/CurrencyIncursionJewelleryQuality",
+    "use.Currency/CurrencyIncursionMartialWeaponQuality",
+    "use.Currency/CurrencyIncursionModifySoulCore",
+    "use.Currency/CurrencyIncursionMutateCorruptionEnchantArmour",
+    "use.Currency/CurrencyIncursionMutateCorruptionEnchantJewel",
+    "use.Currency/CurrencyIncursionMutateCorruptionEnchantJewellery",
+    "use.Currency/CurrencyIncursionMutateCorruptionEnchantWeapon",
+    "use.Currency/CurrencyIncursionMutateUnique",
+    "use.Currency/CurrencyIncursionVaalIncubator",
+    "use.Currency/CurrencyIncursionWeaponOrArmourQualityHigh",
+    "use.Currency/CurrencyLesserEssenceAttack",
+    "use.Currency/CurrencyLesserEssenceAttribute",
+    "use.Currency/CurrencyLesserEssenceChaos",
+    "use.Currency/CurrencyLesserEssenceDefences",
+    "use.Currency/CurrencyLesserEssenceMana",
+    "use.Currency/CurrencyModValues",
+    "use.Currency/CurrencyPerfectEssenceAlly",
+    "use.Currency/CurrencyPerfectEssenceAttack",
+    "use.Currency/CurrencyPerfectEssenceAttribute",
+    "use.Currency/CurrencyPerfectEssenceCaster",
+    "use.Currency/CurrencyPerfectEssenceChaos",
+    "use.Currency/CurrencyPerfectEssenceCold",
+    "use.Currency/CurrencyPerfectEssenceColdResist",
+    "use.Currency/CurrencyPerfectEssenceCritical",
+    "use.Currency/CurrencyPerfectEssenceDefences",
+    "use.Currency/CurrencyPerfectEssenceFire",
+    "use.Currency/CurrencyPerfectEssenceFireResist",
+    "use.Currency/CurrencyPerfectEssenceLife",
+    "use.Currency/CurrencyPerfectEssenceLightning",
+    "use.Currency/CurrencyPerfectEssenceLightningResist",
+    "use.Currency/CurrencyPerfectEssenceMana",
+    "use.Currency/CurrencyPerfectEssencePhysical",
+    "use.Currency/CurrencyPerfectEssenceRarity",
+    "use.Currency/CurrencyPerfectEssenceSpeed",
+    "use.Currency/CurrencyPerfectEssenceSpeedCaster",
+    "use.Currency/CurrencyRerollRare",
+    "use.Currency/CurrencyRerollRare2",
+    "use.Currency/CurrencyRerollRare3",
+    "use.Currency/CurrencyRerollRemnant",
+    "use.Currency/CurrencyRhoaFeather",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel1",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel10",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel11",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel12",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel13",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel14",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel15",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel16",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel17",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel18",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel19",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel2",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel20",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel3",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel4",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel5",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel6",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel7",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel8",
+    "use.Currency/CurrencySetKalguuranSkillGemLevel9",
+    "use.Currency/CurrencyUpgradeRandomly",
+    "use.Currency/CurrencyUpgradeToMagicShard",
+    "use.Currency/CurrencyUpgradeToRareShard",
+    "use.Currency/CurrencyVerisiumAlloy1",
+    "use.Currency/CurrencyVerisiumAlloy10",
+    "use.Currency/CurrencyVerisiumAlloy11",
+    "use.Currency/CurrencyVerisiumAlloy12",
+    "use.Currency/CurrencyVerisiumAlloy13",
+    "use.Currency/CurrencyVerisiumAlloy2",
+    "use.Currency/CurrencyVerisiumAlloy3",
+    "use.Currency/CurrencyVerisiumAlloy4",
+    "use.Currency/CurrencyVerisiumAlloy5",
+    "use.Currency/CurrencyVerisiumAlloy6",
+    "use.Currency/CurrencyVerisiumAlloy7",
+    "use.Currency/CurrencyVerisiumAlloy8",
+    "use.Currency/CurrencyVerisiumAlloy9",
+    "use.Currency/CurrencyVerisiumMetal1",
+    "use.Currency/CurrencyVerisiumMetal2",
+    "use.Currency/CurrencyVerisiumMetalBreach1",
+    "use.Currency/CurrencyVerisiumMetalKalguur1",
+    "use.Currency/CurrencyVerisiumMetalUnique1",
+    "use.Currency/CurrencyVerisiumMetalUnique2",
+    "use.Currency/CurrencyVerisiumMetalUnique3",
+    "use.Currency/CurrencyVerisiumMetalUnique4",
+    "use.Currency/CurrencyVerisiumMetalVaal1",
+    "use.Currency/CurrencyVerisiumOreUniqueEventidePetals",
+    "use.Currency/CurrencyVerisiumOreUniqueEyesOfTheRunefather",
+    "use.Currency/CurrencyVerisiumOreUniqueSerlesGrit",
+    "use.Currency/CurrencyVerisiumOreUniqueStolvarheim",
+    "use.Currency/CurrencyVerisiumOreUniqueTheUnleashed",
+    "use.Currency/DistilledEmotion1",
+    "use.Currency/DistilledEmotion10",
+    "use.Currency/DistilledEmotion2",
+    "use.Currency/DistilledEmotion3",
+    "use.Currency/DistilledEmotion4",
+    "use.Currency/DistilledEmotion5",
+    "use.Currency/DistilledEmotion6",
+    "use.Currency/DistilledEmotion7",
+    "use.Currency/DistilledEmotion8",
+    "use.Currency/DistilledEmotion9",
+    "use.Currency/DistilledEmotionTimeLost1",
+    "use.Currency/DistilledEmotionTimeLost10",
+    "use.Currency/DistilledEmotionTimeLost2",
+    "use.Currency/DistilledEmotionTimeLost3",
+    "use.Currency/DistilledEmotionTimeLost4",
+    "use.Currency/DistilledEmotionTimeLost5",
+    "use.Currency/DistilledEmotionTimeLost6",
+    "use.Currency/DistilledEmotionTimeLost7",
+    "use.Currency/DistilledEmotionTimeLost8",
+    "use.Currency/DistilledEmotionTimeLost9",
+    "use.Currency/EndgameDistilledEmotion1",
+    "use.Currency/EndgameDistilledEmotion2",
+    "use.Currency/EndgameDistilledEmotion3",
+    "use.Currency/EndgameDistilledEmotionTimeLost1",
+    "use.Currency/EndgameDistilledEmotionTimeLost2",
+    "use.Currency/EndgameDistilledEmotionTimeLost3",
+    "use.Currency/Expedition/ExpeditionPinnacleKeyShard",
+    "use.Currency/OmenGambleNoGoldCost",
+    "use.Currency/OmenOnAbyssAddPrefixes",
+    "use.Currency/OmenOnAbyssAddSuffixes",
+    "use.Currency/OmenOnAbyssGuarenteeLichTypeMod1",
+    "use.Currency/OmenOnAbyssGuarenteeLichTypeMod2",
+    "use.Currency/OmenOnAbyssGuarenteeLichTypeMod3",
+    "use.Currency/OmenOnAbyssRerollOptions",
+    "use.Currency/OmenOnAbyssVeilAllAndCorrupt",
+    "use.Currency/OmenOnAlchemyMaximumPrefixes",
+    "use.Currency/OmenOnAlchemyMaximumSuffixes",
+    "use.Currency/OmenOnAnnulRemoveAbyssMod",
+    "use.Currency/OmenOnAnnulRemoveTwoMods",
+    "use.Currency/OmenOnChanceAncientOrb",
+    "use.Currency/OmenOnChanceNotDestroy",
+    "use.Currency/OmenOnChaosLowestLevelMod",
+    "use.Currency/OmenOnChaosPrefix",
+    "use.Currency/OmenOnChaosSuffix",
+    "use.Currency/OmenOnDeathPreventExpLoss",
+    "use.Currency/OmenOnDivineRerollImplicits",
+    "use.Currency/OmenOnDivineSanctify",
+    "use.Currency/OmenOnExaltAddExistingModType",
+    "use.Currency/OmenOnExaltAddPrefixes",
+    "use.Currency/OmenOnExaltAddSuffixes",
+    "use.Currency/OmenOnExaltConsumeQuality",
+    "use.Currency/OmenOnLowLifeFullyHeal",
+    "use.Currency/OmenOnLowLifeRecoverCharges",
+    "use.Currency/OmenOnPerfectEssencePrefix",
+    "use.Currency/OmenOnPerfectEssenceSuffix",
+    "use.Currency/OmenOnRegalAddExistingModType",
+    "use.Currency/OmenOnRegalPrefix",
+    "use.Currency/OmenOnRegalSuffix",
+    "use.Currency/OmenOnVaalRemoveDoNothingOutcome",
+    "use.Currency/OmenRogueExileSummonsPartyMember",
+    "use.Currency/OmenSellVendorRandomise",
+    "use.Currency/OmenShrineAdditionalEffect",
+    "use.Currency/OmenStrongboxOpenableAgain",
+    "use.Currency/OmenTormentedMonsterReleased",
+    "use.Currency/StrongboxKey",
+    "use.Expedition/Expedition2LogbookSpecial",
+    "use.Gems/SkillGemUncutQuest1",
+    "use.MapFragments/CurrencyAfflictionFragment",
+    "use.MapFragments/CurrencyWildwoodFragment",
+    "use.Pinnacle/RitualPinnacleEffigyPiece",
+    "use.SoulCores/IdolHawk",
+    "use.SoulCores/IdolPanther",
+    "use.SoulCores/IdolSpecial3",
+    "use.SoulCores/IdolStoat",
+    "use.SoulCores/RuneManaRecoveryLesser",
+    "use.SoulCores/RuneOfTheAncients25",
+    "use.SoulCores/RuneOfTheAncients27",
+    "use.SoulCores/RuneOfTheAncients28",
+    "use.SoulCores/RuneOfTheAncients29",
+    "use.SoulCores/RuneOfTheAncients5",
+    "use.SoulCores/RuneOfTheAncients6",
+    "use.SoulCores/RuneOfTheAncients7",
+    "use.SoulCores/RuneOlrothsLegacyAdoniasEgo",
+    "use.SoulCores/RuneOlrothsLegacyAegisAurora",
+    "use.SoulCores/RuneOlrothsLegacyAlkemEira",
+    "use.SoulCores/RuneOlrothsLegacyAmorMandragora",
+    "use.SoulCores/RuneOlrothsLegacyAshrend",
+    "use.SoulCores/RuneOlrothsLegacyBlackbraid",
+    "use.SoulCores/RuneOlrothsLegacyBluetongue",
+    "use.SoulCores/RuneOlrothsLegacyBrainRattler",
+    "use.SoulCores/RuneOlrothsLegacyBramblejack",
+    "use.SoulCores/RuneOlrothsLegacyBriarpatch",
+    "use.SoulCores/RuneOlrothsLegacyBriskwrap",
+    "use.SoulCores/RuneOlrothsLegacyBristleboar",
+    "use.SoulCores/RuneOlrothsLegacyBrynhandsMark",
+    "use.SoulCores/RuneOlrothsLegacyBushwhack",
+    "use.SoulCores/RuneOlrothsLegacyCandlemaker",
+    "use.SoulCores/RuneOlrothsLegacyChernobogsPillar",
+    "use.SoulCores/RuneOlrothsLegacyCrownofThorns",
+    "use.SoulCores/RuneOlrothsLegacyCursecarver",
+    "use.SoulCores/RuneOlrothsLegacyDeathblow",
+    "use.SoulCores/RuneOlrothsLegacyDeidbell",
+    "use.SoulCores/RuneOlrothsLegacyDionadair",
+    "use.SoulCores/RuneOlrothsLegacyDuality",
+    "use.SoulCores/RuneOlrothsLegacyDunkelhalt",
+    "use.SoulCores/RuneOlrothsLegacyDuskVigil",
+    "use.SoulCores/RuneOlrothsLegacyEdyrnsTusks",
+    "use.SoulCores/RuneOlrothsLegacyElevore",
+    "use.SoulCores/RuneOlrothsLegacyEriansCobble",
+    "use.SoulCores/RuneOlrothsLegacyErvigsCane",
+    "use.SoulCores/RuneOlrothsLegacyEyesOfTheRunefather",
+    "use.SoulCores/RuneOlrothsLegacyEzomytePeak",
+    "use.SoulCores/RuneOlrothsLegacyFacebreaker",
+    "use.SoulCores/RuneOlrothsLegacyFoxshade",
+    "use.SoulCores/RuneOlrothsLegacyGatecrasher",
+    "use.SoulCores/RuneOlrothsLegacyGreentusk",
+    "use.SoulCores/RuneOlrothsLegacyGreymake",
+    "use.SoulCores/RuneOlrothsLegacyHoghunt",
+    "use.SoulCores/RuneOlrothsLegacyHornsofBynden",
+    "use.SoulCores/RuneOlrothsLegacyHrimnorsHymn",
+    "use.SoulCores/RuneOlrothsLegacyIronbound",
+    "use.SoulCores/RuneOlrothsLegacyKeeperoftheArc",
+    "use.SoulCores/RuneOlrothsLegacyKingsguard",
+    "use.SoulCores/RuneOlrothsLegacyLegionstride",
+    "use.SoulCores/RuneOlrothsLegacyLifesprig",
+    "use.SoulCores/RuneOlrothsLegacyMjölner",
+    "use.SoulCores/RuneOlrothsLegacyNorthpaw",
+    "use.SoulCores/RuneOlrothsLegacyOaksworn",
+    "use.SoulCores/RuneOlrothsLegacyObernsBastion",
+    "use.SoulCores/RuneOlrothsLegacyOlrovasara",
+    "use.SoulCores/RuneOlrothsLegacyQuillRain",
+    "use.SoulCores/RuneOlrothsLegacyRedbeak",
+    "use.SoulCores/RuneOlrothsLegacyRondeldeEzo",
+    "use.SoulCores/RuneOlrothsLegacyRuneseekersCall",
+    "use.SoulCores/RuneOlrothsLegacySerlesGrit",
+    "use.SoulCores/RuneOlrothsLegacySeskesSpoon",
+    "use.SoulCores/RuneOlrothsLegacyShiversting",
+    "use.SoulCores/RuneOlrothsLegacySpitefulFloret",
+    "use.SoulCores/RuneOlrothsLegacyStarkonjasHead",
+    "use.SoulCores/RuneOlrothsLegacySvalinn",
+    "use.SoulCores/RuneOlrothsLegacyTheBloodThorn",
+    "use.SoulCores/RuneOlrothsLegacyTheFallenFormation",
+    "use.SoulCores/RuneOlrothsLegacyTheKnight-errant",
+    "use.SoulCores/RuneOlrothsLegacyTheSentry",
+    "use.SoulCores/RuneOlrothsLegacyTheSmilingKnight",
+    "use.SoulCores/RuneOlrothsLegacyTheUnleashed",
+    "use.SoulCores/RuneOlrothsLegacyTheVileKnight",
+    "use.SoulCores/RuneOlrothsLegacyTrampletoe",
+    "use.SoulCores/RuneOlrothsLegacyTrenchtimbre",
+    "use.SoulCores/RuneOlrothsLegacyTwistedEmpyrean",
+    "use.SoulCores/RuneOlrothsLegacyTyrannysGrip",
+    "use.SoulCores/RuneOlrothsLegacyWanderlust",
+    "use.SoulCores/RuneOlrothsLegacyWingsofCaelyn",
+    "use.SoulCores/RuneOlrothsLegacyWintersBite",
+    "use.SoulCores/RuneOlrothsLegacyWulfsbane",
+    "use.SoulCores/RunePhysical",
+    "use.SoulCores/RunePhysicalGreater",
+    "use.SoulCores/RunePhysicalLesser",
+    "use.SoulCores/RuneStunLesser",
+    "use.SoulCores/RuneStunPerfect",
+    "use.SoulCores/RuneWard2Lesser",
+    "use.SoulCores/RuneWard2Normal",
+    "use.SoulCores/RuneWard2Perfect",
+    "use.SoulCores/RuneWardSpecial10",
+    "use.SoulCores/RuneWardSpecial13",
+    "use.SoulCores/RuneWardSpecial4",
+    "use.SoulCores/RuneWarpingOlrothsLegacy",
+    "use.SoulCores/SoulCoreSpecial16",
+    "use.SoulCores/SoulCoreSpecial17",
+    "use.SoulCores/SoulCoreSpecial18",
+    "use.SoulCores/SoulCoreSpecial19",
+    "use.SoulCores/SoulCoreSpecial20",
+    "use.SoulCores/SoulCoreSpecial21",
+    "use.SoulCores/SoulCoreSpecial22",
+    "use.SoulCores/SoulCoreSpecial23",
+    "use.SoulCores/SoulCoreSpecial24",
+    "use.SoulCores/SoulCoreSpecial25",
+    "use.SoulCores/SoulCoreSpecial26",
+    "use.SoulCores/SoulCoreSpecial27",
+    "use.SoulCores/SoulCoreSpecial28",
+    "use.SoulCores/SoulCoreSpecial29",
+    "use.SoulCores/SoulCoreSpecial30",
+    "use.SoulCores/SoulCoreSpecial31",
+    "use.SoulCores/SoulCoreSpecial32",
+    "use.SoulCores/SoulCoreVision",
+    "use.SoulCores/TalismanFox",
+    "use.SoulCores/ThesisOfExperiments"
+  ]
+}

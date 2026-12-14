@@ -1,0 +1,14 @@
+# Decisões de engenharia
+
+## 2026-12-14
+
+- ADR 01. Preservar o repositório POE2Calc, usar apps separados e bibliotecas TypeScript no workspace. Os motores compartilham tipos por imports internos, sem publicação de pacotes. O catálogo sai de memória para o cálculo, sem SQL por estado.
+- ADR 02. Restringir o catálogo do jogo a 1.0.0 Hotfix 9 na liga Conquerors of Wraeclast. Uma build de dados não é o número do hotfix. A presença de uma linha de dados não confirma disponibilidade. A conferência oficial precede a pesquisa.
+- ADR 03. Separar solver de grafo, regras e linguagem do tutorial. O custo até o acerto e o gasto com limite de saldo têm horizontes diferentes. O cliente mostra o horizonte escolhido. Um preço ausente não é gratuito. Uma rota sem preço pode ser descrita com lacuna explícita e sem classificação econômica.
+- ADR 04. Usar Node.js 24 e pnpm 11.25 com lockfile. Manter Next 16, React 19 e TypeScript 5.9, compatível com os consumidores. Serviços externos são opcionais no desenvolvimento. Priorizar a ativação isolada de regras com evidência e preservar o inventário completo como escopo.
+- ADR 05. Dados de sessão no IndexedDB. O texto bruto do item serve à análise solicitada e não precisa ir a fontes externas de mercado. Sem login, pagamento ou publicação externa.
+- ADR 06. Distinguir ação catalogada, acesso corroborado, operação com tutorial e cenário verificado. Um caso de teste exige classe, variante e referência do arquivo. A coluna de verificação exclui as ações de dupla corrupção com estimativa de sobrevivência.
+- ADR 07. Representar um resultado desconhecido pela informação mínima garantida. A linha Desecrated oculta ocupa uma posição. A oferta do Well é uma decisão após observação. A identificação exige nova leitura. A extração e a conversão preservam somente a procedência e a lista obtida.
+- ADR 08. Manter ouro como estoque separado. O serviço Reshape requer a tarifa observada e ouro suficiente. A tarifa de confirmação do Well é informada pelo jogador em ex e não é acumulável como estoque.
+- ADR 09. Conservar saldo e registro de gastos ao replanejar. Em um empate de chance, custo e orçamento efetivo, preferir condições desejáveis garantidas nos sucessos das estratégias encontradas. Sinalizar os limites de busca e o custo mínimo conhecido mesmo na prévia sem preço.
+- ADR 10. Hospedar a interface e o proxy no mesmo domínio. Testar sem infraestrutura remota e também com PostgreSQL e Redis em Compose. A entrega local não cria infraestrutura externa.

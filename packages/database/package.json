@@ -1,0 +1,13 @@
+{
+  "name": "@poe2/database",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "migrate": "tsx migrate.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^4.3.0"
+  }
+}

@@ -1,0 +1,21 @@
+# Histórico de mudanças
+
+## 0.1.0 · 14/12/2026
+
+### Implementação
+
+- Inicialização do monorepo POE2Calc, especificação, decisões, backlog e documentação operacional.
+- Catálogo de PoE 2, inventário por origem e resultado, controle de revisão e validação de fontes e cobertura.
+- Motor de estados, restrições, estoque e falhas. Otimização de custo esperado e chance no saldo, simulações reproduzíveis, comparação e projeção das receitas.
+- Interface Exile Forge em pt-BR com configuração, colagem de item, preços, catálogo, processamento, estratégias, compras, assistente e histórico local.
+- Consulta ao POE2 Scout, unidade ex, preços manuais e filtros para conferência de bases. API Fastify, OpenAPI, SSE, threads, PostgreSQL, Redis, BullMQ, ambiente Docker e CI.
+
+### Correções na revisão
+
+- Preservado o orçamento em transições condicionais, custos de alta precisão e mudanças de política na revisita a um estado.
+- Corrigidos o nível recomendado da base vencedora, o preço e o estoque ao retomar a sessão, a rotulagem de materiais após atualizar cotações e o tratamento de alvos já atendidos.
+- Bloqueados o avanço sem preço no modo de chance, formatos incompatíveis de objetivo e propostas de ações não comprovadas. Adicionadas validações de seleção no Well, serviços com custo observado e destruição da peça.
+
+### Limitações da versão
+
+A [matriz](docs/ITEMS_MATRIX.md) registra cenários verificados em 462 de 865 ações identificadas. A [lista de limitações](docs/KNOWN_ISSUES.md) abrange disponibilidade, pesos, interações, hipóteses estatísticas, fontes de preço e restrições da busca.

@@ -1,0 +1,892 @@
+[
+  {
+    "output": "Desert Rune",
+    "inputs": [
+      "Lesser Desert Rune",
+      "Lesser Desert Rune",
+      "Lesser Desert Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Desert Rune",
+    "inputs": [
+      "Desert Rune",
+      "Desert Rune",
+      "Desert Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Glacial Rune",
+    "inputs": [
+      "Lesser Glacial Rune",
+      "Lesser Glacial Rune",
+      "Lesser Glacial Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Glacial Rune",
+    "inputs": [
+      "Glacial Rune",
+      "Glacial Rune",
+      "Glacial Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Storm Rune",
+    "inputs": [
+      "Lesser Storm Rune",
+      "Lesser Storm Rune",
+      "Lesser Storm Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Storm Rune",
+    "inputs": [
+      "Storm Rune",
+      "Storm Rune",
+      "Storm Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Iron Rune",
+    "inputs": [
+      "Lesser Iron Rune",
+      "Lesser Iron Rune",
+      "Lesser Iron Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Iron Rune",
+    "inputs": [
+      "Iron Rune",
+      "Iron Rune",
+      "Iron Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Body Rune",
+    "inputs": [
+      "Lesser Body Rune",
+      "Lesser Body Rune",
+      "Lesser Body Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Body Rune",
+    "inputs": [
+      "Body Rune",
+      "Body Rune",
+      "Body Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Mind Rune",
+    "inputs": [
+      "Lesser Mind Rune",
+      "Lesser Mind Rune",
+      "Lesser Mind Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Mind Rune",
+    "inputs": [
+      "Mind Rune",
+      "Mind Rune",
+      "Mind Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Rebirth Rune",
+    "inputs": [
+      "Lesser Rebirth Rune",
+      "Lesser Rebirth Rune",
+      "Lesser Rebirth Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Rebirth Rune",
+    "inputs": [
+      "Rebirth Rune",
+      "Rebirth Rune",
+      "Rebirth Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Inspiration Rune",
+    "inputs": [
+      "Lesser Inspiration Rune",
+      "Lesser Inspiration Rune",
+      "Lesser Inspiration Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Inspiration Rune",
+    "inputs": [
+      "Inspiration Rune",
+      "Inspiration Rune",
+      "Inspiration Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Stone Rune",
+    "inputs": [
+      "Lesser Stone Rune",
+      "Lesser Stone Rune",
+      "Lesser Stone Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Stone Rune",
+    "inputs": [
+      "Stone Rune",
+      "Stone Rune",
+      "Stone Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Robust Rune",
+    "inputs": [
+      "Lesser Robust Rune",
+      "Lesser Robust Rune",
+      "Lesser Robust Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Robust Rune",
+    "inputs": [
+      "Robust Rune",
+      "Robust Rune",
+      "Robust Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Adept Rune",
+    "inputs": [
+      "Lesser Adept Rune",
+      "Lesser Adept Rune",
+      "Lesser Adept Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Adept Rune",
+    "inputs": [
+      "Adept Rune",
+      "Adept Rune",
+      "Adept Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Resolve Rune",
+    "inputs": [
+      "Lesser Resolve Rune",
+      "Lesser Resolve Rune",
+      "Lesser Resolve Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Resolve Rune",
+    "inputs": [
+      "Resolve Rune",
+      "Resolve Rune",
+      "Resolve Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Ward Rune",
+    "inputs": [
+      "Lesser Ward Rune",
+      "Lesser Ward Rune",
+      "Lesser Ward Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Ward Rune",
+    "inputs": [
+      "Ward Rune",
+      "Ward Rune",
+      "Ward Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Charging Rune",
+    "inputs": [
+      "Lesser Charging Rune",
+      "Lesser Charging Rune",
+      "Lesser Charging Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Charging Rune",
+    "inputs": [
+      "Charging Rune",
+      "Charging Rune",
+      "Charging Rune"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of the Body",
+    "inputs": [
+      "Lesser Essence of the Body",
+      "Lesser Essence of the Body",
+      "Lesser Essence of the Body"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of the Body",
+    "inputs": [
+      "Essence of the Body",
+      "Essence of the Body",
+      "Essence of the Body"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of the Mind",
+    "inputs": [
+      "Lesser Essence of the Mind",
+      "Lesser Essence of the Mind",
+      "Lesser Essence of the Mind"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of the Mind",
+    "inputs": [
+      "Essence of the Mind",
+      "Essence of the Mind",
+      "Essence of the Mind"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Enhancement",
+    "inputs": [
+      "Lesser Essence of Enhancement",
+      "Lesser Essence of Enhancement",
+      "Lesser Essence of Enhancement"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Enhancement",
+    "inputs": [
+      "Essence of Enhancement",
+      "Essence of Enhancement",
+      "Essence of Enhancement"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Abrasion",
+    "inputs": [
+      "Lesser Essence of Abrasion",
+      "Lesser Essence of Abrasion",
+      "Lesser Essence of Abrasion"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Abrasion",
+    "inputs": [
+      "Essence of Abrasion",
+      "Essence of Abrasion",
+      "Essence of Abrasion"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Flames",
+    "inputs": [
+      "Lesser Essence of Flames",
+      "Lesser Essence of Flames",
+      "Lesser Essence of Flames"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Flames",
+    "inputs": [
+      "Essence of Flames",
+      "Essence of Flames",
+      "Essence of Flames"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Ice",
+    "inputs": [
+      "Lesser Essence of Ice",
+      "Lesser Essence of Ice",
+      "Lesser Essence of Ice"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Ice",
+    "inputs": [
+      "Essence of Ice",
+      "Essence of Ice",
+      "Essence of Ice"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Electricity",
+    "inputs": [
+      "Lesser Essence of Electricity",
+      "Lesser Essence of Electricity",
+      "Lesser Essence of Electricity"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Electricity",
+    "inputs": [
+      "Essence of Electricity",
+      "Essence of Electricity",
+      "Essence of Electricity"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Ruin",
+    "inputs": [
+      "Lesser Essence of Ruin",
+      "Lesser Essence of Ruin",
+      "Lesser Essence of Ruin"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Ruin",
+    "inputs": [
+      "Essence of Ruin",
+      "Essence of Ruin",
+      "Essence of Ruin"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Battle",
+    "inputs": [
+      "Lesser Essence of Battle",
+      "Lesser Essence of Battle",
+      "Lesser Essence of Battle"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Battle",
+    "inputs": [
+      "Essence of Battle",
+      "Essence of Battle",
+      "Essence of Battle"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Sorcery",
+    "inputs": [
+      "Lesser Essence of Sorcery",
+      "Lesser Essence of Sorcery",
+      "Lesser Essence of Sorcery"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Sorcery",
+    "inputs": [
+      "Essence of Sorcery",
+      "Essence of Sorcery",
+      "Essence of Sorcery"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Haste",
+    "inputs": [
+      "Lesser Essence of Haste",
+      "Lesser Essence of Haste",
+      "Lesser Essence of Haste"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Haste",
+    "inputs": [
+      "Essence of Haste",
+      "Essence of Haste",
+      "Essence of Haste"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of the Infinite",
+    "inputs": [
+      "Lesser Essence of the Infinite",
+      "Lesser Essence of the Infinite",
+      "Lesser Essence of the Infinite"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of the Infinite",
+    "inputs": [
+      "Essence of the Infinite",
+      "Essence of the Infinite",
+      "Essence of the Infinite"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Seeking",
+    "inputs": [
+      "Lesser Essence of Seeking",
+      "Lesser Essence of Seeking",
+      "Lesser Essence of Seeking"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Seeking",
+    "inputs": [
+      "Essence of Seeking",
+      "Essence of Seeking",
+      "Essence of Seeking"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Insulation",
+    "inputs": [
+      "Lesser Essence of Insulation",
+      "Lesser Essence of Insulation",
+      "Lesser Essence of Insulation"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Insulation",
+    "inputs": [
+      "Essence of Insulation",
+      "Essence of Insulation",
+      "Essence of Insulation"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Thawing",
+    "inputs": [
+      "Lesser Essence of Thawing",
+      "Lesser Essence of Thawing",
+      "Lesser Essence of Thawing"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Thawing",
+    "inputs": [
+      "Essence of Thawing",
+      "Essence of Thawing",
+      "Essence of Thawing"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Grounding",
+    "inputs": [
+      "Lesser Essence of Grounding",
+      "Lesser Essence of Grounding",
+      "Lesser Essence of Grounding"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Grounding",
+    "inputs": [
+      "Essence of Grounding",
+      "Essence of Grounding",
+      "Essence of Grounding"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Alacrity",
+    "inputs": [
+      "Lesser Essence of Alacrity",
+      "Lesser Essence of Alacrity",
+      "Lesser Essence of Alacrity"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Alacrity",
+    "inputs": [
+      "Essence of Alacrity",
+      "Essence of Alacrity",
+      "Essence of Alacrity"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Opulence",
+    "inputs": [
+      "Lesser Essence of Opulence",
+      "Lesser Essence of Opulence",
+      "Lesser Essence of Opulence"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Opulence",
+    "inputs": [
+      "Essence of Opulence",
+      "Essence of Opulence",
+      "Essence of Opulence"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Essence of Command",
+    "inputs": [
+      "Lesser Essence of Command",
+      "Lesser Essence of Command",
+      "Lesser Essence of Command"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Greater Essence of Command",
+    "inputs": [
+      "Essence of Command",
+      "Essence of Command",
+      "Essence of Command"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Diluted Liquid Guilt",
+    "inputs": [
+      "Diluted Liquid Ire",
+      "Diluted Liquid Ire",
+      "Diluted Liquid Ire"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Diluted Liquid Greed",
+    "inputs": [
+      "Diluted Liquid Guilt",
+      "Diluted Liquid Guilt",
+      "Diluted Liquid Guilt"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Liquid Paranoia",
+    "inputs": [
+      "Diluted Liquid Greed",
+      "Diluted Liquid Greed",
+      "Diluted Liquid Greed"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Liquid Envy",
+    "inputs": [
+      "Liquid Paranoia",
+      "Liquid Paranoia",
+      "Liquid Paranoia"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Liquid Disgust",
+    "inputs": [
+      "Liquid Envy",
+      "Liquid Envy",
+      "Liquid Envy"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Liquid Despair",
+    "inputs": [
+      "Liquid Disgust",
+      "Liquid Disgust",
+      "Liquid Disgust"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Concentrated Liquid Fear",
+    "inputs": [
+      "Liquid Despair",
+      "Liquid Despair",
+      "Liquid Despair"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Concentrated Liquid Suffering",
+    "inputs": [
+      "Concentrated Liquid Fear",
+      "Concentrated Liquid Fear",
+      "Concentrated Liquid Fear"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Concentrated Liquid Isolation",
+    "inputs": [
+      "Concentrated Liquid Suffering",
+      "Concentrated Liquid Suffering",
+      "Concentrated Liquid Suffering"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três unidades idênticas na Forgemaster’s Bench. Confira a prévia antes de consumir as três."
+  },
+  {
+    "output": "Waystone (Tier 2)",
+    "inputs": [
+      "Waystone (Tier 1)",
+      "Waystone (Tier 1)",
+      "Waystone (Tier 1)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 3)",
+    "inputs": [
+      "Waystone (Tier 2)",
+      "Waystone (Tier 2)",
+      "Waystone (Tier 2)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 4)",
+    "inputs": [
+      "Waystone (Tier 3)",
+      "Waystone (Tier 3)",
+      "Waystone (Tier 3)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 5)",
+    "inputs": [
+      "Waystone (Tier 4)",
+      "Waystone (Tier 4)",
+      "Waystone (Tier 4)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 6)",
+    "inputs": [
+      "Waystone (Tier 5)",
+      "Waystone (Tier 5)",
+      "Waystone (Tier 5)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 7)",
+    "inputs": [
+      "Waystone (Tier 6)",
+      "Waystone (Tier 6)",
+      "Waystone (Tier 6)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 8)",
+    "inputs": [
+      "Waystone (Tier 7)",
+      "Waystone (Tier 7)",
+      "Waystone (Tier 7)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 9)",
+    "inputs": [
+      "Waystone (Tier 8)",
+      "Waystone (Tier 8)",
+      "Waystone (Tier 8)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 10)",
+    "inputs": [
+      "Waystone (Tier 9)",
+      "Waystone (Tier 9)",
+      "Waystone (Tier 9)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 11)",
+    "inputs": [
+      "Waystone (Tier 10)",
+      "Waystone (Tier 10)",
+      "Waystone (Tier 10)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 12)",
+    "inputs": [
+      "Waystone (Tier 11)",
+      "Waystone (Tier 11)",
+      "Waystone (Tier 11)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 13)",
+    "inputs": [
+      "Waystone (Tier 12)",
+      "Waystone (Tier 12)",
+      "Waystone (Tier 12)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 14)",
+    "inputs": [
+      "Waystone (Tier 13)",
+      "Waystone (Tier 13)",
+      "Waystone (Tier 13)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  },
+  {
+    "output": "Waystone (Tier 15)",
+    "inputs": [
+      "Waystone (Tier 14)",
+      "Waystone (Tier 14)",
+      "Waystone (Tier 14)"
+    ],
+    "source": "https://poe2db.tw/us/Reforging_Bench",
+    "note": "Use três Waystones identificadas do mesmo tier, sem corrupção nem espelhamento, na Forgemaster’s Bench. Só o tier de saída é o alvo. Não conte com a preservação de afixos."
+  }
+]

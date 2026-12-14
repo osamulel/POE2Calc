@@ -1,0 +1,47 @@
+{
+  "name": "poe2calc",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@poe2/web --filter=@poe2/api",
+    "dev:web": "pnpm --filter @poe2/web dev",
+    "dev:api": "pnpm --filter @poe2/api dev",
+    "build": "pnpm typecheck && turbo run build",
+    "start": "turbo run start --filter=@poe2/web --filter=@poe2/api",
+    "typecheck": "tsc --noEmit && pnpm --filter @poe2/web typecheck",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "db:migrate": "pnpm --filter @poe2/database migrate",
+    "data:sync": "python3 scripts/ingestion/sync.py",
+    "data:validate": "python3 scripts/validation/check.py",
+    "data:coverage": "python3 scripts/validation/coverage.py",
+    "data:diff": "python3 scripts/updates/diff.py",
+    "benchmark": "tsx scripts/benchmarks/optimizer.ts",
+    "data:research": "python3 scripts/research/verify.py && tsx scripts/research/recipes.ts",
+    "market:audit": "node --use-env-proxy --import tsx packages/market/audit.ts",
+    "smoke": "node infrastructure/deployment/smoke.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.3.6",
+    "tsx": "^4.21.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^24.10.0",
+    "eslint": "^9.39.0",
+    "fast-check": "^4.5.3",
+    "prettier": "^3.8.1",
+    "turbo": "^2.8.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.0",
+    "vitest": "^4.0.18"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "nav": { "planner": "Planejador", "history": "Histórico", "catalog": "Catálogo", "market": "Mercado" },
+  "create": {
+    "heading": "Planejador de craft",
+    "subtitle": "Escolha a base, defina os atributos e encontre uma estratégia para o seu item.",
+    "import": "Importar item",
+    "base": "Item base",
+    "goals": "Propriedades desejadas",
+    "mode": "Objetivo de otimização",
+    "plan": "Calcular estratégia",
+    "save": "Salvar configuração",
+    "preview": "Prévia do item"
+  }
+}

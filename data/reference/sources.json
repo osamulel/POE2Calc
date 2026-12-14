@@ -1,0 +1,153 @@
+{
+  "build": "1.0.0.2.8",
+  "files": {
+    "release.html": {
+      "url": "https://repoe-fork.github.io/poe2/",
+      "sha256": "75caddd739553292faff1098b479af6b985c3d2fbaff670d58c3b6611797e4cc"
+    },
+    "base_items.json": {
+      "url": "https://repoe-fork.github.io/poe2/base_items.min.json",
+      "sha256": "cf6aed517c5380a1db83e53ca60b4f90dccfcfbffa70f2017b65788e7ce6617c"
+    },
+    "mods.json": {
+      "url": "https://repoe-fork.github.io/poe2/mods.min.json",
+      "sha256": "d24f35a83cf0fdfddec2defc4155e8a51e3696acac8c4752b9e237ceb5e3338f"
+    },
+    "mods_by_base.json": {
+      "url": "https://repoe-fork.github.io/poe2/mods_by_base.min.json",
+      "sha256": "3e3e29e393d6fee3a839350f1b933095abf188e80d6f0fe0bc4745e83964a2f1"
+    },
+    "item_classes.json": {
+      "url": "https://repoe-fork.github.io/poe2/item_classes.min.json",
+      "sha256": "3489e833f46601879ba22d51526e878ce26d1d11d414a9687456fe38dab2fdfb"
+    },
+    "augments.json": {
+      "url": "https://repoe-fork.github.io/poe2/augments.min.json",
+      "sha256": "ba58d900ce1984eea0c11a687825f1eef1ece3e2d89b51016836f8b959a46b07"
+    },
+    "skill_gems.json": {
+      "url": "https://repoe-fork.github.io/poe2/skill_gems.min.json",
+      "sha256": "f123f38a9aad62c1836d90b57a8b0290ff047dd8169fca370e5a7618d936f1a8"
+    },
+    "uniques.json": {
+      "url": "https://repoe-fork.github.io/poe2/uniques.min.json",
+      "sha256": "89dcee30f09789d98a90082c5bce7a20b90c770126b801fb1c7a381131c053de"
+    },
+    "amulet.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/amulet.lua",
+      "sha256": "70697fed93e9b6ac8b030613fc6edf79e4f686062416eb735507f621f2a102ac"
+    },
+    "belt.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/belt.lua",
+      "sha256": "c2067b175363330c04f9f5685165a54fa3d34ce6665b7c145e66134438a620a6"
+    },
+    "body.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/body.lua",
+      "sha256": "6410daf8521745908ea79a75cc94a334cc4d1ca2eae14f6f2f2c130dc2fe8cb6"
+    },
+    "boots.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/boots.lua",
+      "sha256": "293d9629d6d12153679872d24ff5b5a34a46301c4d5ba1e40ba79651e8e341c5"
+    },
+    "bow.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/bow.lua",
+      "sha256": "17f0e7357d55515142f371b0f9f1951b17d7f3fbc9dba8d9f49216dc5d477ab9"
+    },
+    "coin.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/coin.lua",
+      "sha256": "dca9c599976f5bcc4559e798962f0bada82b8403ab25f4170425ebdf56aee02c"
+    },
+    "crossbow.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/crossbow.lua",
+      "sha256": "5903f1b7400cb467776b94e212819eaa0c4d89e27aa4dd18da172526ad8dece2"
+    },
+    "dagger.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/dagger.lua",
+      "sha256": "619a9b9a7db58d49c06c655eec2d957007878e917e0a457c613b8ed2774d7382"
+    },
+    "flask.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/flask.lua",
+      "sha256": "b518820f7a6023452405db48c948905827634c1483d4d01135da725831079968"
+    },
+    "focus.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/focus.lua",
+      "sha256": "c122792d5d2370d86ea8c043e36af4539f2a238237a7dde1b3d2697ae6954d94"
+    },
+    "gloves.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/gloves.lua",
+      "sha256": "478910013a974747018530fd8b19511021806884c07b682448a26ba86ff99606"
+    },
+    "helmet.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/helmet.lua",
+      "sha256": "075c3e9496c039707f6c80757f19dc625aa6975e83d9397d41c67d6d58f381fc"
+    },
+    "incursionlimb.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/incursionlimb.lua",
+      "sha256": "ffb52f08733463480dbcb9f93a9fdaf4ee3bf91ea7f826c45224ad62312d16bb"
+    },
+    "jewel.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/jewel.lua",
+      "sha256": "93fe54ff31a9d4984a88733908e96b23bc81f4c8e8fa44fe792ec20a5edcc097"
+    },
+    "mace.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/mace.lua",
+      "sha256": "018460ccf2786d6db87573916d9a3e5af2c61868808fdd54bc83222b05b09f4f"
+    },
+    "quiver.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/quiver.lua",
+      "sha256": "f20e11f03b0e3a48bf9f5a47af830f9cb0599633454432b9c95c11dc73a57daa"
+    },
+    "ring.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/ring.lua",
+      "sha256": "60bcd1683763f5da0d8f7a44ca7176678e7228eb2029638e0095d6646f6a687c"
+    },
+    "sceptre.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/sceptre.lua",
+      "sha256": "dd16f8ceed5cc0b7eaa164caeef5c2298dee1d6ddecc4da769c0e16b88ed0340"
+    },
+    "shield.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/shield.lua",
+      "sha256": "616c54d2a8d37813ff658cfd28f2e0380f0e444497d7c4b7ec30027d52c0fb3e"
+    },
+    "spear.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/spear.lua",
+      "sha256": "36f5364b813cb0e10f411e99f7577079a3fe9c2e4d9a656e137174e5bbd9b791"
+    },
+    "staff.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/staff.lua",
+      "sha256": "a73f7109d2edac1c1c05554eedf5d2c268458b66dcfcf53fedcc28e77513106b"
+    },
+    "sword.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/sword.lua",
+      "sha256": "5f043194e1ada741376ce90aa562db0b61c001fc151b12e46a5b30a8989dd745"
+    },
+    "talisman.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/talisman.lua",
+      "sha256": "a51280a9cbae096c5881c7dd84dcd1def8cef62819413128ece193b4818f671b"
+    },
+    "traptool.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/traptool.lua",
+      "sha256": "aab1903b1cadb409d1b301cfa7827cac398d1e7140ac98fe0f91ccda8d98079e"
+    },
+    "wand.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Bases/wand.lua",
+      "sha256": "6de0dd9862cfc2b40713f29a62b78902f65b99f4e639a81e4ad1668ae6803e8e"
+    },
+    "Gems.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Gems.lua",
+      "sha256": "d9c7d090de75bb19af9b77a2aaf2ad89e5de6c36653a6e8fac894710013b702b"
+    },
+    "Essence.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/Essence.lua",
+      "sha256": "12304613a391f6c63db2fed0cf6fe2ba7d2cf35c9b877af46a31d05f53fb2138"
+    },
+    "ModItem.lua": {
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v0.26.0/src/Data/ModItem.lua",
+      "sha256": "c21c529e34511027bf31c2adee1752eee8ab4b3eb0a1608ee575084031bce72c"
+    },
+    "soft.filter": {
+      "url": "https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/1.0.0a/NeverSink's%20filter%202%20-%200-SOFT.filter",
+      "sha256": "6671b394624258f4dd5f8ac36b4dc356700a21e2540199d6643c62d507ccec5c"
+    }
+  }
+}

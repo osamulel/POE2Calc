@@ -1,0 +1,14 @@
+{
+  "name": "@poe2/worker",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "tsx index.ts"
+  },
+  "dependencies": {
+    "@poe2/database": "workspace:*",
+    "bullmq": "^5.81.6",
+    "ioredis": "^5.11.1"
+  }
+}

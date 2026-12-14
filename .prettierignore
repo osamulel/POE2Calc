@@ -1,0 +1,8 @@
+data
+docs/REQUIREMENTS.md
+pnpm-lock.yaml
+**/.next
+**/node_modules
+**/.turbo
+playwright-report
+test-results

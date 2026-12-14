@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.json text eol=lf
+data/normalized/matrix.csv -text -diff
+docs/REQUIREMENTS.md -text whitespace=cr-at-eol

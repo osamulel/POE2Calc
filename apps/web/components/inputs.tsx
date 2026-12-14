@@ -1,0 +1,781 @@
+import { useState } from 'react'
+import { Check, ClipboardPaste, ExternalLink, Plus, RefreshCw, X } from 'lucide-react'
+import { useForm } from 'react-hook-form'
+import { useQuery } from '@tanstack/react-query'
+import { Button } from './ui/button'
+import { Notice, SearchBox, Empty } from './common'
+import { api, ex, fold, time, valueLabels, slug, useCatalog, className } from '@/lib/data'
+import type { Form, Item, Parsed, MarketSnapshot, Inputs, PriceItem, Base, Target } from '@/lib/types'
+
+type EditorProps = {
+  form: Form
+  base?: Base
+  initial?: Item | null
+  offer?: boolean
+  confirm: (i: Item, price?: number) => void
+}
+export function ImportEditor({ form, base, initial, offer, confirm }: EditorProps) {
+  const { register, handleSubmit } = useForm<{ text: string }>()
+  const [item, set] = useState<Item | undefined>(initial ?? undefined)
+  const [parsed, report] = useState<Parsed>()
+  const [problem, error] = useState('')
+  const [price, charge] = useState('')
+  const [busy, wait] = useState(false)
+  const [selected, select] = useState('')
+  const [reviewed, review] = useState(false)
+  const cat = useCatalog(item?.classId ?? form.classId, item?.baseId ?? base?.id)
+  const has = (id: string) => cat.targets.some((t) => t.id === id)
+  const parse = handleSubmit(async ({ text }) => {
+    error('')
+    wait(true)
+    review(false)
+    try {
+      const data = await api<Parsed>('items/parse', { text })
+      report(data)
+      set(data.item ?? undefined)
+    } catch (e) {
+      error((e as Error).message)
+    } finally {
+      wait(false)
+    }
+  })
+  const submit = async () => {
+    if (!item) return
+    wait(true)
+    error('')
+    try {
+      const cleaned = { ...item, socketed: item.socketed?.map((s) => s.trim()).filter(Boolean) }
+      const { errors } = await api<{ errors: string[] }>('items/validate', { item: cleaned })
+      if (errors.length) error(errors.join(' '))
+      else if (offer && (price === '' || +price < 0)) error('Informe um preço válido para esta oferta.')
+      else if (offer && item.classId !== form.classId)
+        error('A oferta deve ser da mesma categoria do alvo.')
+      else confirm(cleaned, offer ? +price : undefined)
+    } catch (e) {
+      error((e as Error).message)
+    } finally {
+      wait(false)
+    }
+  }
+  const update = (patch: Partial<Item>) => {
+    if (item) set({ ...item, ...patch })
+  }
+  const number = (
+    field: 'ilvl' | 'quality' | 'sockets' | 'gemLevel' | 'grantedSkillLevel',
+    label: string,
+  ) => (
+    <label className="field">
+      {label}
+      <input
+        type="number"
+        min={0}
+        placeholder="Desconhecido"
+        value={item?.[field] ?? ''}
+        onChange={(e) => update({ [field]: e.target.value === '' ? undefined : +e.target.value })}
+      />
+    </label>
+  )
+  const mods = cat.targets.filter((t) => t.mod)
+  const emptyWell = {
+    wellOptions: undefined,
+    wellFee: undefined,
+    desecration: undefined,
+    unknownAffixes: item?.desecration === 'hidden' ? undefined : item?.unknownAffixes,
+  }
+  const choosing = item?.desecration === 'offered'
+  const incomplete =
+    choosing &&
+    (!item?.wellOptions ||
+      item.wellOptions.some((a) => !a.tierId || a.value == null) ||
+      item.wellFee == null ||
+      item.wellFee < 0)
+  return (
+    <div className="flow">
+      <p>
+        Passe o cursor sobre o item no jogo, pressione Ctrl+C e cole o texto aqui. Use os nomes em inglês
+        para uma leitura mais precisa.
+      </p>
+      <form className="flow" onSubmit={parse}>
+        <textarea
+          {...register('text', { required: true })}
+          rows={item ? 3 : 6}
+          maxLength={65536}
+          aria-label="Texto do item"
+          placeholder={'Item Class: Boots\nRarity: Normal\nOrnate Greaves\n--------\nItem Level: 75'}
+        />
+        <div className="row">
+          <Button disabled={busy} type="submit" variant="outline">
+            <ClipboardPaste />
+            Ler item
+          </Button>
+          {!item && base && (
+            <button
+              className="textbtn"
+              type="button"
+              onClick={() =>
+                set({ baseId: base.id, classId: base.classId, affixes: [], rarity: 'normal' })
+              }
+            >
+              Preencher manualmente
+            </button>
+          )}
+        </div>
+      </form>
+      {parsed?.warnings.map((w) => (
+        <Notice key={w}>{w}</Notice>
+      ))}
+      {parsed?.unresolved.length ? (
+        <div className="muted">
+          Linhas para revisão
+          {parsed.unresolved.map((x, i) => (
+            <div key={i}>{x}</div>
+          ))}
+        </div>
+      ) : null}
+      {item && (
+        <>
+          <div className="fields">
+            <label className="field">
+              Base
+              <select
+                value={item.baseId}
+                onChange={(e) => update({ ...emptyWell, baseId: e.target.value, affixes: [] })}
+              >
+                {cat.bases.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                    {b.level ? ' · ' + b.level : ''}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {!item.classId.includes('Gem') && (
+              <label className="field">
+                Raridade
+                <select
+                  value={item.rarity}
+                  onChange={(e) =>
+                    update({
+                      ...emptyWell,
+                      identification: undefined,
+                      rarity: e.target.value as Item['rarity'],
+                    })
+                  }
+                >
+                  {['normal', 'magic', 'rare', 'unique'].map((v) => (
+                    <option key={v} value={v}>
+                      {valueLabels[v]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {item.classId.includes('Gem')
+              ? number('gemLevel', 'Nível da gema')
+              : number('ilvl', 'Item Level')}
+            {has('identified') && item.rarity !== 'normal' && (
+              <label className="field">
+                Identificação
+                <select
+                  value={item.identification ?? ''}
+                  onChange={(e) =>
+                    update({ identification: (e.target.value as Item['identification']) || undefined })
+                  }
+                >
+                  <option value="">Conferir no jogo</option>
+                  <option value="identified">Identificado</option>
+                  <option value="unidentified">Não identificado</option>
+                  {item.identification === 'inspect' && (
+                    <option value="inspect">Aguardando leitura</option>
+                  )}
+                </select>
+              </label>
+            )}
+            {has('reshaped') && !offer && (
+              <label className="field">
+                Reshape Gems · custo em ouro na prévia do NPC
+                <input
+                  type="number"
+                  min={1}
+                  step={1}
+                  value={item.reshapeGold ?? ''}
+                  placeholder="Se for converter esta gema"
+                  onChange={(e) => update({ reshapeGold: e.target.value ? +e.target.value : undefined })}
+                />
+              </label>
+            )}
+            {has('quality') && number('quality', 'Qualidade (%)')}
+            {has('qualityType') && (
+              <label className="field">
+                Tipo de Catalyst
+                <select
+                  value={item.qualityType ?? ''}
+                  onChange={(e) => update({ qualityType: e.target.value || undefined })}
+                >
+                  <option value="">Sem tipo confirmado</option>
+                  {cat.targets
+                    .find((t) => t.id === 'qualityType')
+                    ?.cap?.options?.map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                </select>
+              </label>
+            )}
+            {has('sockets') && number('sockets', 'Encaixes')}
+            {has('grantedSkillLevel') && number('grantedSkillLevel', 'Nível da habilidade concedida')}
+            {has('encounter') && (
+              <label className="field">
+                Encontro
+                <select
+                  value={item.encounter ?? ''}
+                  onChange={(e) => update({ encounter: e.target.value || undefined })}
+                >
+                  <option value="">Sem encontro</option>
+                  {cat.targets
+                    .find((t) => t.id === 'encounter')
+                    ?.cap?.options?.map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                </select>
+              </label>
+            )}
+            {has('allocation') && (
+              <label className="field">
+                Passiva
+                <input
+                  value={item.allocation ?? ''}
+                  onChange={(e) => update({ allocation: e.target.value || undefined })}
+                />
+              </label>
+            )}
+            {has('socketed') && (
+              <label className="field">
+                Augments, separados por vírgula
+                <input
+                  value={item.socketed?.join(',') ?? ''}
+                  onChange={(e) =>
+                    update({
+                      unboundConfirmed: false,
+                      socketed: e.target.value ? e.target.value.split(',') : [],
+                    })
+                  }
+                />
+              </label>
+            )}
+          </div>
+          <div className="row wrap-row">
+            {(['corrupted', 'mirrored', 'twiceCorrupted', 'sanctified'] as const).map((k, i) => (
+              <label className="check" key={k}>
+                <input
+                  type="checkbox"
+                  checked={!!item[k]}
+                  onChange={(e) =>
+                    update({
+                      [k]: e.target.checked,
+                      ...(k === 'twiceCorrupted' && e.target.checked
+                        ? { corrupted: true }
+                        : k === 'corrupted' && !e.target.checked
+                          ? { twiceCorrupted: false }
+                          : {}),
+                    })
+                  }
+                />
+                {['Corrompido', 'Espelhado', 'Dupla corrupção', 'Santificado'][i]}
+              </label>
+            ))}
+          </div>
+          {has('recovered') && !!item.socketed?.length && (
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={!!item.unboundConfirmed}
+                onChange={(e) => update({ unboundConfirmed: e.target.checked })}
+              />
+              Conferi que nenhum Augment está marcado Socket-Bound.
+            </label>
+          )}
+          {item.rarity === 'rare' && (has('desecration') || has('fractured')) && (
+            <>
+              <label className="field">
+                Estado de Desecration
+                <select
+                  value={item.desecration ?? ''}
+                  onChange={(e) => {
+                    const v = e.target.value as Item['desecration']
+                    update({
+                      ...emptyWell,
+                      desecration: v || undefined,
+                      unknownAffixes: v === 'hidden' ? 1 : emptyWell.unknownAffixes,
+                      wellOptions: v === 'offered' ? [{ id: '' }, { id: '' }, { id: '' }] : undefined,
+                    })
+                  }}
+                >
+                  <option value="">Ainda não verificado</option>
+                  <option value="none">Sem Desecrated, marca do Lord ou Omen ativo</option>
+                  {has('desecration') && <option value="hidden">Uma linha oculta</option>}
+                  {has('desecration') && !offer && (
+                    <option value="offered">Três opções visíveis no Well of Souls</option>
+                  )}
+                  <option value="revealed">Linha já revelada</option>
+                </select>
+              </label>
+              {choosing && (
+                <>
+                  <Notice>
+                    Insira apenas as opções que já estão na tela, na ordem exibida. A escolha ocupa a
+                    vaga da linha oculta. Adicione os outros afixos do item separadamente.
+                  </Notice>
+                  {item.wellOptions?.map((option, i) => {
+                    const target = mods.find((t) => t.id === option.id)
+                    const replace = (a: typeof option) =>
+                      update({ wellOptions: item.wellOptions?.map((old, j) => (j === i ? a : old)) })
+                    return (
+                      <div key={i} className="affix flow">
+                        <label className="field">
+                          Opção {i + 1}
+                          <select value={option.id} onChange={(e) => replace({ id: e.target.value })}>
+                            <option value="">Selecione o modificador</option>
+                            {mods
+                              .filter((t) => t.mod?.source === 'natural' && t.mod.side !== 'other')
+                              .map((t) => (
+                                <option key={t.id} value={t.id}>
+                                  {t.name} · {t.mod?.side === 'prefix' ? 'Prefixo' : 'Sufixo'}
+                                </option>
+                              ))}
+                          </select>
+                        </label>
+                        <div className="fields">
+                          <label className="field">
+                            Tier da opção {i + 1}
+                            <select
+                              value={option.tierId ?? ''}
+                              onChange={(e) => {
+                                const tier = target?.mod?.tiers.find((v) => v.id === e.target.value)
+                                replace({
+                                  id: option.id,
+                                  tierId: tier?.id,
+                                  tier: tier?.tier ?? undefined,
+                                  value:
+                                    tier && tier.min === tier.max ? (tier.min ?? undefined) : undefined,
+                                })
+                              }}
+                            >
+                              <option value="">Selecione</option>
+                              {target?.mod?.tiers.map((m) => (
+                                <option key={m.id} value={m.id}>
+                                  {m.tier ? 'T' + m.tier : m.id} · {m.text}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                          <label className="field">
+                            Valor da opção {i + 1}
+                            <input
+                              type="number"
+                              step="any"
+                              value={option.value ?? ''}
+                              onChange={(e) =>
+                                replace({
+                                  ...option,
+                                  value: e.target.value === '' ? undefined : +e.target.value,
+                                })
+                              }
+                            />
+                          </label>
+                        </div>
+                      </div>
+                    )
+                  })}
+                  <label className="field">
+                    Custo adicional para confirmar (ex)
+                    <input
+                      type="number"
+                      min={0}
+                      step="any"
+                      placeholder="Informe 0 se for gratuito"
+                      value={item.wellFee ?? ''}
+                      onChange={(e) =>
+                        update({ wellFee: e.target.value === '' ? undefined : +e.target.value })
+                      }
+                    />
+                  </label>
+                </>
+              )}
+            </>
+          )}
+          {item.implicits?.length ? (
+            <p className="muted">Implícitos · {item.implicits.join(', ')}</p>
+          ) : null}
+          {item.unknownAffixes ? (
+            <Notice>
+              Há {item.unknownAffixes} afixo(s) desconhecido(s). Cole o item novamente para
+              identificá-los.
+            </Notice>
+          ) : null}
+          {item.affixes.map((a, i) => {
+            const target = mods.find((t) => t.id === a.id)
+            const modify = (v: Partial<typeof a>) =>
+              update({ affixes: item.affixes.map((m, j) => (i === j ? { ...m, ...v } : m)) })
+            return (
+              <div key={i} className="affix">
+                <div className="row">
+                  {target?.name ?? a.id}
+                  <Button
+                    className="ml-auto"
+                    variant="icon"
+                    aria-label="Remover afixo"
+                    onClick={() => update({ affixes: item.affixes.filter((_, j) => i !== j) })}
+                  >
+                    <X />
+                  </Button>
+                </div>
+                <div className="fields three">
+                  <label className="field">
+                    Valor
+                    <input
+                      type="number"
+                      value={a.value ?? ''}
+                      onChange={(e) => modify({ value: e.target.value ? +e.target.value : undefined })}
+                    />
+                  </label>
+                  <label className="field">
+                    Tier
+                    <select
+                      value={a.tierId ?? ''}
+                      onChange={(e) => {
+                        const tt = target?.mod?.tiers.find((v) => v.id === e.target.value)
+                        modify({ tierId: tt?.id, tier: tt?.tier ?? undefined })
+                      }}
+                    >
+                      <option value="">Inferir</option>
+                      {target?.mod?.tiers.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.tier ? 'T' + m.tier : m.id} · {m.text}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={!!a.fractured}
+                      onChange={(e) => modify({ fractured: e.target.checked })}
+                    />
+                    Fraturado
+                  </label>
+                </div>
+              </div>
+            )
+          })}
+          {!!mods.length && item.rarity !== 'normal' && (
+            <div className="row">
+              <select
+                value={selected}
+                aria-label="Adicionar afixo"
+                onChange={(e) => select(e.target.value)}
+              >
+                <option value="">Selecione um afixo</option>
+                {mods.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name} · {t.mod?.side}
+                  </option>
+                ))}
+              </select>
+              <Button
+                disabled={!selected}
+                variant="outline"
+                onClick={() => {
+                  update({ affixes: [...item.affixes, { id: selected }] })
+                  select('')
+                }}
+              >
+                <Plus />
+                Incluir
+              </Button>
+            </div>
+          )}
+          {offer && (
+            <label className="field">
+              Preço da oferta em ex
+              <input
+                type="number"
+                min={0}
+                step="any"
+                value={price}
+                onChange={(e) => charge(e.target.value)}
+              />
+            </label>
+          )}
+          {parsed && !!(parsed.warnings.length || parsed.unresolved.length) && (
+            <label className="check">
+              <input type="checkbox" checked={reviewed} onChange={(e) => review(e.target.checked)} />
+              Revisei as linhas e corrigi os valores do item.
+            </label>
+          )}
+          <Button
+            onClick={submit}
+            disabled={
+              busy ||
+              incomplete ||
+              !!(parsed && (parsed.warnings.length || parsed.unresolved.length) && !reviewed)
+            }
+          >
+            <Check />
+            {offer ? 'Adicionar oferta' : 'Usar este item'}
+          </Button>
+        </>
+      )}
+      {problem && <Notice danger>{problem}</Notice>}
+    </div>
+  )
+}
+
+export function Prices({
+  market,
+  prefs,
+  extra,
+  save,
+  refresh,
+  loading,
+  inventory = false,
+}: {
+  market?: MarketSnapshot
+  prefs: Inputs
+  extra: PriceItem[]
+  save: (p: Inputs) => void
+  refresh: () => void
+  loading: boolean
+  inventory?: boolean
+}) {
+  const [q, search] = useState('')
+  const [values, set] = useState(prefs)
+  const [limit, more] = useState(50)
+  const [only, filter] = useState(false)
+  const quotes = market?.quotes ?? {}
+  const list = new Map<string, string>()
+  for (const r of extra) list.set(r.id, r.name)
+  for (const k of [...Object.keys(values.prices), ...Object.keys(values.owned), ...Object.keys(quotes)])
+    if (!list.has(k)) list.set(k, quotes[k]?.name ?? k)
+  list.delete('well-confirmation')
+  list.set('gold', 'Gold · Ouro para serviços')
+  const visible = [...list].filter(
+    ([k, name]) =>
+      fold(name + ' ' + k).includes(fold(q)) &&
+      (!only || values.prices[k] != null || values.owned[k] || extra.some((r) => r.id === k)),
+  )
+  function edit(k: string, field: keyof Inputs, v: string) {
+    const copy = { ...values[field] }
+    if (v === '') delete copy[k]
+    else copy[k] = +v
+    set({ ...values, [field]: copy })
+  }
+  const statuses: Record<string, string> = {
+    unit: 'Unidade',
+    estimated: 'Estimativa',
+    unknown: 'Sem cotação',
+    low_liquidity: 'Baixa liquidez',
+    stale: 'Vencido',
+    conflicting: 'Fontes divergentes',
+  }
+  return (
+    <form
+      className="flow"
+      onSubmit={(e) => {
+        e.preventDefault()
+        save(values)
+      }}
+    >
+      <div className="row">
+        <p>
+          {loading
+            ? 'Consultando a liga…'
+            : market?.updatedAt
+              ? 'POE2 Scout · ' + time(market.updatedAt) + ' BRT'
+              : 'Preços manuais'}
+        </p>
+        <Button variant="icon" aria-label="Atualizar cotações" type="button" onClick={refresh}>
+          <RefreshCw />
+        </Button>
+      </div>
+      {market?.warnings.map((w) => (
+        <Notice key={w}>{w}</Notice>
+      ))}
+      <p className="muted">
+        {inventory
+          ? 'Informe quantas unidades você já tem. O cálculo desconta as unidades disponíveis.'
+          : 'Substitua qualquer estimativa em ex. Deixe em branco para usar a cotação disponível. Zero significa custo informado de 0 ex.'}
+      </p>
+      <SearchBox value={q} onChange={search} placeholder="Buscar material ou base" />
+      <label className="check">
+        <input type="checkbox" checked={only} onChange={(e) => filter(e.target.checked)} />
+        Somente itens do plano ou editados
+      </label>
+      <div className="price-list">
+        <div className="price-row header">
+          <span>Recurso</span>
+          <span>Preço em ex</span>
+          <span>Estoque</span>
+        </div>
+        {visible.slice(0, limit).map(([k, name]) => {
+          const quote = quotes[k]
+          return (
+            <div key={k} className="price-row">
+              <div>
+                <strong>{name}</strong>
+                <small>
+                  {quote
+                    ? (statuses[quote.status] ?? '—') + ' · ' + ex(quote.ex)
+                    : k === 'gold'
+                      ? 'Somente estoque'
+                      : 'Cotação manual'}
+                </small>
+              </div>
+              <input
+                type="number"
+                min={0}
+                max={1e9}
+                step="any"
+                disabled={k === 'exalted-orb' || k === 'gold'}
+                aria-label={'Preço de ' + name}
+                placeholder={quote?.ex != null ? String(+quote.ex.toFixed(5)) : '—'}
+                value={values.prices[k] ?? ''}
+                onChange={(e) => edit(k, 'prices', e.target.value)}
+              />
+              <input
+                type="number"
+                min={0}
+                max={1e7}
+                step={1}
+                aria-label={'Estoque de ' + name}
+                placeholder="0"
+                value={values.owned[k] ?? ''}
+                onChange={(e) => edit(k, 'owned', e.target.value)}
+              />
+            </div>
+          )
+        })}
+        {!visible.length && <Empty>Sem resultados para a busca.</Empty>}
+        {visible.length > limit && (
+          <button type="button" className="textbtn" onClick={() => more(limit + 50)}>
+            Carregar mais
+          </button>
+        )}
+      </div>
+      <Button type="submit">
+        <Check />
+        Salvar {inventory ? 'inventário' : 'preços'}
+      </Button>
+    </form>
+  )
+}
+
+export function Offers({ form, set, close }: { form: Form; set: (v: Form) => void; close: () => void }) {
+  const cat = useCatalog(form.classId, form.baseId)
+  const [adding, add] = useState(false)
+  if (adding)
+    return (
+      <ImportEditor
+        form={form}
+        base={cat.base}
+        offer
+        confirm={(item, price) => {
+          set({
+            ...form,
+            baseId: form.baseId === item.baseId ? form.baseId : undefined,
+            starts: [...(form.starts ?? []), { item, price: price! }],
+          })
+          add(false)
+        }}
+      />
+    )
+  return (
+    <div className="flow">
+      <p>
+        Compare o custo de ofertas de bases prontas ou parcialmente modificadas com os demais pontos de
+        partida.
+      </p>
+      {form.starts?.map((s, i) => (
+        <div key={i} className="row">
+          {cat.bases.find((b) => b.id === s.item.baseId)?.name} · {s.item.rarity} · {ex(s.price)}
+          <Button
+            className="ml-auto"
+            variant="icon"
+            aria-label="Remover oferta"
+            onClick={() => set({ ...form, starts: form.starts?.filter((_, j) => j !== i) })}
+          >
+            <X />
+          </Button>
+        </div>
+      ))}
+      <Button variant="outline" onClick={() => add(true)}>
+        <Plus />
+        Adicionar oferta da categoria {className(form.classId)}
+      </Button>
+      <Button onClick={close}>Concluir</Button>
+    </div>
+  )
+}
+
+export function Trade({
+  form,
+  base,
+  targets,
+  item,
+}: {
+  form: Form
+  base?: Base
+  targets: Target[]
+  item?: Item | null
+}) {
+  const input = {
+    base: base?.name,
+    itemClass: form.classId,
+    ilvl: item?.ilvl,
+    rarity: item?.rarity,
+    quality: item?.quality,
+    sockets: item?.sockets,
+    gemLevel: item?.gemLevel,
+    mirrored: item?.mirrored ?? false,
+    corrupted: item?.corrupted ?? false,
+    modifiers: item?.affixes.map((a) => {
+      const t = targets.find((v) => v.id === a.id)
+      const tier = t?.mod?.tiers.find((v) => v.id === a.tierId)
+      return {
+        name: t?.mod?.name ?? a.id,
+        min: a.value ?? tier?.min ?? undefined,
+        max: a.value ?? tier?.max ?? undefined,
+        fractured: !!a.fractured,
+      }
+    }),
+  }
+  const { data, error } = useQuery({
+    queryKey: ['trade', input],
+    queryFn: () =>
+      api<{ filters: string[]; url: string | null; warnings: string[] }>('market/base-search', input),
+  })
+  return (
+    <div className="flow">
+      {error ? (
+        <Notice danger>{error.message}</Notice>
+      ) : !data ? (
+        <p>Preparando filtros…</p>
+      ) : (
+        <>
+          {data.filters.map((s, i) => (
+            <div key={i}>{s}</div>
+          ))}
+          <Notice>{data.warnings.join(' ')}</Notice>
+          {data.url && (
+            <Button asChild>
+              <a href={data.url} target="_blank" rel="noreferrer">
+                <ExternalLink />
+                Abrir Trade da liga
+              </a>
+            </Button>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+export const baseInput = (b?: Base): PriceItem[] => (b ? [{ id: slug(b.name), name: b.name }] : [])

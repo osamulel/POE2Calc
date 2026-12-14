@@ -1,0 +1,20 @@
+{
+  "patch": "1.0.0 Hotfix 9",
+  "baseId": "Metadata/Items/Armours/Boots/FourBootsStr1",
+  "source": "https://poe2db.tw/us/Boots_str#ModifiersCalc",
+  "method": "https://poe2db.tw/us/weightings",
+  "sourceHash": "ac6bd2ffa391884941e317aaeb43c6cef4b3d795b215de3d4dbae6d0c7cfd77b",
+  "status": "UNVERIFIED",
+  "reason": "Ausência de amostra datada para a liga 1.0, de confirmação de sorteio e de nova medição após a desativação do Recombinator. Não importar no motor.",
+  "rows": 129,
+  "catalogRows": 129,
+  "matched": 129,
+  "unmatched": [],
+  "weightCounts": {
+    "1000": 92,
+    "250": 6,
+    "750": 5,
+    "800": 11,
+    "500": 15
+  }
+}

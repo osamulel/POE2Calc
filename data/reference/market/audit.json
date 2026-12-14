@@ -1,0 +1,961 @@
+{
+  "league": "Conquerors of Wraeclast",
+  "patch": "1.0.0 Hotfix 9",
+  "source": "POE2 Scout",
+  "snapshotId": 458937,
+  "updatedAt": "2026-12-14T14:00:00.000Z",
+  "fetchedAt": "2026-12-14T15:38:58.550Z",
+  "warnings": [],
+  "totals": {
+    "unit": 1,
+    "estimated": 409,
+    "conflicting": 121,
+    "low_liquidity": 87,
+    "unknown": 1
+  },
+  "pricedIncludingUnit": 410,
+  "excludedCount": 20,
+  "activeActions": 610,
+  "inputs": 537,
+  "missingCount": 194,
+  "byFamily": [
+    {
+      "name": "encounter",
+      "resources": 4,
+      "missing": 0
+    },
+    {
+      "name": "acquisition",
+      "resources": 0,
+      "missing": 0
+    },
+    {
+      "name": "reforge",
+      "resources": 98,
+      "missing": 57
+    },
+    {
+      "name": "combine",
+      "resources": 7,
+      "missing": 2
+    },
+    {
+      "name": "castle",
+      "resources": 0,
+      "missing": 0
+    },
+    {
+      "name": "class-specific",
+      "resources": 0,
+      "missing": 0
+    },
+    {
+      "name": "instilling",
+      "resources": 0,
+      "missing": 0
+    },
+    {
+      "name": "augments",
+      "resources": 198,
+      "missing": 75
+    },
+    {
+      "name": "runeforging",
+      "resources": 9,
+      "missing": 3
+    },
+    {
+      "name": "gems",
+      "resources": 51,
+      "missing": 22
+    },
+    {
+      "name": "desecration",
+      "resources": 11,
+      "missing": 0
+    },
+    {
+      "name": "augment-sockets",
+      "resources": 1,
+      "missing": 0
+    },
+    {
+      "name": "affixes",
+      "resources": 18,
+      "missing": 2
+    },
+    {
+      "name": "gem-sockets",
+      "resources": 3,
+      "missing": 0
+    },
+    {
+      "name": "conversion",
+      "resources": 4,
+      "missing": 0
+    },
+    {
+      "name": "quality",
+      "resources": 31,
+      "missing": 8
+    },
+    {
+      "name": "corruption",
+      "resources": 6,
+      "missing": 1
+    },
+    {
+      "name": "essences",
+      "resources": 78,
+      "missing": 34
+    },
+    {
+      "name": "copy",
+      "resources": 1,
+      "missing": 1
+    },
+    {
+      "name": "fracture",
+      "resources": 1,
+      "missing": 0
+    },
+    {
+      "name": "preview",
+      "resources": 1,
+      "missing": 0
+    },
+    {
+      "name": "identify",
+      "resources": 1,
+      "missing": 0
+    },
+    {
+      "name": "infusion",
+      "resources": 4,
+      "missing": 0
+    },
+    {
+      "name": "extraction",
+      "resources": 1,
+      "missing": 0
+    },
+    {
+      "name": "sacrifice",
+      "resources": 3,
+      "missing": 2
+    },
+    {
+      "name": "siphon",
+      "resources": 1,
+      "missing": 1
+    },
+    {
+      "name": "unique",
+      "resources": 1,
+      "missing": 0
+    },
+    {
+      "name": "alloys",
+      "resources": 13,
+      "missing": 4
+    },
+    {
+      "name": "jewel-crafting",
+      "resources": 26,
+      "missing": 3
+    },
+    {
+      "name": "auxiliary-effects",
+      "resources": 5,
+      "missing": 1
+    },
+    {
+      "name": "omens",
+      "resources": 23,
+      "missing": 4
+    },
+    {
+      "name": "sagas",
+      "resources": 4,
+      "missing": 0
+    }
+  ],
+  "missing": [
+    {
+      "id": "Metadata/Items/Amulets/FourAmulet3",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Amulets/FourAmulet4",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Amulets/FourAmulet5",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyAddEquipmentSocketShard",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceInsanity",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyDuplicate",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyEssenceAttack",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyEssenceAttribute",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyEssenceDefences",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyEssenceFire",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyEssenceFireResist",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyEssenceLightningResist",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyEssenceSpeedCaster",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyFlaskQuality",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceAlly",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttack",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttribute",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceCaster",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceCold",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceDefences",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceFire",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceLife",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceLightning",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceRarity",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyGreaterEssenceSpeed",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyIncursionCorruptTablet",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyIncursionMutateCorruptionEnchantArmour",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyIncursionMutateCorruptionEnchantWeapon",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyIncursionVaalIncubator",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyJewelQualityAttack",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyJewelQualityAttribute",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyJewelQualityLightning",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyJewelQualityMana",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyJewelQualityPhysical",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyJewelQualitySpeed",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyJewelleryQualityChaos",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceAlly",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceAttack",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceAttribute",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceCaster",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceChaos",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceCold",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceColdResist",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceCritical",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceFire",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceLightning",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceMana",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceRarity",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyLesserEssenceSpeedCaster",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyPerfectEssenceColdResist",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyPerfectEssenceCritical",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyPerfectEssenceFire",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyPerfectEssenceMana",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyPerfectEssencePhysical",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyPerfectEssenceSpeed",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel13",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel17",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRareShard",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyUpgradeToMagic2",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy13",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy4",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy7",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyVerisiumMetal1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique2",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/DistilledEmotion1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost2",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/Currency/GoldCoin",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Currency/OmenGambleNoGoldCost",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod2",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/OmenOnChanceAncientOrb",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Currency/OmenOnExaltAddPrefixes",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/ReservationGemUncut12",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/ReservationGemUncut13",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/ReservationGemUncut16",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/ReservationGemUncut5",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/ReservationGemUncut9",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut10",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut11",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut12",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut13",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut14",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut15",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut16",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut17",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut18",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut3",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemUncut5",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SupportGemUncut1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Gems/SupportGemUncut2",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/Jewels/JewelDex",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Jewels/JewelInt",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Jewels/JewelRadiusDex",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Jewels/JewelRadiusInt",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Jewels/JewelRadiusStr",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Jewels/JewelStr",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier1",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier10",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier11",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier12",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier13",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier14",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier2",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier3",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier4",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier5",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier6",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier7",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier8",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/Maps/MapKeyTier9",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/AugmentAnoint",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/CarvedCunning",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/CarvedTenacity",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/IdolCorrupted2",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/IdolCorrupted3",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/IdolSpecial6",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/KurgalsGaze",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneCold",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneConvertChaos",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneConvertFire",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneConvertLightning",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneDexterityGreater",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneDexterityPerfect",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneFire",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneFireGreater",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneIntelligenceGreater",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneIntelligencePerfect",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneLifeGreater",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneLifeRecoveryGreater",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneLifeRecoveryLesser",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneLifeRecoveryPerfect",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneLightning",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneLightningLesser",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneManaLesser",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneManaPerfect",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneManaRecovery",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneManaRecoveryLesser",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneManaRecoveryPerfect",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients10",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients11",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients12",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients15",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients16",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients19",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients21",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients22",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients26",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients3",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneOfTheAncients8",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneSpecial10",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneSpecial13",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneSpecial17",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneSpecial20",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneSpecial25",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneStrengthGreater",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneStrengthPerfect",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneStun",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneStunLesser",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWard1Lesser",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWard1Perfect",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWard2Lesser",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWard2Normal",
+      "status": "missing"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWardSpecial1",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWardSpecial14",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWardSpecial15",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWardSpecial16",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWardSpecial19",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWardSpecial2",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWardSpecial8",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWardSpecial9",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/RuneWarpingDestructionInfluence",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/SoulCoreChaos",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/SoulCoreCrit",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/SoulCoreFreeze",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/SoulCoreIgnite",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/SoulCoreSpecial12",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/SoulCoreSpecial13",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/SoulCoreSpecial14",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/SoulCoreSpecial4",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/SoulCoreSpecial5",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/TalismanBear",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/TalismanCat",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/TalismanSnake",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/TalismanSpecial3",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/TalismanWolf",
+      "status": "conflicting"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/ThesisOfBlood",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/ThesisOfSacrifice",
+      "status": "low_liquidity"
+    },
+    {
+      "id": "Metadata/Items/SoulCores/ThesisOfSouls",
+      "status": "low_liquidity"
+    }
+  ]
+}

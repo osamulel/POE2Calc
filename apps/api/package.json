@@ -1,0 +1,17 @@
+{
+  "name": "@poe2/api",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node --use-env-proxy --watch --import tsx index.ts",
+    "start": "node --use-env-proxy --import tsx index.ts"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/swagger": "^9.10.0",
+    "@poe2/database": "workspace:*",
+    "@poe2/worker": "workspace:*",
+    "fastify": "^5.12.9"
+  }
+}

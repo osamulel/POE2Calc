@@ -1,0 +1,69 @@
+name: Verificação
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MARKET_DISABLED: '1'
+      TEST_DATABASE_URL: postgres://postgres:localtest@127.0.0.1:5432/postgres
+      TEST_REDIS_URL: redis://127.0.0.1:6379
+      NEXT_TELEMETRY_DISABLED: '1'
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: localtest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm data:validate
+      - run: pnpm data:research
+      - run: pnpm data:coverage
+      - run: git diff --exit-code -- data/normalized/coverage.json data/normalized/matrix.csv docs/ITEMS_MATRIX.md
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - run: pnpm benchmark
+      - run: docker compose config --quiet
+        env:
+          POSTGRES_PASSWORD: localtest
+
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      POSTGRES_PASSWORD: localtest
+      MARKET_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: docker compose up --build -d --wait --wait-timeout 180
+      - run: node infrastructure/deployment/smoke.mjs
+      - if: failure()
+        run: docker compose logs --tail=100 api worker web migrate
+      - if: always()
+        run: docker compose down
