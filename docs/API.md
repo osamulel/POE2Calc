@@ -57,7 +57,7 @@ Todos os caminhos da tabela têm prefixo `/api`. A notação `{id}` representa U
 | GET `/market/prices` | — | Unidade, preços, detalhes de conversão, fonte, datas e avisos |
 | POST `/market/base-search` | Filtros do schema em `packages/market/search.ts` | Link para a liga e filtros a aplicar manualmente |
 | GET `/recipes/{id}` | ID da receita | Política, etapas, métricas e compras |
-| POST `/recipes/{id}/advance` | `{stepId,outcomeId,budget?}` | Decisão e novo estado conforme a política e o orçamento informado |
+| POST `/recipes/{id}/advance` | `{stepId,outcomeId,budget}` com saldo obrigatório no modo `chance` | Decisão e novo estado conforme a política e o orçamento informado |
 
 A paginação retorna `{items,total,offset,limit}` e recebe `q`, `classId`, `baseId`, `offset` e `limit` como parâmetros de consulta. O início padrão é zero e a página padrão tem 100 entradas, com limite de 1.000. Use identificadores do catálogo e codificação de URL para barras e espaços.
 
@@ -68,6 +68,15 @@ As definições TypeScript estão em `packages/domain` e `packages/recipe-genera
 O estado progride de `queued` a `running` e termina em `completed`, `failed` ou `cancelled`. Os marcos de progresso representam fases do trabalho, sem estimar o tempo restante. Eles marcam entrada em fila, execução, carregamento do domínio, gravação e conclusão com 0, 10, 40, 95 e 100. O SSE lê o estado a cada 250 ms e publica alterações, então etapas rápidas podem aparecer agrupadas. Conexões encerram após 30 segundos ou em estado terminal. O EventSource nativo reconecta em caso de encerramento intermediário. Feche-o explicitamente ao receber o estado final.
 
 A fila deduplica pedidos equivalentes dentro do escopo do cookie aleatório `poe_session`, com validade de um dia, HttpOnly e SameSite Strict. Preserve o cookie ao testar o cache. A mesma requisição de outro navegador recebe outro processamento. O cancelamento afeta todos os observadores do mesmo ID e se encerra quando a gravação inicia. A posse do ID permite consultar o resultado. Trate a URL como privada. Este modelo não oferece autenticação por conta.
+
+## Afixos, hipóteses e acompanhamento
+
+- `GET /items/modifiers` com `baseId` expõe `weightSource` e `estimatedWeight` nos tiers naturais. O campo `weight` continua reservado ao valor confirmado. Com somente `classId`, o retorno cobre a classe inteira. O mesmo vale para as propriedades de `/crafting/actions`.
+- Em `PlanRequest`, `baseLevel` fixa o iLvl da compra gerada, de 1 a 100. Ofertas e itens já existentes preservam seu nível real. Para alvos naturais envie o ID exato de `priceInputs`, incluindo `-ilvl-N`. O estoque e a cotação de uma peça de outro nível ficam separados.
+- `naturalRolls` aceita estimativas por padrão. Use `false` para excluí-las. `weightOverrides` exige `baseId` e aceita até 500 pesos positivos, de 0,000001 a 1 bilhão, por ID de tier dessa base. O estado de um sorteio ajustado é `MANUAL`. Se faltar um concorrente, o sorteio é omitido e a auditoria registra a lacuna.
+- `recoverRegal: true` permite avaliar uma recuperação na base fixa ou importada quando resta uma linha natural a obter após a promoção. Confira a descrição dos estados em [Interações](INTERACTIONS.md). As etapas oferecem `roll`, `rollOptions` e, nas compras comparadas, `levels`. As [métricas da tentativa](RECIPE_GENERATION.md) distinguem uma peça da política completa.
+- O avanço HTTP é uma projeção sem estado de sessão no servidor. Em `chance`, envie o saldo inicial no primeiro avanço e `remaining` no seguinte, mesmo após uma recompra. Omitir o saldo retorna HTTP 400. Em `cost` a omissão usa o saldo de referência. O cliente conserva o histórico.
+- `POST /market/base-search` inclui `uniqueName` e `allocation` nos filtros manuais de uma oferta de único observado. O nome informado não confirma o acesso à peça nem suas demais propriedades.
 
 ## Limites e falhas
 

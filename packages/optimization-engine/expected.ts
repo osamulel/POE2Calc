@@ -30,43 +30,76 @@ function proper(model: Model, meter: Meter) {
   }
 }
 
-function advantage(move: Move, costs: number[], i: number) {
+// A margem precisa considerar as parcelas *antes* de subtrair os dois valores.
+// Com reinício frequente, uma diferença da ordem de um ulp no custo de compra
+// bastaria para alternar indefinidamente entre duas bases equivalentes.
+function advantage(move: Move, i: number, values: number[], scales = values) {
   let total = 0
   let magnitude = 0
   for (const e of move.edges) {
-    const delta = e.p * (e.cost + (costs[e.to]! - costs[i]!))
-    total += delta
-    magnitude += Math.abs(delta)
+    total += e.p * (e.cost + (values[e.to]! - values[i]!))
+    // Num laço próprio a diferença é zero exato, mesmo se a saída for raríssima.
+    magnitude += e.p * (e.cost + (e.to === i ? 0 : scales[e.to]! + scales[i]!))
   }
-  return Math.abs(total) <= 64 * Number.EPSILON * magnitude ? 0 : total
+  if (Math.abs(total) > 64 * Number.EPSILON * magnitude) return total
+}
+
+// Se o gasto de UMA tentativa for pequeno perto da média até acertar, trocar a
+// origem dos valores evita perder uma melhoria real de preço. Interrompa o
+// processo ao voltar ao estado r. Então V(i)-V(r) = E[gasto até parar | i]
+//                                  - P(meta antes de r | i) V(r).
+function relativeValues(model: Model, policy: Policy, rhs: number[], costs: number[], meter: Meter) {
+  const incoming = model.states.map(() => 0)
+  policy.forEach((m, i) => {
+    for (const e of m?.edges ?? [])
+      if (e.to !== i && policy[e.to]) incoming[e.to] = incoming[e.to]! + e.p
+  })
+  const r = incoming.reduce((best, n, i) => (n > incoming[best]! ? i : best), model.start)
+  const stopped = policy.slice()
+  stopped[r] = undefined
+  const spending = rhs.slice()
+  spending[r] = 0
+  const success = model.states.map((s) => Number(s.goal))
+  const [paid, won] = linear(stopped, [spending, success], meter)
+  const values = paid!.map((v, i) => v - won![i]! * costs[r]!)
+  const scales = paid!.map((v, i) => v + won![i]! * costs[r]!)
+  return { values, scales }
 }
 
 export function expected(model: Model, meter: Meter) {
   const { states, start } = model
-  const { safe, policy } = proper(model, meter)
-  if (!safe[start]) return undefined
+  const initial = proper(model, meter)
+  if (!initial.safe[start]) return undefined
+  let policy = initial.policy
   let costs: number[]
   while (true) {
     meter.spend(model.size)
     meter.states += states.length
     const rhs = policy.map((m) => m?.edges.reduce((v, e) => v + e.p * e.cost, 0) ?? 0)
     costs = linear(policy, [rhs], meter)[0]!
+    const next = policy.slice()
+    let shifted: ReturnType<typeof relativeValues> | undefined
     let changed = false
     states.forEach((s, i) => {
       if (!policy[i]) return
       let best = 0
       for (const m of s.moves) {
-        if (m === policy[i] || m.edges.some((e) => !safe[e.to])) continue
-        const v = advantage(m, costs, i)
+        if (m === policy[i] || m.edges.some((e) => !initial.safe[e.to])) continue
+        let v = advantage(m, i, costs)
+        if (v === undefined) {
+          shifted ??= relativeValues(model, policy, rhs, costs, meter)
+          v = advantage(m, i, shifted.values, shifted.scales) ?? 0
+        }
         // Empates mantêm a testemunha própria. Uma troca neutra poderia induzir um ciclo gratuito.
         if (v < best) {
           best = v
-          policy[i] = m
+          next[i] = m
           changed = true
         }
       }
     })
     if (!changed) break
+    policy = next
   }
   const unit = states.map((_, i) => (i === start ? 1 : 0))
   const flow = linear(policy, [unit], meter, false, true)[0]!

@@ -15,6 +15,12 @@ O estado decisivo é a peça **depois da última observação**. Use os IDs de b
 | Reforja em bancada                      | Conferir todas as entradas, nível mínimo entre elas, raridade permitida, componentes inseridos e prévia.                                                     | As três peças deixam de existir. Nenhuma continua disponível para venda, outro craft ou tentativa adicional.                                                                                                                                               |
 | Espelhamento                            | Terminar antes as mudanças necessárias. Exigir original equipável não único, sem corrupção, espelhamento ou santificação.                                    | [Mirror of Kalandra](https://www.poe2wiki.net/wiki/Mirror_of_Kalandra) conserva o original e produz a cópia bloqueada. A wiki indica que a cópia perde os Augments comuns não vinculados. Validar essa exceção antes de combinar metas de cópia e encaixe. |
 
+## Recuperação após Regal Orb
+
+Em uma base fixa ou importada com um único afixo natural restante, a opção de recuperação registra a família da linha efetivamente observada na promoção para raro. Um grupo já ocupado, uma proibição ou a falta de vaga pode impedir a segunda adição. O planejador compara reservar a peça e voltar à compra com o uso de Exalted Orb, suas variantes e, quando elegível, um Omen de lado. Cada alternativa usa o conjunto recalculado, o estoque remanescente e os preços informados. Só o ramo observado deve ser seguido.
+
+Uma linha híbrida com Mana e Espírito ocupa um grupo diferente da linha simples de Espírito. Ao filtrar o resultado, confira a descrição inteira e a decisão de concluir ou continuar. O [ensaio com cetros e botas](research/ROLL_AUDIT.md) compara os ramos com uma enumeração independente.
+
 ## Informação disponível e Omens
 
 [Hinekora’s Lock](https://www.poe2wiki.net/wiki/Hinekora%27s_Lock) cria uma prévia na peça. Ao passar uma currency sobre ela, a interface pode mostrar um resultado diferente por variante ou Omen ativo. Registrar **apenas o que foi exibido**. Qualquer modificação da peça invalida a previsão anterior, inclusive adicionar qualidade ou encaixe. Uma escolha futura no Well of Souls continua oculta. A wiki exclui gemas e itens corrompidos, espelhados, santificados ou imutáveis. A cobertura de prévias de bancadas e Vaal Siphoner permanece pendente.

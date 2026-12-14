@@ -9,6 +9,8 @@ Na raiz do repositório, use Node.js 24, pnpm 11.25.0 e Python 3. Para reproduzi
 ```bash
 pnpm install --frozen-lockfile
 pnpm data:validate
+pnpm data:weights
+pnpm data:natural
 pnpm data:research
 pnpm data:coverage
 pnpm lint
@@ -32,6 +34,10 @@ O build inclui a checagem de tipos. Para verificar apenas TypeScript, execute `p
 | `pnpm exec tsx scripts/research/recipes.ts`                                    | Combinações da bancada, passivas, encaixes e qualidade de gema com os materiais em estoque.                       |
 | `pnpm test:e2e`                                                                | Fluxos completos em Chromium com interface, API, planejador, execução e histórico local.                          |
 | `pnpm benchmark`                                                               | Distribuição de tempos por cenário. Consulte [Desempenho](PERFORMANCE.md) para interpretar os limites do ensaio.  |
+
+### Conferência da versão 0.2.0
+
+`pnpm data:weights` confere o arquivo de estimativas e executa sete testes Python. `pnpm data:natural` confronta o relatório de 552 casos e percorre 1.316 bases, mantendo os controles sintéticos separados. Para investigar o caso do cetro, execute `pnpm exec vitest run tests/integration/plan-regressions.test.ts tests/mathematical/rolls.test.ts` e `pnpm test:e2e cetro.spec.ts`. O relatório de [cenários](research/SCENARIOS.md) mapeia os exemplos e os casos de seleção exigidos.
 
 ### PostgreSQL e Redis
 

@@ -11,6 +11,14 @@ O gerador em [packages/recipe-generator](../packages/recipe-generator/index.ts) 
 5. O assistente exibe **continuar**, **recuperar**, **recomeçar**, **concluir** ou **parar**. A classificação de recuperação serve à navegação. A próxima ação vem do estado e do saldo. Uma perda pode levar à compra de outra peça. O estoque daquela tentativa já foi consumido.
 6. Se o custo efetivo mudar no modo de chance, a interface pede outro cálculo com o saldo observado. Para resultados que não aparecem na lista, use **Outro resultado ou item diferente**, revise o estoque, cole a peça ou reinicie sem ela. O histórico registra evento, custo, observação e horário. A correção de um gasto anterior exige informar o saldo restante atualizado.
 
+## Tentativa, perda e saldo
+
+- `firstAttempt` mede a chance até o primeiro sucesso, abandono, destruição ou parada na peça inicial efetivamente usada. Inclui ramos de recuperação na mesma peça. Em uma prévia, usa a política estrutural da prévia.
+- `restartChance` mede a chance de iniciar outra peça após a primeira. `destructionChance` mede a chance de perder a primeira peça por destruição explícita. Reservar uma peça preserva o item sem atribuir preço de revenda.
+- `expectedAttempts` usa as visitas esperadas às compras mais o primeiro item se utilizado. A soma é limitada pelo saldo no objetivo de chance. Em cenários que não permitem reconhecer a fronteira da tentativa, a informação pode ser omitida.
+- A seção de rolagem mostra os pesos, limites e as demais opções na mesma peça. O iLvl comparado é o da compra se a política reservar o item importado. Na recuperação, diferentes ramos podem consumir o mesmo recurso em etapas mutuamente exclusivas. A média de consumo usa o fluxo de cada ramo.
+- A [API](API.md) exige o saldo corrente ao avançar no modo de chance. Em um reinício, os recursos já utilizados saíram do estoque. Uma falha em um Regal pode exigir um novo cálculo conforme o afixo observado.
+
 ## Comparação e compras
 
 | Campo | Interpretação |

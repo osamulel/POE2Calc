@@ -69,3 +69,7 @@ O diálogo normal usa até 520 px e o amplo até 660 px. A altura máxima de 90%
 ## Verificação de contraste
 
 Cálculo segundo a [luminância relativa da WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance) usando cores sólidas nominais. As amostras de texto principal, legenda e dourado sobre `#13191f` resultam em 14,11 para 1, 7,76 para 1 e 9,80 para 1. O texto escuro sobre a extremidade mais escura do botão principal atinge 8,13 para 1. O anel de foco sobre esse painel alcança 10,92 para 1. A medição não abrange toda composição com cenário, opacidade ou gradientes. Repetir a inspeção ao mudar os temas e conferir [contraste não textual e limites dos controles](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Os resultados são amostras, sem certificação de acessibilidade.
+
+### Resultados com muitos ramos
+
+O cartão de uma tentativa informa a origem dos pesos e mantém o iLvl escolhido perto do percentual. A comparação de estratégias imprime o saldo ao lado de chances acumuladas. Ramos com nomes parecidos exibem o verbo da decisão e a etapa correspondente. A busca de resultados informa a quantidade restante em região de status. A [revisão](agents/UX_REVIEW.md) descreve os atalhos de teclado e a ordem das ações em telas estreitas.

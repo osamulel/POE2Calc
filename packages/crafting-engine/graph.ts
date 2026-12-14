@@ -5,6 +5,9 @@ import type { Graph } from '../optimization-engine/model.js'
 import { assertDistribution } from '../probability-engine/index.js'
 import { desecrate, wellErrors } from './desecration.js'
 import { affixActions } from './affixes.js'
+import { naturalActions, naturalProjection } from './natural.js'
+import { levelSearch } from './levels.js'
+import { implicitOptions, socketLimit } from './capabilities.js'
 import { logCoverage, permitted } from './evidence.js'
 import {
   corruptionActions,
@@ -28,13 +31,13 @@ import {
   type Transition,
 } from './types.js'
 
-const MAX_BASES = 12
-const MAX_STATES = 240
-const MAX_EDGES = 1800
+const MAX_BASES = 24
+const MAX_STATES = 440
+const MAX_EDGES = 4500
 
 function stateKey(item: Item | null, inventory: Record<string, number>) {
   const affixes = item?.affixes
-    .map((a) => [a.id, a.tier, a.tierId, a.value, a.fractured ?? false])
+    .map((a) => [a.id, a.tier, a.tierId, a.value, a.fractured ?? false, a.rolls])
     .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
   return JSON.stringify([
     item?.classId,
@@ -116,8 +119,13 @@ export function applyTransition(
     requirements: action.requires ?? [],
     instructions: action.instructions,
     labels: action.outcomes.map((o) => o.label),
+    ...(action.outcomes.some((o) => o.destroyed)
+      ? { destroyed: action.outcomes.flatMap((o, i) => (o.destroyed ? [i] : [])) }
+      : {}),
     source: action.source,
     warnings: action.warnings ?? [],
+    ...(action.roll ? { roll: action.roll } : {}),
+    ...(action.levels ? { levels: action.levels } : {}),
     resources: [...merged.values()],
   }
   return { detail, inventory, cost: missing.length ? null : cost, missing }
@@ -147,14 +155,43 @@ function inputs(request: PlanRequest, catalog: Catalog, errors: string[], report
       !catalog.modifiers.some((m) => m.id === g.id && m.classIds.includes(request.classId)),
   )
   if (unknown) errors.push('Modificador fora do catálogo ou incompatível com a classe — ' + unknown.id)
+  if (
+    request.baseLevel != null &&
+    (!Number.isInteger(request.baseLevel) || request.baseLevel < 1 || request.baseLevel > 100)
+  )
+    errors.push('Informe um nível de aquisição entre 1 e 100.')
+  if (request.weightOverrides) {
+    const fixed = candidates.find((b) => b.id === request.baseId)
+    const allowed = new Set(
+      fixed
+        ? [...contextFor(fixed, catalog, request).modifiers.values()]
+            .filter((m) => m.source === 'natural')
+            .flatMap((m) => m.tiers.map((t) => t.id))
+        : [],
+    )
+    if (
+      !fixed ||
+      Object.entries(request.weightOverrides).some(
+        ([key, weight]) =>
+          !allowed.has(key) || !Number.isFinite(weight) || weight < 0.000001 || weight > 1e9,
+      )
+    )
+      errors.push('Peso manual inválido ou tier incompatível com a base selecionada.')
+  }
   const known = new Set(Object.keys(request.prices).concat(Object.keys(request.owned)))
+  const preparedPrices = [...known].filter((v) => v.startsWith('magic-') || /-ilvl-\d+$/.test(v))
   const targetNames = new Set(
     request.goals.filter((g) => g.id === 'identity' && g.mode === 'required').map((g) => g.value),
   )
   const priority = (id: string, name: string) =>
     request.starts?.some((s) => s.item.baseId === id) || targetNames.has(name)
       ? 0
-      : known.has(resourceId(name))
+      : known.has(resourceId(name)) ||
+          preparedPrices.some(
+            (v) =>
+              v.startsWith('magic-' + resourceId(name) + '-') ||
+              v.startsWith(resourceId(name) + '-ilvl-'),
+          )
         ? 1
         : 2
   const sorted = candidates.sort(
@@ -167,10 +204,25 @@ function inputs(request: PlanRequest, catalog: Catalog, errors: string[], report
   let eligible = 0
   for (const base of sorted) {
     const ctx = contextFor(base, catalog, request)
+    const floor = levelFor(ctx)
     if (
       !request.item &&
       !request.starts?.some((s) => s.item.baseId === base.id) &&
-      levelFor(ctx) === Infinity
+      request.goals.some(
+        (g) =>
+          !g.group &&
+          ((g.id === 'implicit' &&
+            g.mode !== 'optional' &&
+            implicitOptions(base).includes(g.value!) !== (g.mode === 'required')) ||
+            (g.id === 'sockets' && g.mode === 'required' && (g.min ?? 0) > socketLimit(base)) ||
+            (g.id === 'identity' && g.mode === 'required' && g.value !== base.name)),
+      )
+    )
+      continue
+    if (
+      !request.item &&
+      !request.starts?.some((s) => s.item.baseId === base.id) &&
+      (floor === Infinity || (request.baseLevel != null && floor != null && request.baseLevel < floor))
     )
       continue
     if (++eligible <= MAX_BASES) contexts.set(base.id, ctx)
@@ -245,6 +297,7 @@ function itemActions(item: Item, ctx: Context, report: Report): Transition[] {
     ...perfectFlux(item, ctx),
     ...propertyActions(item, ctx, report),
     ...affixActions(item, ctx, report),
+    ...naturalActions(item, ctx, report),
   ]
 }
 
@@ -270,6 +323,44 @@ function prune(graph: Graph) {
 }
 
 export function buildGraph(request: PlanRequest, catalog: Catalog): GraphResult {
+  const result = explore(request, catalog, false)
+  if (result.errors.length || !result.warnings.some((w) => w.startsWith('Busca limitada a')))
+    return result
+  if (Object.keys(request.prices).length || Object.keys(request.owned).length) {
+    const funded = explore(request, catalog, false, true)
+    if (funded.graph.states[funded.graph.start]?.actions.length) {
+      funded.missingPrices = result.missingPrices
+      funded.warnings = [
+        ...new Set([
+          ...funded.warnings,
+          ...result.warnings.filter((w) => w.startsWith('Busca limitada a')),
+        ]),
+      ]
+      return funded
+    }
+  }
+  const goals = request.goals.filter((g) => g.mode === 'required')
+  if (
+    request.naturalRolls === false ||
+    goals.length < 2 ||
+    !goals.every(
+      (g) => !g.group && catalog.modifiers.some((m) => m.id === g.id && m.source === 'natural'),
+    ) ||
+    result.unpricedGraph.states[result.graph.start]?.actions.length
+  )
+    return result
+  // Uma fila larga pode atingir o teto antes da última adição. Neste caso,
+  // tenta novamente observando apenas propriedades relevantes às adições.
+  const reduced = explore(request, catalog, true)
+  return Object.values(reduced.graph.states).some((s) => s.goal) ? reduced : result
+}
+
+function explore(
+  request: PlanRequest,
+  catalog: Catalog,
+  compact: boolean,
+  fundedOnly = false,
+): GraphResult {
   const start = 's0'
   const result: GraphResult = {
     graph: { start, states: {} },
@@ -296,10 +387,18 @@ export function buildGraph(request: PlanRequest, catalog: Catalog): GraphResult 
       result.audit.push({ family, status, reason, ...(action ? { action } : {}) })
   }
   const contexts = inputs(request, catalog, result.errors, report)
+  if (fundedOnly)
+    report(
+      'Busca',
+      'limit',
+      'A busca ampla atingiu o limite. Uma segunda busca priorizou as ações com estoque ou preço disponível em cada estado.',
+    )
   const supplies = new Set(catalog.bases.map((b) => b.name))
   const keys = new Map<string, string>()
   const queue: string[] = []
-  const identify = (item: Item | null, inventory: Record<string, number>) => {
+  const identify = (item: Item | null, inventory: Record<string, number>, project = false) => {
+    if (compact && project && item && contexts.has(item.baseId))
+      item = naturalProjection(item, contexts.get(item.baseId)!)
     const hash = stateKey(item, inventory)
     if (keys.has(hash)) return keys.get(hash)!
     const id = 's' + keys.size
@@ -331,17 +430,63 @@ export function buildGraph(request: PlanRequest, catalog: Catalog): GraphResult 
   const hasAffixes = request.goals.some((g) => !properties.has(g.id) || physicalGoal(g))
   if (hasAffixes) {
     const message =
-      'Pesos naturais não confirmados. As rotas calculadas exigem resultados garantidos ou afixos já presentes.'
-    notices.add(message)
-    report('Afixos', 'missing-data', message, 'Transmutation, Augmentation, Regal, Chaos e Exalted')
+      request.naturalRolls === false
+        ? 'Pesos naturais desativados. As rotas exigem resultados garantidos ou afixos já presentes.'
+        : 'Pesos naturais sem confirmação oficial. Só entram sorteios com estimativas para todos os tiers elegíveis.'
+    if (request.naturalRolls === false) notices.add(message)
+    report('Afixos', 'missing-data', message)
   }
   logCoverage(request.classId, report)
-  const starts = [...contexts.values()].flatMap((ctx) => acquisitions(ctx, report))
+  const variants = levelSearch()
+  let starts = [...contexts.values()].flatMap((ctx) => {
+    const offers = acquisitions(ctx, report)
+    return compact ? offers : offers.flatMap((a) => variants(ctx, a))
+  })
+  if (compact) {
+    report(
+      'Busca',
+      'limit',
+      'A busca ampla atingiu o limite. A segunda busca comparou adições naturais em uma base, agrupando os tiers que satisfazem as mesmas metas. Confira a faixa da ação aplicada.',
+    )
+    const options = starts.filter((a) => {
+      const first = a.outcomes[0]?.item
+      return (
+        first &&
+        (a.id.startsWith('buy-offer-') ||
+          first.affixes.every((v) => request.goals.some((g) => g.id === v.id && g.mode === 'required')))
+      )
+    })
+    const leader =
+      options.find((a) =>
+        a.ingredients.every(
+          (r) => r.price != null || request.prices[r.id!] != null || request.owned[r.id!],
+        ),
+      ) ??
+      options.find((a) => catalog.estimates?.basePools[a.outcomes[0]!.item!.baseId]) ??
+      options[0]
+    starts = options.filter((a) => a.outcomes[0]?.item?.baseId === leader?.outcomes[0]?.item?.baseId)
+  }
   const supplied = request.item
+  const recoveries = new Set<string>()
   let edges = 0
   for (const stateId of queue) {
     const item = result.states[stateId]!
-    const baseActions = item ? itemActions(item, contexts.get(item.baseId)!, report) : starts
+    const baseActions = item
+      ? compact
+        ? naturalActions(item, contexts.get(item.baseId)!, report)
+        : itemActions(item, contexts.get(item.baseId)!, report)
+      : starts
+    if (item && recoveries.has(stateId)) {
+      baseActions.push({
+        id: 'reserve-after-regal',
+        name: 'Reservar a peça',
+        family: 'Aquisição',
+        source: 'Decisão do jogador',
+        ingredients: [],
+        instructions: ['Separe a peça para uso futuro. O plano não atribui valor de revenda.'],
+        outcomes: [{ p: 1, item: null, label: 'Peça reservada' }],
+      })
+    }
     if (item && supplied && stateId === start && item.desecration !== 'offered') {
       baseActions.push(
         ...starts.map((a) => ({
@@ -381,13 +526,18 @@ export function buildGraph(request: PlanRequest, catalog: Catalog): GraphResult 
         inventory,
         missing: pending,
       } = applyTransition(action, result.inventory[stateId]!, request.prices)
+      if (fundedOnly && cost === null) continue
       if (
         action.outcomes.some((o) => o.item && checkItem(o.item, contexts.get(o.item.baseId)!).length)
       ) {
         report(action.family, 'rule', 'Estado de saída incompatível com a classe.', action.id)
         continue
       }
-      const outcomes = action.outcomes.map((o) => ({ p: o.p, to: identify(o.item, inventory) }))
+      const outcomes = action.outcomes.map((o) => {
+        const to = identify(o.item, inventory, !!action.roll)
+        if (action.roll?.recovery && o.item && !result.graph.states[to]!.goal) recoveries.add(to)
+        return { p: o.p, to }
+      })
       if (physical.length) {
         detail.source += ' • ' + physicalSource
         for (const [index, outcome] of action.outcomes.entries()) {
@@ -407,7 +557,11 @@ export function buildGraph(request: PlanRequest, catalog: Catalog): GraphResult 
       processed.add(action.id)
       edges += outcomes.length
       result.details[stateId]![action.id] = detail
-      result.unpricedGraph.states[stateId]!.actions.push({ id: action.id, cost: 1, outcomes })
+      result.unpricedGraph.states[stateId]!.actions.push({
+        id: action.id,
+        cost: action.id === 'reserve-after-regal' ? 0 : 1,
+        outcomes,
+      })
       if (cost === null) {
         report(action.family, 'missing-price', 'Sem preço para ' + pending.join(', ') + '.', action.id)
       } else {
@@ -431,6 +585,24 @@ export function buildGraph(request: PlanRequest, catalog: Catalog): GraphResult 
       }
     }
   }
+  const rolls = Object.values(result.details)
+    .flatMap((d) => Object.values(d))
+    .filter((d) => d.roll)
+  if (rolls.length) {
+    notices.add(
+      'Pesos estimados pela comunidade. O modelo sorteia os tiers elegíveis por peso e considera os valores do tier equiprováveis.',
+    )
+    if (rolls.some((d) => d.roll?.overrides))
+      notices.add('O cenário inclui pesos manuais específicos desta base.')
+  }
+  const excluded = result.audit.find(
+    (a) => a.family === 'Rolagem natural' && a.status === 'missing-data',
+  )
+  if (excluded && !feasible.has(start)) notices.add(excluded.reason)
+  if (excluded && feasible.has(start))
+    notices.add(
+      'Alguns sorteios ficaram fora da comparação por falta de pesos. Veja os detalhes da busca.',
+    )
   if (!feasible.has(start)) {
     const causes = result.audit.filter(
       (a) =>

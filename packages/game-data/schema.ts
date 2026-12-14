@@ -3,6 +3,22 @@ import { z } from 'zod'
 const id = z.string().min(1)
 const texts = z.array(id)
 const level = z.int().nonnegative()
+export const weightSchema = z.object({
+  patch: id,
+  league: id,
+  build: id,
+  sourceHash: z.string().length(64),
+  collectedAt: z.iso.date(),
+  quality: z.literal('ESTIMATED'),
+  basePools: z.record(id, id),
+  pools: z.record(
+    id,
+    z.object({
+      url: z.url().startsWith('https://poe2db.tw/'),
+      weights: z.record(id, z.number().gt(1)),
+    }),
+  ),
+})
 const tier = z.looseObject({
   id,
   tier: z.int().positive().nullable(),

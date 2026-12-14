@@ -2,7 +2,7 @@
   "name": "poe2calc",
   "private": true,
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=24"
@@ -21,6 +21,8 @@
     "db:migrate": "pnpm --filter @poe2/database migrate",
     "data:sync": "python3 scripts/ingestion/sync.py",
     "data:validate": "python3 scripts/validation/check.py",
+    "data:weights": "python3 scripts/weights/poe2db.py --check && python3 -m unittest scripts.weights.test_poe2db scripts.updates.test_weights",
+    "data:natural": "tsx scripts/validation/estimated-actions.ts && tsx scripts/validation/natural-classes.ts --synthetic",
     "data:coverage": "python3 scripts/validation/coverage.py",
     "data:diff": "python3 scripts/updates/diff.py",
     "benchmark": "tsx scripts/benchmarks/optimizer.ts",

@@ -1,7 +1,8 @@
-import type { Base, Catalog, Item, Modifier, PlanRequest } from '../domain/index.js'
+import type { Base, Catalog, Item, Modifier, PlanRequest, RollRange } from '../domain/index.js'
 import type { Graph } from '../optimization-engine/model.js'
 
 export type Capability = { id: string; name: string; min?: number; max?: number; options?: string[] }
+export type LevelPoint = { ilvl: number; name: string; eligible: number; chance: number }
 export type Resource = {
   id: string
   name: string
@@ -9,7 +10,26 @@ export type Resource = {
   owned: number
   price: number | null
 }
+export type RollEstimate = {
+  status: 'ESTIMATED' | 'MANUAL'
+  pool?: string
+  collectedAt?: string
+  eligible: number
+  threshold: number
+  side?: 'prefix' | 'suffix'
+  totalWeight: number
+  acceptedWeight: number
+  accepted: (RollRange & {
+    modifier: string
+    tier: number | null
+    weight: number
+    fraction: number
+  })[]
+  overrides: number
+  recovery?: boolean
+}
 export interface ActionDetail {
+  levels?: LevelPoint[]
   id: string
   name: string
   instructions: string[]
@@ -17,7 +37,9 @@ export interface ActionDetail {
   resources: Resource[]
   warnings: string[]
   labels: string[]
+  destroyed?: number[]
   source: string
+  roll?: RollEstimate
 }
 export type Audit = {
   family: string
@@ -41,11 +63,13 @@ export type GraphResult = {
 }
 export type Ingredient = { name: string; quantity?: number; id?: string; price?: number }
 export interface Outcome {
+  destroyed?: boolean
   item: Item | null
   p: number
   label: string
 }
 export type Transition = {
+  levels?: LevelPoint[]
   id: string
   family: string
   name: string
@@ -55,6 +79,7 @@ export type Transition = {
   warnings?: string[]
   source: string
   outcomes: Outcome[]
+  roll?: RollEstimate
 }
 export interface Context {
   catalog: Catalog

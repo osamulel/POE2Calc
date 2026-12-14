@@ -17,6 +17,17 @@ const affix = z.strictObject({
   tierId: key.optional(),
   value: z.number().optional(),
   fractured: z.boolean().optional(),
+  rolls: z
+    .array(
+      z.strictObject({
+        tierId: key,
+        min: z.number().nullable(),
+        max: z.number().nullable(),
+      }),
+    )
+    .min(1)
+    .max(100)
+    .optional(),
 })
 export const itemSchema = z.strictObject({
   baseId: key,
@@ -68,6 +79,13 @@ export const planSchema = z
   .strictObject({
     classId: key,
     baseId: key.optional(),
+    baseLevel: level.optional(),
+    naturalRolls: z.boolean().optional(),
+    recoverRegal: z.boolean().optional(),
+    weightOverrides: z
+      .record(key, z.number().positive().min(0.000001).max(1e9))
+      .refine((entries) => Object.keys(entries).length <= 500, 'Máximo de 500 pesos por base.')
+      .optional(),
     item: itemSchema.optional(),
     goals: z.array(goal).min(1).max(24),
     groups: z.record(key, count.min(1).max(24)).optional(),
@@ -89,6 +107,10 @@ export const planSchema = z
       .max(24)
       .optional(),
   })
+  .refine(
+    (r) => !r.weightOverrides || !!r.baseId,
+    'Selecione uma base específica para usar pesos manuais.',
+  )
   .refine(
     (r) => !r.item || (r.item.classId === r.classId && (!r.baseId || r.item.baseId === r.baseId)),
     'O item importado pertence a outra classe ou base.',

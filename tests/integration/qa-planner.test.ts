@@ -142,6 +142,10 @@ it('uma segunda perda de Fireball encerra a rota com 2 ex, sem cobrar uma tercei
   const recipe = result.recipes[0]!
   expect(recipe.metrics?.expectedCost).toBe(6)
   expect(recipe.metrics?.probability).toBe(0.75)
+  expect(recipe.firstAttempt).toBe(0.5)
+  expect(recipe.destructionChance).toBe(0.5)
+  expect(recipe.restartChance).toBe(0.5)
+  expect(recipe.expectedAttempts).toBe(1.5)
   let budget = q.budget
   let next: string | null = '1'
   for (let attempt = 0; attempt < 2; attempt++) {

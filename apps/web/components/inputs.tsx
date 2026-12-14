@@ -44,7 +44,11 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
     wait(true)
     error('')
     try {
-      const cleaned = { ...item, socketed: item.socketed?.map((s) => s.trim()).filter(Boolean) }
+      const cleaned = {
+        ...item,
+        name: item.name?.trim() || undefined,
+        socketed: item.socketed?.map((s) => s.trim()).filter(Boolean),
+      }
       const { errors } = await api<{ errors: string[] }>('items/validate', { item: cleaned })
       if (errors.length) error(errors.join(' '))
       else if (offer && (price === '' || +price < 0)) error('Informe um preço válido para esta oferta.')
@@ -139,7 +143,15 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
               Base
               <select
                 value={item.baseId}
-                onChange={(e) => update({ ...emptyWell, baseId: e.target.value, affixes: [] })}
+                onChange={(e) =>
+                  update({
+                    ...emptyWell,
+                    baseId: e.target.value,
+                    affixes: [],
+                    name: undefined,
+                    implicits: undefined,
+                  })
+                }
               >
                 {cat.bases.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -158,6 +170,7 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
                     update({
                       ...emptyWell,
                       identification: undefined,
+                      name: undefined,
                       rarity: e.target.value as Item['rarity'],
                     })
                   }
@@ -168,6 +181,20 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
                     </option>
                   ))}
                 </select>
+              </label>
+            )}
+            {item.rarity === 'unique' && (
+              <label className="field">
+                Nome do único
+                <input
+                  value={item.name ?? ''}
+                  maxLength={250}
+                  onChange={(e) => update({ name: e.target.value })}
+                />
+                <small>
+                  Confira o nome e a base no jogo. Só serão consideradas as propriedades que você
+                  informou.
+                </small>
               </label>
             )}
             {item.classId.includes('Gem')
@@ -406,16 +433,33 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
           {item.implicits?.length ? (
             <p className="muted">Implícitos · {item.implicits.join(', ')}</p>
           ) : null}
-          {item.unknownAffixes ? (
+          {item.unknownAffixes && (!item.desecration || item.desecration === 'none') ? (
+            <label className="inline-field">
+              <span>
+                Afixos ainda desconhecidos
+                <small>Reduza a contagem só depois de identificar as linhas e incluí-las abaixo.</small>
+              </span>
+              <input
+                type="number"
+                min={0}
+                step={1}
+                max={24}
+                value={item.unknownAffixes}
+                onChange={(e) => update({ unknownAffixes: +e.target.value })}
+              />
+            </label>
+          ) : item.unknownAffixes ? (
             <Notice>
-              Há {item.unknownAffixes} afixo(s) desconhecido(s). Cole o item novamente para
-              identificá-los.
+              Há {item.unknownAffixes} afixo(s) desconhecido(s). Confira o estado de Desecration e cole a
+              peça novamente.
             </Notice>
           ) : null}
           {item.affixes.map((a, i) => {
             const target = mods.find((t) => t.id === a.id)
             const modify = (v: Partial<typeof a>) =>
-              update({ affixes: item.affixes.map((m, j) => (i === j ? { ...m, ...v } : m)) })
+              update({
+                affixes: item.affixes.map((m, j) => (i === j ? { ...m, rolls: undefined, ...v } : m)),
+              })
             return (
               <div key={i} className="affix">
                 <div className="row">
@@ -467,7 +511,7 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
               </div>
             )
           })}
-          {!!mods.length && item.rarity !== 'normal' && (
+          {!!mods.length && item.rarity !== 'normal' && item.rarity !== 'unique' && (
             <div className="row">
               <select
                 value={selected}
@@ -682,6 +726,8 @@ export function Offers({ form, set, close }: { form: Form; set: (v: Form) => voi
           set({
             ...form,
             baseId: form.baseId === item.baseId ? form.baseId : undefined,
+            weightOverrides: form.baseId === item.baseId ? form.weightOverrides : undefined,
+            recoverRegal: form.baseId === item.baseId ? form.recoverRegal : undefined,
             starts: [...(form.starts ?? []), { item, price: price! }],
           })
           add(false)
@@ -696,7 +742,9 @@ export function Offers({ form, set, close }: { form: Form; set: (v: Form) => voi
       </p>
       {form.starts?.map((s, i) => (
         <div key={i} className="row">
-          {cat.bases.find((b) => b.id === s.item.baseId)?.name} · {s.item.rarity} · {ex(s.price)}
+          {s.item.rarity === 'unique' && s.item.name && s.item.name + ' · '}
+          {cat.bases.find((b) => b.id === s.item.baseId)?.name} · {valueLabels[s.item.rarity]} ·{' '}
+          {ex(s.price)}
           <Button
             className="ml-auto"
             variant="icon"
@@ -729,8 +777,23 @@ export function Trade({
 }) {
   const input = {
     base: base?.name,
+    uniqueName: item?.rarity === 'unique' ? item.name : undefined,
+    allocation: item?.allocation,
     itemClass: form.classId,
     ilvl: item?.ilvl,
+    maxIlvl: item?.ilvl,
+    freePrefixes:
+      item?.rarity === 'magic' &&
+      !item.unknownAffixes &&
+      !item.affixes.some((a) => targets.find((t) => t.id === a.id)?.mod?.side !== 'suffix')
+        ? 1
+        : undefined,
+    freeSuffixes:
+      item?.rarity === 'magic' &&
+      !item.unknownAffixes &&
+      !item.affixes.some((a) => targets.find((t) => t.id === a.id)?.mod?.side !== 'prefix')
+        ? 1
+        : undefined,
     rarity: item?.rarity,
     quality: item?.quality,
     sockets: item?.sockets,

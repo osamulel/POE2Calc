@@ -1329,6 +1329,38 @@ details[open] > summary {
   border-color: #725e3c;
 }
 /* Planos, compras e execução */
+.result .layout {
+  row-gap: 16px;
+}
+@media (min-width: 876px) {
+  .result .layout > aside {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .btn.item-shortcut {
+    display: none;
+  }
+}
+.hero h1[tabindex]:focus-visible,
+.assistant aside h2[tabindex]:focus-visible,
+.assistant [data-current-step]:focus-visible {
+  outline: 2px solid #f2c47c;
+  outline-offset: 4px;
+}
+.instruction small[role='status'] {
+  margin-top: 8px;
+}
+.observed-result {
+  justify-content: flex-start;
+  text-align: left;
+}
+.observed-result small {
+  color: var(--gold);
+  font-weight: 500;
+}
+.assistant .instruction .textbtn {
+  min-height: 32px;
+}
 .padded {
   padding: 24px;
 }
@@ -2176,6 +2208,8 @@ details[open] > summary {
   }
   .strategy > b {
     display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
     width: 100%;
     justify-content: space-between;
     align-items: center;
@@ -2189,4 +2223,54 @@ input:not([type='checkbox']),
 textarea,
 select {
   border-color: #607080;
+}
+
+.weights-config {
+  padding-top: 16px;
+}
+.weight-list {
+  max-height: 310px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.weight-list .inline-field {
+  border-top: 1px solid var(--line);
+  padding: 10px 4px;
+  overflow-wrap: anywhere;
+}
+.weight-list input[type='number'] {
+  max-width: 96px;
+}
+.attempt,
+.roll-breakdown {
+  background: #121f22;
+  border: 1px solid #2a4746;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.attempt strong {
+  color: #90d6b8;
+  font: 500 23px/1.2 var(--serif);
+}
+.attempt p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #becdcf;
+}
+.roll-breakdown .tier span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.roll-breakdown .tier b {
+  flex-shrink: 0;
+}
+.roll-breakdown summary {
+  color: #90d6b8;
+}
+.level-choices {
+  margin-top: 12px;
+}
+.branch-step {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }

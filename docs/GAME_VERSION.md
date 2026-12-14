@@ -20,6 +20,12 @@ A leitura da página de comunidade renderizada mostrou o anúncio de lançamento
 
 O [anúncio de filtros de itens da GGG](https://pathofexile2.com/community/post/1420) contém 91 nomes na seção Removed Items. Uma verificação independente não encontrou nenhum desses nomes no catálogo ativo. Nomes repetidos ou mantidos para variantes de legado precisam ser reconciliados por identificador. O [fórum antigo de Early Access](https://www.pathofexile.com/forum/view-forum/2212) ainda mostrava 0.5.5h e foi excluído como referência da versão.
 
+## Vigência dos pesos de afixos
+
+As [estimativas comunitárias](../data/reference/weights.json) foram coletadas em 14/12/2026, entre 15h09 e 16h32 UTC. A coleta identifica as páginas disponíveis naquele dia. A data das medições originais por tier permanece desconhecida. A aplicação exige correspondência de patch, liga, build e `sourceHash` com o catálogo antes de ativar a referência.
+
+As [notas de lançamento](https://pathofexile2.com/community/post/683/comment/1453) transferiram o bônus de nível de habilidades de lacaios em cetros para prefixo. As quatro frequências de geração desse bônus continuam em aberto. Os [pesos históricos do sufixo](research/WEIGHTS_COMPARISON.md) servem para comparação. O [teste de Espírito com +3 já presente](research/WEIGHTS_DATA.md#teste-do-cetro) usa somente os demais tiers elegíveis. Prospero’s Coin segue sem pesos utilizáveis após o Hotfix 7.
+
 ## Repetição da conferência
 
 1. Abrir as notas oficiais em inglês. Confirmar o post mais novo em **New**, ler o texto completo dos hotfixes e verificar anúncios complementares. A apresentação padrão também pode destacar um post fixado.

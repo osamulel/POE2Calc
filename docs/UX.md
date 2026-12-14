@@ -108,3 +108,9 @@ A revisão usou capturas de tela e interações pelo Playwright em Chromium, com
 Em 320 × 640, o editor bloqueou o salvamento com mínimo de 30 e máximo de 20. Ao igualar os limites em 30 e escolher T1 exato, o resumo do intervalo e do tier apareceu na prévia sem encobrir o seletor de prioridade. Essa verificação cobre a representação do objetivo. A viabilidade da combinação depende do cálculo. Em 390 × 844, após os ajustes da interface, o preço apareceu inteiro na comparação e a transição de etapa voltou a mostrar o título e as primeiras instruções.
 
 A revisão verificou o fluxo no navegador e a leitura da receita. Não houve compra real, execução no cliente do jogo ou medição empírica de probabilidades. Ainda são necessários testes com leitores de tela, dispositivos móveis físicos e jogadores. Em uma tela estreita, compras e início do tutorial podem ficar várias telas abaixo da comparação. Avaliar com jogadores um atalho para essas ações junto ao resumo de custos.
+
+## Revisão do cetro, de botas e de únicos
+
+Em **Rolagens naturais** a pessoa escolhe se aceita estimativas, fixa o nível de compra e pode informar pesos por tier de uma base específica. O formulário diferencia propriedades simples de híbridas. A comparação apresenta chance na primeira peça ou com o orçamento indicado. A tela de resultado conserva o detalhe da primeira tentativa depois da precificação.
+
+As ações de compras e tutorial antecedem as instruções longas no celular. O filtro de resultados informa quantas opções correspondem à busca e mostra a continuação de cada uma. A [revisão de UX](agents/UX_REVIEW.md) verificou foco, rolagem, reinício e recuperação. A importação e as ofertas permitem selecionar o nome de um único observado, com filtros do Trade para conferir a identidade e a passiva.

@@ -1,0 +1,13 @@
+# Revisão independente de dados e receita do cetro
+
+**Agente 02 · §18.2 · 14/12/2026 · 1.0.0 Hotfix 9 · Conquerors of Wraeclast**
+
+**Resultado.** Nenhuma divergência encontrada nos casos abaixo. O alvo exige pelo menos +3 níveis de habilidades de lacaios e pelo menos 40% na linha simples de Espírito. Ambos são prefixos na [versão atual](https://pathofexile2.com/community/post/683/comment/1453).
+
+**Dados.** Conferi o SHA-256 da cópia da [tabela de cetros](https://poe2db.tw/us/Sceptres#ModifiersCalc) com o [manifesto de pesos](../../data/reference/weights.json). Reextraí 150 linhas por nome de afixo, nível, lado e grupos. Os 146 pesos coincidiram. Os quatro registros de lacaios com indicador 1 ficaram sem peso. A entrada mágica com +3 já bloqueia esse grupo. As [estimativas comunitárias](../research/WEIGHTS_DATA.md) não permitem atribuir uma chance à obtenção do próprio +3 desde uma base limpa.
+
+**Item importado no ilvl 55.** Verifiquei um Rattling Sceptre Magic identificado e modificável, apenas com +3. A receita desativa os Omens, aplica Perfect Regal Orb e confere o novo afixo no raro. O [piso 50](https://poe2db.tw/us/Minimum_Modifier_Level) conserva o melhor tier de Espírito permitido pelo ilvl, T4 de nível 46, com 45–50%. A enumeração independente confirmou 21 candidatos e **400/14.500 = 2,75862%**. Com orçamento e preço de teste de 1 ex, o acerto encerra a receita e a falha para sem recompra. Com recuperação habilitada e recursos disponíveis, conferi as 20 continuações de falha com Sinistral Exaltation e Perfect Exalted Orb. A chance por peça sobe para [12,45779%](../research/ROLL_AUDIT.md).
+
+**Comparar bases.** Enumerei os níveis 55–100 e as três variantes de Regal para uma adição. Conferi as 15 bases separadamente. Quatorze admitem o melhor ponto direto no ilvl 59 com Perfect Regal, **400/13.800 = 2,89855%**. Hallowed Sceptre começa no ilvl 61 e usa Greater Regal. A prévia sem cotação escolheu Aromatic Sceptre mágico com apenas +3 no ilvl 59. Ao inverter os preços entre Aromatic e Rattling, a opção mais barata venceu em ambos os casos. Com base a 2 ex e orbe a 1 ex, o custo médio foi 103,5 ex. Percorri compra, falha, recompra e acerto, totalizando 6 ex. São preços de teste e a disponibilidade de peças equivalentes exige confirmação no Trade.
+
+Passaram os 19 testes selecionados por `cetro|Cetro|Sceptre` em [aceitação](../../tests/integration/acceptance-scenarios.test.ts), [importação](../../tests/integration/parse-acceptance.test.ts), [elegibilidade](../../tests/crafting/natural-pool.test.ts) e [probabilidades](../../tests/mathematical/rolls.test.ts), inclusive o alvo adicional de dano dos aliados. A revisão verifica a coerência da receita com o modelo. Ainda não há medição direta das frequências no servidor.

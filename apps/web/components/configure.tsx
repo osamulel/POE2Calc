@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from './ui/button'
+import { WeightControls } from './natural'
 import { Pick, Art, CategoryIcon, Heading, Preview, GoalIcon, SearchBox, Empty, Notice } from './common'
 import { className, describe, fold, modeLabels, valueLabels, type useCatalog } from '@/lib/data'
 import type { Form, Sheet, Target, Goal } from '@/lib/types'
@@ -217,6 +218,7 @@ export function Configure({
                 />
               </label>
             )}
+            <WeightControls form={form} set={set} targets={targets} />
           </section>
           <section>
             <Heading n={3}>{t('mode')}</Heading>
@@ -301,6 +303,7 @@ export function GoalDialog({
   const target = targets.find((t) => t.id === goal?.id)
   const { mod, cap } = target ?? {}
   if (goal && target) {
+    const compound = mod?.tiers.every((t) => t.min === null || t.max === null)
     const invalid =
       (cap && !cap.options && goal.min == null && goal.max == null) ||
       (goal.min != null && goal.max != null && goal.min > goal.max) ||
@@ -363,6 +366,11 @@ export function GoalDialog({
               ))}
             </select>
           </label>
+        ) : compound ? (
+          <Notice>
+            Este afixo tem vários valores. Escolha o tier desejado ou deixe qualquer tier. Para exigir um
+            único valor, selecione a linha simples correspondente.
+          </Notice>
         ) : (
           <>
             <div className="fields">
@@ -433,14 +441,20 @@ export function GoalDialog({
                 <div key={t.id} className="tier">
                   <b>{t.tier ? 'T' + t.tier : '—'}</b>
                   <span>{t.text ?? mod.name}</span>
-                  <small>iLvl {t.level}</small>
+                  <small>
+                    iLvl {t.level}
+                    {t.estimatedWeight != null ? ' · peso est. ' + t.estimatedWeight : ''}
+                  </small>
                 </div>
               ))}
             </details>
-            {mod.tiers.some((t) => t.weight === null) && (
+            {mod.source === 'natural' && (
               <p className="muted">
-                Sem pesos confirmados para a rolagem natural. O motor avaliará as alternativas
-                disponíveis.
+                {mod.tiers.every((t) => t.estimatedWeight === undefined)
+                  ? 'Os pesos estimados variam por base. Selecione uma base para consultar os tiers.'
+                  : mod.tiers.some((t) => t.estimatedWeight == null)
+                    ? 'Faltam pesos para este afixo. O planejador também pode procurar uma base que já tenha a linha desejada.'
+                    : 'Os pesos são estimativas da comunidade. A chance depende dos outros afixos que podem sair.'}
               </p>
             )}
           </>
@@ -453,13 +467,22 @@ export function GoalDialog({
       </div>
     )
   }
-  const list = targets.filter(
-    (t) =>
-      (!filter || filter === (t.mod?.side ?? 'cap')) &&
-      fold(
-        [t.name, t.mod?.name, t.mod?.group, t.mod?.source, ...(t.mod?.tags ?? [])].join(' '),
-      ).includes(fold(q)),
-  )
+  const list = targets
+    .filter(
+      (t) =>
+        (!filter || filter === (t.mod?.side ?? 'cap')) &&
+        fold(
+          [
+            t.name,
+            t.mod?.name,
+            t.mod?.group,
+            t.mod?.source,
+            ...(t.mod?.tags ?? []),
+            ...(t.id === 'identity' ? (t.cap?.options ?? []) : []),
+          ].join(' '),
+        ).includes(fold(q)),
+    )
+    .sort((a, b) => Number(!!a.mod?.name.includes(' · ')) - Number(!!b.mod?.name.includes(' · ')))
   return (
     <div className="flow">
       <SearchBox value={q} onChange={search} placeholder="Buscar nome, grupo ou tag" />

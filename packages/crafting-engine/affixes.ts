@@ -1,5 +1,6 @@
 import type { Item, Modifier } from '../domain/index.js'
 import { capacity, hasAffixPool, rareCapacity } from './capabilities.js'
+import { aggregateAnnulments, replaceWithEssence } from './affix-removal.js'
 import { orbVariants } from './evidence.js'
 import { physicalGoal, physicalMod } from './physical.js'
 import { apply, REFER } from './properties.js'
@@ -96,14 +97,15 @@ function rarity(item: Item, ctx: Context): Transition[] {
  * Ao preencher qualquer vaga, esta garantia diminui em no máximo uma unidade.
  */
 function guaranteedAdditions(item: Item, ctx: Context, threshold = 0) {
-  if (item.ilvl === undefined || (item.rarity !== 'rare' && item.rarity !== 'magic')) return 0
+  if (
+    item.ilvl === undefined ||
+    item.ilvl < threshold ||
+    (item.rarity !== 'rare' && item.rarity !== 'magic')
+  )
+    return 0
   const candidates = { prefix: new Set<string>(), suffix: new Set<string>() }
   for (const m of ctx.modifiers.values()) {
-    if (
-      m.source !== 'natural' ||
-      m.side === 'other' ||
-      !m.tiers.some((t) => t.level >= threshold && t.level <= item.ilvl!)
-    )
+    if (m.source !== 'natural' || m.side === 'other' || !m.tiers.some((t) => t.level <= item.ilvl!))
       continue
     if (groups(m).length !== 1) return 0
     if (!item.affixes.some((a) => overlaps(m, ctx.modifiers.get(a.id)!))) candidates[m.side].add(m.group)
@@ -117,35 +119,41 @@ function guaranteedAdditions(item: Item, ctx: Context, threshold = 0) {
   return Math.max(0, free - (item.unknownAffixes ?? 0))
 }
 
-// Apenas o fato de adicionar uma linha é agregado. Não se estima o tier sorteado.
-// Verificamos se ainda existe um grupo elegível até sob o corte mais restritivo.
+// A variante exige ilvl suficiente. Mesmo que todos os tiers elegíveis de um
+// tipo fiquem abaixo do corte, o melhor deles permanece. Portanto o corte não
+// reduz a quantidade de grupos distintos para o cálculo de vagas garantidas.
 function variants(action: Transition, item: Item, ctx: Context, report: Report) {
   const result = [action]
   const output = action.outcomes[0]?.item
+  const double = action.id === 'omen-of-greater-exaltation'
+  const basic = double ? 'Exalted Orb' : action.name
   if (
     !output ||
-    !['Orb of Transmutation', 'Orb of Augmentation', 'Regal Orb', 'Exalted Orb'].includes(action.name)
+    !['Orb of Transmutation', 'Orb of Augmentation', 'Regal Orb', 'Exalted Orb'].includes(basic)
   )
     return result
   const beforeRoll = { ...item, rarity: output.rarity }
-  for (const { name, threshold } of orbVariants(action.name, ctx.base.classId)) {
-    if (!guaranteedAdditions(beforeRoll, ctx, threshold)) {
+  for (const { name, threshold } of orbVariants(basic, ctx.base.classId)) {
+    if (guaranteedAdditions(beforeRoll, ctx, threshold) < (double ? 2 : 1)) {
       report(
         'Afixos',
-        'missing-data',
-        'Sem grupo elegível confirmado entre o nível de modificador ' +
-          threshold +
-          ' e o Item Level observado.',
+        'rule',
+        'A variante exige Item Level de pelo menos ' + threshold + ' e vaga para cada adição.',
         name,
       )
       continue
     }
+    const operation = action.name.replace(basic, name)
     result.push({
       ...action,
-      name,
-      id: resourceId(name),
-      ingredients: [{ name }],
-      source: REFER + name.replaceAll(' ', '_') + ' • ' + REFER + 'Currency',
+      name: operation,
+      id: resourceId(operation),
+      ingredients: action.ingredients.map((row) => (row.name === basic ? { ...row, name } : row)),
+      source: [
+        ...(double ? [action.source] : []),
+        REFER + name.replaceAll(' ', '_'),
+        REFER + 'Minimum_Modifier_Level',
+      ].join(' • '),
       requires: [
         ...(action.requires ?? []),
         'Confirme o item de nível ' +
@@ -154,10 +162,10 @@ function variants(action: Transition, item: Item, ctx: Context, report: Report) 
           threshold +
           ' na variante.',
       ],
-      instructions: action.instructions.map((line) => line.replace(action.name, name)),
+      instructions: action.instructions.map((line) => line.replace(basic, name)),
       warnings: [
         ...(action.warnings ?? []),
-        'O filtro da variante restringe os candidatos. O resultado projetado só informa a raridade e a quantidade de afixos.',
+        'Quando o corte excluiria um tipo inteiro, permanece o melhor tier disponível. A previsão cobre só a raridade e a quantidade de afixos.',
       ],
     })
   }
@@ -168,11 +176,16 @@ function addAffixes(item: Item, ctx: Context, report: Report): Transition[] {
   const count = affixCount(item)
   if (
     !ctx.request.goals.some(
-      (g) => g.id === 'affixCount' && g.mode === 'required' && (g.min ?? 0) > count,
+      (g) =>
+        g.mode === 'required' &&
+        ((g.id === 'affixCount' && (g.min ?? 0) > count) ||
+          ((g.id === 'freePrefixes' || g.id === 'freeSuffixes') &&
+            g.max !== undefined &&
+            matches(item, g, ctx) !== true)),
     )
   )
     return []
-  if (item.rarity !== 'rare' && item.rarity !== 'magic') return []
+  if (item.rarity !== 'rare' && (item.rarity !== 'magic' || !count)) return []
   const free = guaranteedAdditions(item, ctx)
   if (!free) {
     report('Afixos', 'rule', 'Sem vaga confirmada por lado, grupo e Item Level para um novo afixo.')
@@ -277,7 +290,10 @@ function essences(item: Item, ctx: Context, report: Report): Transition[] {
     )
     const physical =
       physicalMod(mod) && request.goals.some((g) => physicalGoal(g) && matches(item, g, ctx) !== true)
-    if (!goals.length && !physical) continue
+    const fractureGoal =
+      tierId === 'EssenceBreach' &&
+      request.goals.some((g) => g.id === 'fractured' && g.mode === 'required' && g.value === 'true')
+    if (!goals.length && !physical && !fractureGoal) continue
     const { name } = essence
     const description = catalog.bases.find((b) => b.id === essence.id)?.properties?.description
     if (typeof description !== 'string') {
@@ -288,7 +304,7 @@ function essences(item: Item, ctx: Context, report: Report): Transition[] {
     const replace = description.startsWith('Removes a random modifier')
     if (!((upgrade && item.rarity === 'magic') || (replace && item.rarity === 'rare'))) continue
     const applicable = goals.map((g) => tierMeets(tier, g))
-    if (!physical && !applicable.includes(true)) {
+    if (!physical && !fractureGoal && !applicable.includes(true)) {
       if (applicable.includes(null))
         report(
           'Essências',
@@ -308,22 +324,17 @@ function essences(item: Item, ctx: Context, report: Report): Transition[] {
       )
       continue
     }
-    const removable = item.affixes.filter((a) => !a.fractured)
-    if (replace && (removable.length !== 1 || item.affixes.some((a) => a.fractured))) {
-      report(
-        'Essências',
-        'missing-data',
-        'Sem distribuição validada para escolher o modificador removido ou ajustar fraturas.',
-        name,
-      )
+    if (replace) {
+      if (/\/Currency(?:Perfect|Corrupted)Essence/.test(essence.id))
+        result.push(...replaceWithEssence(item, ctx, report, name, mod, tier))
+      else report('Essências', 'missing-data', 'Variante de substituição sem confirmação.', name)
       continue
     }
-    const kept = replace ? [] : item.affixes
-    if (kept.some((a) => overlaps(mod, modifiers.get(a.id)!))) {
+    if (item.affixes.some((a) => overlaps(mod, modifiers.get(a.id)!))) {
       report('Essências', 'rule', 'Grupo de modificador ocupado.', name)
       continue
     }
-    const updated: Item = { ...item, affixes: [...kept, tierAffix(mod, tier)], rarity: 'rare' }
+    const updated: Item = { ...item, affixes: [...item.affixes, tierAffix(mod, tier)], rarity: 'rare' }
     if (checkItem(updated, ctx).length) continue
     const line = tier.text ?? mod.name
     result.push({
@@ -331,21 +342,13 @@ function essences(item: Item, ctx: Context, report: Report): Transition[] {
       family: 'Essências',
       name,
       ingredients: [{ name }],
-      requires: [
-        base.name +
-          ' ' +
-          (upgrade ? 'Magic' : 'Rare') +
-          ' identificada, sem bloqueio no grupo ' +
-          mod.group +
-          '.',
-      ],
+      requires: [base.name + ' Magic identificada, sem bloqueio no grupo ' + mod.group + '.'],
       instructions: [
         'Leia a prévia de ' + name + ' e confira se a linha para esta classe é ' + line + '.',
         apply(name, base.name),
         'Confira a raridade Rare e o novo afixo. Se o valor fugir do intervalo indicado, pare e importe o item.',
       ],
       warnings: [
-        ...(replace ? ['O único modificador removível será perdido.'] : []),
         ...(tier.min !== tier.max
           ? ['O valor é variável. Todo o intervalo indicado atende à condição correspondente.']
           : []),
@@ -479,7 +482,7 @@ function annul(item: Item, ctx: Context, report: Report): Transition[] {
       report(
         'Anulação',
         'missing-data',
-        'Mais de um afixo removível. Não há pesos confirmados para o sorteio.',
+        'A identidade da linha removida não é determinada. A quantidade ainda pode ser calculada sem esses pesos.',
         omen || name,
       )
       continue
@@ -511,15 +514,40 @@ function annul(item: Item, ctx: Context, report: Report): Transition[] {
 }
 
 export function affixActions(item: Item, ctx: Context, report: Report): Transition[] {
-  if (!hasAffixPool(ctx.base)) return []
+  if (
+    !hasAffixPool(ctx.base) ||
+    item.corrupted ||
+    item.mirrored ||
+    item.sanctified ||
+    item.rarity === 'unique' ||
+    item.identification === 'unidentified' ||
+    item.identification === 'inspect' ||
+    item.reshaped ||
+    item.recovered ||
+    (item.desecration && item.desecration !== 'none') ||
+    (item.fractured && !item.affixes.some((a) => a.fractured))
+  )
+    return []
+  if (
+    ctx.base.implicits.includes('Can roll Ring Modifiers') ||
+    ctx.base.tags.includes('map_key_highest')
+  ) {
+    report(
+      'Afixos',
+      'missing-data',
+      'A base requer validação de modificadores especiais ou de aquisição sem corrupção.',
+      ctx.base.name,
+    )
+    return []
+  }
   const actions = [
     ...rarity(item, ctx),
     ...addAffixes(item, ctx, report),
     ...fracture(item, ctx, report),
   ].flatMap((action) => variants(action, item, ctx, report))
-  if (ctx.request.goals.some((g) => !properties.has(g.id) || physicalGoal(g))) {
+  if (ctx.request.goals.some((g) => !properties.has(g.id) || physicalGoal(g) || g.id === 'fractured')) {
     actions.push(...essences(item, ctx, report), ...conversion(item, ctx, report))
   }
-  actions.push(...annul(item, ctx, report))
+  actions.push(...annul(item, ctx, report), ...aggregateAnnulments(item, ctx))
   return actions
 }

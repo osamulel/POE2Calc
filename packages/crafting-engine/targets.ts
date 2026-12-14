@@ -14,6 +14,7 @@ import {
 import { catalystCapabilities } from './catalysts.js'
 import { physicalBounds } from './physical.js'
 import type { Context } from './types.js'
+import { matchesImplicit } from '../item-parser/modifiers.js'
 
 import { numericProperties, categoricalProperties, validGoalFields } from '../domain/index.js'
 export const properties = new Set([...numericProperties, ...categoricalProperties])
@@ -44,22 +45,38 @@ export function tierMeets(tier: Tier, goal: Goal, value?: number): Match {
   if (goal.exactTier ? tier.tier !== goal.tier : tier.tier > goal.tier) return false
   return fits
 }
+function validValue(t: Tier, value: number) {
+  if (!Number.isFinite(value)) return false
+  if (t.min === null || t.max === null) return false
+  if (value < t.min || value > t.max) return false
+  if (t.min === t.max || value === t.min || value === t.max) return true
+  const stat = t.stats?.[0]
+  const width = stat ? stat.max - stat.min : t.max - t.min
+  if (!Number.isSafeInteger(width) || width <= 0) return false
+  const index = ((value - t.min) * width) / (t.max - t.min)
+  return Math.abs(index - Math.round(index)) < 1e-8
+}
 function possibleTiers(mod: Modifier, affix: Affix) {
   return mod.tiers.filter((t) => {
+    if (affix.rolls && !affix.rolls.some((r) => r.tierId === t.id)) return false
     if (affix.tierId && t.id !== affix.tierId) return false
     if (affix.tier !== undefined && t.tier !== affix.tier) return false
-    return (
-      affix.value === undefined ||
-      ((t.min === null || affix.value >= t.min) && (t.max === null || affix.value <= t.max))
-    )
+    return affix.value === undefined || validValue(t, affix.value)
   })
 }
 function modMatch(item: Item, goal: Goal, ctx: Context): Match {
+  if (item.rarity === 'unique') return null
   const mod = ctx.modifiers.get(goal.id)
   if (!mod) return false
   const affix = item.affixes.find((a) => a.id === goal.id)
   if (!affix) return item.unknownAffixes ? null : false
-  const possibilities = possibleTiers(mod, affix).map((t) => tierMeets(t, goal, affix.value))
+  const possibilities = possibleTiers(mod, affix).flatMap((t) =>
+    affix.rolls
+      ? affix.rolls
+          .filter((r) => r.tierId === t.id)
+          .map((r) => tierMeets({ ...t, min: r.min, max: r.max }, goal))
+      : [tierMeets(t, goal, affix.value)],
+  )
   if (!possibilities.length) return null
   if (possibilities.every((x) => x === true)) return true
   if (possibilities.every((x) => x === false)) return false
@@ -104,8 +121,21 @@ export function matches(item: Item, goal: Goal, ctx: Context): Match {
       return exact(item.name ?? base.name)
     case 'socketed':
       return (item.socketed ?? []).some(exact)
-    case 'implicit':
-      return (item.implicits?.length ? item.implicits : implicitOptions(base)).some(exact)
+    case 'implicit': {
+      const template = goal.value
+      if (
+        item.baseId !== base.id ||
+        item.classId !== base.classId ||
+        !template ||
+        !implicitOptions(base).includes(template)
+      )
+        return false
+      // A meta usa o padrão publicado pela base. A cópia traz os números da peça.
+      return (
+        !item.implicits?.length ||
+        item.implicits.some((line) => line === template || matchesImplicit(line, template))
+      )
+    }
     case 'mirrored':
     case 'corrupted':
     case 'twiceCorrupted':
@@ -223,7 +253,13 @@ export function checkItem(
     errors.push('Há componentes sem encaixe disponível.')
   if (!Number.isInteger(item.unknownAffixes ?? 0) || (item.unknownAffixes ?? 0) < 0)
     errors.push('Número de afixos não identificados inválido.')
-  if (item.rarity === 'unique') return errors
+  if (item.rarity === 'unique') {
+    if (item.affixes.length)
+      errors.push(
+        'Afixos de equipamento comum não validam linhas exclusivas de um item único. Confira a identidade e as propriedades suportadas.',
+      )
+    return errors
+  }
   const prefixCap = capacity(base, item, 'prefix'),
     suffixCap = capacity(base, item, 'suffix')
   if (
@@ -246,6 +282,27 @@ export function checkItem(
     for (const g of groups(mod)) occupied.add(g)
     sides[mod.side]++
     const possible = possibleTiers(mod, affix)
+    if (
+      affix.rolls &&
+      (!affix.rolls.length ||
+        mod.source !== 'natural' ||
+        affix.value !== undefined ||
+        affix.rolls.some((r) => {
+          const t = possible.find((t) => t.id === r.tierId)
+          if (!t || (item.ilvl !== undefined && t.level > item.ilvl)) return true
+          if (t.min === null || t.max === null) return r.min !== t.min || r.max !== t.max
+          return (
+            r.min === null ||
+            r.max === null ||
+            !Number.isFinite(r.min) ||
+            !Number.isFinite(r.max) ||
+            !validValue(t, r.min) ||
+            !validValue(t, r.max) ||
+            r.min > r.max
+          )
+        }))
+    )
+      errors.push('Intervalo de rolagem incompatível com ' + mod.name + '.')
     if (!possible.length) errors.push('Tier ou valor inválido para ' + mod.name + '.')
     else if (
       item.ilvl !== undefined &&

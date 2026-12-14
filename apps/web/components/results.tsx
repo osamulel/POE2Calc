@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts'
 import {
   Check,
@@ -17,10 +17,11 @@ import {
   ChevronRight,
   Trash2,
 } from 'lucide-react'
-import type { Step, Branch } from '@core/recipe-generator'
+import { advance, type Step, type Branch, type Row } from '@core/recipe-generator'
 import { Button } from './ui/button'
+import { Attempt, RollDetails } from './natural'
 import { Back, Heading, Notice, Empty, Art, SearchBox } from './common'
-import { className, ex, percent, time, fmt, valueLabels, describe } from '@/lib/data'
+import { className, ex, percent, time, fmt, valueLabels, describe, fold } from '@/lib/data'
 import type { Session, Sheet, View, Target, Recipe, Item, Inputs, Base, Coverage } from '@/lib/types'
 import { usePlans } from '@/lib/store'
 
@@ -86,6 +87,7 @@ function Instruction({ step, buttons }: { step: Step; buttons?: React.ReactNode 
           <li key={i}>{v}</li>
         ))}
       </ol>
+      <RollDetails step={step} />
       {step.warnings.map((w, i) => (
         <Notice key={i}>{w}</Notice>
       ))}
@@ -136,7 +138,9 @@ function Metrics({ r, s }: { r: Recipe; s: Session }) {
     data.push({ budget: end, probability: data.at(-1)!.probability })
   return (
     <div className="flow">
-      {r.steps.some((x) => x.outcomes.length > 1) && (
+      {r.steps.some(
+        (x) => !x.roll && x.outcomes.length > 1 && x.outcomes.some((o) => o.after?.twiceCorrupted),
+      ) && (
         <Notice>
           Estimativa comunitária. A chance de sobrevivência na dupla corrupção não prevê os efeitos do
           item resultante.
@@ -289,6 +293,25 @@ function Missing({
     </form>
   )
 }
+function shoppingUse(row: Row, steps: Step[]) {
+  const ids = row.stepIds
+  const range =
+    ids.length > 2 && ids.every((id, i) => Number(id) === Number(ids[0]) + i)
+      ? ids[0] + '–' + ids.at(-1)
+      : ids.join(', ')
+  const recovery =
+    row.conditional &&
+    steps.some(
+      (step) =>
+        step.roll?.recovery &&
+        ids.every((id) =>
+          step.outcomes.some((o) => o.after && o.decision === 'continue' && o.nextStepId === id),
+        ),
+    )
+  if (recovery) return 'Recuperação · ' + (ids.length > 1 ? 'Uma das etapas ' : 'Etapa ') + range
+  const use = row.conditional ? 'Uso condicional' : 'Para iniciar · ' + row.initial
+  return use + (ids.length > 1 ? ' · Etapas ' : ' · Etapa ') + range
+}
 function Shopping({ s, update, go, begin, show, run }: ResultProps) {
   const r = s.plan!.recipes[s.index]!
   return (
@@ -296,7 +319,7 @@ function Shopping({ s, update, go, begin, show, run }: ResultProps) {
       <Back label="Voltar à estratégia" onClick={() => go('result')} />
       <div className="hero">
         <div>
-          <h1>Lista de compras</h1>
+          <h1 tabIndex={-1}>Lista de compras</h1>
           <p>
             {s.title} · {s.checked.length} de {r.shopping.length} conferidos
           </p>
@@ -325,8 +348,7 @@ function Shopping({ s, update, go, begin, show, run }: ResultProps) {
               <span>
                 {row.name}
                 <small>
-                  {row.conditional ? 'Uso condicional' : 'Para iniciar · ' + row.initial} · Etapa{' '}
-                  {row.stepIds.join(', ')} · Em estoque {row.owned}
+                  {shoppingUse(row, r.steps)} · Em estoque {row.owned}
                 </small>
                 {row.extra > 1e-9 && <small>Compra condicional média · {fmt(row.extra, 3)} un.</small>}
               </span>
@@ -408,24 +430,62 @@ function Current({ item, bases, targets }: { item?: Item | null; bases: Base[]; 
           <p key={i}>
             {v.value != null
               ? (t?.mod?.name ?? v.id).replace('#', String(v.value))
-              : (t?.mod?.tiers.find((x) => x.id === v.tierId)?.text ?? t?.name ?? v.id)}
+              : v.rolls
+                ? (t?.name ?? v.id) +
+                  ' · ' +
+                  v.rolls
+                    .map((r) => {
+                      const tier = t?.mod?.tiers.find((x) => x.id === r.tierId)
+                      return r.min == null
+                        ? (tier?.text ?? r.tierId)
+                        : r.min === r.max
+                          ? String(r.min)
+                          : r.min + '–' + r.max
+                    })
+                    .join(' ou ')
+                : (t?.mod?.tiers.find((x) => x.id === v.tierId)?.text ?? t?.name ?? v.id)}
           </p>
         )
       })}
     </div>
   )
 }
+function nextAction(recipe: Recipe, step: Step, outcome: Branch, remaining: number, cost: string) {
+  // A referência da receita descreve a primeira visita. Uma volta pode ter menos saldo.
+  if (recipe.objective === 'chance') {
+    if (cost === '' || +cost < 0) return 'Informe o gasto'
+    if (+cost + outcome.additional > remaining + 1e-10) return 'Saldo insuficiente'
+    if (step.cost !== +cost && !outcome.complete) return 'Recalcular com o novo gasto'
+    try {
+      return decisionText(advance(recipe, step.id, outcome.id, remaining))
+    } catch {
+      return 'Confira o saldo e replaneje'
+    }
+  }
+  return decisionText(outcome)
+}
+function decisionText({ decision, nextStepId }: Pick<Branch, 'decision' | 'nextStepId'>) {
+  return decisions[decision] + (nextStepId ? ' → etapa ' + nextStepId : '')
+}
 function Observe({
   step,
+  recipe,
+  remaining,
   record,
   show,
 }: {
   step: Step
+  recipe: Recipe
+  remaining: number
   record: ResultProps['record']
   show: ResultProps['show']
 }) {
   const [cost, set] = useState(step.cost?.toString() ?? '')
   const [confirmed, confirm] = useState(false)
+  const [filter, search] = useState('')
+  const query = fold(filter.trim())
+  const outcomes = step.outcomes.filter((o) => fold(o.label).includes(query))
+  const multiple = step.outcomes.length > 1
   return (
     <Instruction
       step={step}
@@ -448,17 +508,40 @@ function Observe({
               Conferi a destruição da peça e o retorno de todos os componentes.
             </label>
           )}
-          {step.outcomes.map((o) => (
+          {step.outcomes.length > 6 && (
+            <div>
+              <label className="field">
+                Filtrar resultado observado
+                <input
+                  type="search"
+                  value={filter}
+                  onChange={(e) => search(e.target.value)}
+                  placeholder="Digite uma parte do novo afixo"
+                />
+              </label>
+              <small role="status">
+                {outcomes.length
+                  ? outcomes.length + ' de ' + step.outcomes.length + ' resultados'
+                  : 'Nenhum resultado encontrado. Limpe o filtro ou informe outro resultado.'}
+              </small>
+            </div>
+          )}
+          {outcomes.map((o) => (
             <Button
               key={o.id}
+              variant={multiple ? 'outline' : 'default'}
+              className={multiple ? 'observed-result' : undefined}
               disabled={
                 cost === '' || +cost < 0 || (step.actionId === 'orb-of-extraction' && !confirmed)
               }
               onClick={() => record(step, o, +cost)}
             >
-              <Check />
-              {o.label} · {percent(o.p)}
-              {o.additional ? ' + ' + ex(o.additional) : ''}
+              {multiple ? <ChevronRight /> : <Check />}
+              <span>
+                {o.label} · {percent(o.p)}
+                {o.additional ? ' + ' + ex(o.additional) : ''}
+                {multiple && <small>{nextAction(recipe, step, o, remaining, cost)}</small>}
+              </span>
             </Button>
           ))}
           <button className="textbtn" onClick={() => show('replan')}>
@@ -473,17 +556,27 @@ function Observe({
 function Assistant({ s, go, show, record, targets }: ResultProps) {
   const r = s.plan!.recipes[s.index]!
   const step = r.steps.find((t) => t.id === s.step)
+  const state = useRef<HTMLHeadingElement>(null)
   return (
     <>
       <Back label="Ver estratégia" onClick={() => go('result')} />
       <div className="hero">
         <div>
-          <h1>{s.completed ? 'Alvo atingido' : step ? 'Assistente de craft' : 'Execução pausada'}</h1>
+          <h1 tabIndex={-1}>
+            {s.completed ? 'Alvo atingido' : step ? 'Assistente de craft' : 'Execução pausada'}
+          </h1>
           <p>{s.title} · Sessão salva neste navegador</p>
         </div>
-        <Button variant="outline" onClick={() => show('log')}>
-          Ver gastos
-        </Button>
+        <div className="row wrap-row">
+          <Button variant="outline" onClick={() => show('log')}>
+            Ver gastos
+          </Button>
+          {step && (
+            <Button className="item-shortcut" variant="outline" onClick={() => state.current?.focus()}>
+              Item e saldo
+            </Button>
+          )}
+        </div>
       </div>
       <div className="layout">
         <div className="panel padded flow">
@@ -495,7 +588,12 @@ function Assistant({ s, go, show, record, targets }: ResultProps) {
               <Button onClick={() => go('planner')}>Voltar ao planejador</Button>
             </>
           ) : step ? (
-            <Observe key={s.logs.length + step.id} {...{ step, record, show }} />
+            <Observe
+              key={s.logs.length + step.id}
+              recipe={r}
+              remaining={s.remaining}
+              {...{ step, record, show }}
+            />
           ) : (
             <>
               <Notice>
@@ -507,7 +605,9 @@ function Assistant({ s, go, show, record, targets }: ResultProps) {
           )}
         </div>
         <aside className="panel padded flow">
-          <h2>Estado atual</h2>
+          <h2 ref={state} tabIndex={-1}>
+            Estado atual
+          </h2>
           <Current item={s.current} bases={s.plan!.bases} targets={targets} />
           <div className="row">
             Já gasto <b className="ml-auto">{ex(total(s))}</b>
@@ -522,6 +622,15 @@ function Assistant({ s, go, show, record, targets }: ResultProps) {
               Replanejar
             </Button>
           )}
+          {step && (
+            <Button
+              className="item-shortcut"
+              variant="outline"
+              onClick={() => document.querySelector<HTMLElement>('[data-current-step]')?.focus()}
+            >
+              Voltar à etapa {step.id}
+            </Button>
+          )}
         </aside>
       </div>
     </>
@@ -531,6 +640,12 @@ export function Results(props: ResultProps) {
   const { s, show, save, begin, update, go, run, targets } = props
   const p = s.plan!
   const r = p.recipes[s.index]
+  const disabledRolls =
+    !r &&
+    s.form.naturalRolls === false &&
+    s.form.goals.some(
+      (g) => g.mode === 'required' && targets.find((t) => t.id === g.id)?.mod?.source === 'natural',
+    )
   const selectedItem = r?.steps[0]?.outcomes[0]?.after ?? r?.initial
   const selectedBase = p.bases.find((b) => b.id === selectedItem?.baseId)
   const incomplete = p.audit.filter((a) => a.status === 'missing-data' || a.status === 'limit')
@@ -539,7 +654,7 @@ export function Results(props: ResultProps) {
       <Back label="Editar objetivo" onClick={() => go('planner')} />
       <div className="hero">
         <div>
-          <h1>
+          <h1 tabIndex={-1}>
             {!r
               ? 'Análise de viabilidade'
               : !r.steps.length
@@ -565,16 +680,31 @@ export function Results(props: ResultProps) {
             <div className="panel padded flow">
               <h2>Nenhuma estratégia calculada</h2>
               {p.warnings.map((w, i) => (
-                <Notice key={i}>{w}</Notice>
+                <Notice key={i}>
+                  {w.startsWith('Nenhuma política com sucesso quase certo')
+                    ? 'Nenhuma das estratégias avaliadas permite estimar um custo médio até o acerto.'
+                    : w}
+                </Notice>
               ))}
-              <p>
-                Revise os requisitos ou tente uma base preparada. Confira os preços e o saldo disponível.
-              </p>
+              {disabledRolls ? (
+                <p>
+                  Em <b>Alterar item</b>, abra <b>Rolagens naturais</b> e ative as estimativas para
+                  incluir tentativas de adicionar afixos. Você também pode importar uma base com os
+                  afixos desejados.
+                </p>
+              ) : (
+                <p>
+                  Revise os requisitos ou tente uma base preparada. Confira os preços e o saldo
+                  disponível.
+                </p>
+              )}
               <div className="row wrap-row">
-                <Button variant="outline" onClick={() => go('planner')}>
+                <Button variant={disabledRolls ? 'default' : 'outline'} onClick={() => go('planner')}>
                   Alterar item
                 </Button>
-                <Button onClick={() => show('market')}>Ver preços</Button>
+                <Button variant={disabledRolls ? 'outline' : 'default'} onClick={() => show('market')}>
+                  Ver preços
+                </Button>
                 {s.logs.length > 0 && (
                   <Button variant="outline" onClick={() => show('replan')}>
                     Replanejar com o saldo
@@ -605,11 +735,34 @@ export function Results(props: ResultProps) {
                     >
                       <span>
                         {titleFor(v)}
-                        <small>{v.steps.map((s) => s.name).join(' → ')}</small>
+                        <small>
+                          {[
+                            ...new Set(
+                              v.steps.filter((s) => !s.actionId.startsWith('buy-')).map((s) => s.name),
+                            ),
+                          ]
+                            .slice(0, 4)
+                            .join(' · ')}
+                        </small>
+                        <small>
+                          {v.shopping.length} insumos ·{' '}
+                          {v.steps.some((s) => s.roll?.recovery)
+                            ? 'com recuperação'
+                            : v.steps.some((s) => s.outcomes.length > 1)
+                              ? 'com risco de reinício'
+                              : 'sem bifurcações'}
+                        </small>
                       </span>
                       <b className="ml-auto">
                         {ex(v.metrics?.expectedCost)}
-                        {v.metrics && <small>{percent(v.metrics.probability)}</small>}
+                        {v.metrics && (
+                          <small>
+                            {percent(v.metrics.probability)} com {ex(v.metrics.effectiveBudget)}
+                          </small>
+                        )}
+                        {!v.metrics && v.firstAttempt != null && (
+                          <small>{percent(v.firstAttempt)} na 1ª peça</small>
+                        )}
                       </b>
                     </button>
                   ))}
@@ -623,40 +776,12 @@ export function Results(props: ResultProps) {
               )}
               <div className="panel padded flow">
                 <h2>{r.priced ? 'Custos e probabilidade' : 'Completar cotações'}</h2>
+                <Attempt recipe={r} />
                 <Metrics r={r} s={s} />
                 <Missing recipe={r} {...{ s, run, show }} />
               </div>
-              <div className="panel padded flow">
-                <Heading>Passo a passo</Heading>
-                {r.steps.map((step) => (
-                  <Instruction key={step.id} step={step} />
-                ))}
-              </div>
             </>
           )}
-          <details className="panel padded audit">
-            <summary>Dados e limites da busca · {p.states} estados</summary>
-            <p>
-              Patch {p.patch} · {p.league} · {p.statesEvaluated} avaliações do solver.
-            </p>
-            <p>
-              {incomplete.length} restrições de dados ou de busca. {p.missingPrices.length} preços
-              ausentes entre as alternativas. Apenas as opções calculáveis entram na classificação.
-            </p>
-            {p.warnings.map((w, i) => (
-              <p key={i}>{w}</p>
-            ))}
-            {p.audit.map((a, i) => (
-              <div key={i}>
-                <strong>
-                  {a.family} · {statusText[a.status]}
-                </strong>
-                <p>
-                  {a.action} {a.reason}
-                </p>
-              </div>
-            ))}
-          </details>
         </div>
         <aside className="flow">
           <div className="panel padded flow">
@@ -736,11 +861,70 @@ export function Results(props: ResultProps) {
             </>
           )}
         </aside>
+        <div className="flow">
+          {r && r.steps.length > 0 && (
+            <div className="panel padded flow">
+              <Heading>Passo a passo</Heading>
+              {r.steps.length > 5 && (
+                <p className="muted">
+                  Siga o número indicado pelo resultado. Cada ramo leva a uma etapa diferente.
+                </p>
+              )}
+              {r.steps.map((step, i) =>
+                r.steps.length > 5 && i > 1 ? (
+                  <details key={step.id} className="branch-step">
+                    <summary>
+                      Etapa {step.id} · {step.name} · {ex(step.cost)}
+                    </summary>
+                    <Instruction step={step} />
+                  </details>
+                ) : (
+                  <Instruction key={step.id} step={step} />
+                ),
+              )}
+            </div>
+          )}
+          <details className="panel padded audit">
+            <summary>Dados e limites da busca · {p.states} estados</summary>
+            <p>
+              Patch {p.patch} · {p.league} · {p.statesEvaluated} avaliações do solver.
+            </p>
+            <p>
+              {incomplete.length} restrições de dados ou de busca. {p.missingPrices.length} preços
+              ausentes entre as alternativas. Apenas as opções calculáveis entram na classificação.
+            </p>
+            {p.warnings.map((w, i) => (
+              <p key={i}>{w}</p>
+            ))}
+            {p.audit.map((a, i) => (
+              <div key={i}>
+                <strong>
+                  {a.family} · {statusText[a.status]}
+                </strong>
+                <p>
+                  {a.action} {a.reason}
+                </p>
+              </div>
+            ))}
+          </details>
+        </div>
       </div>
     </>
   )
 }
-export function Route(props: ResultProps & { view: View }) {
+export function Route(props: ResultProps & { view: View; busy: boolean }) {
+  const { view, s, busy } = props
+  const screen = [view, s.plan?.recipes[0]?.id ?? s.id, !!s.completed, s.step === null].join('/')
+  const lastFocus = useRef('')
+  useEffect(() => {
+    // Aguarde o fechamento do diálogo sem roubar o foco ao cancelar um recálculo.
+    if (busy || screen === lastFocus.current) return
+    const frame = requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })
+      lastFocus.current = screen
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [screen, busy])
   return props.view === 'assistant' ? (
     <Assistant {...props} />
   ) : props.view === 'shopping' ? (
@@ -841,8 +1025,15 @@ export function CoverageInfo({ coverage: cSafe }: { coverage?: Coverage }) {
         </p>
       )}
       <Notice>
-        A cobertura é parcial. Dos {c.tiers} registros de tier, {c.unknownWeights} não têm peso
-        confirmado. O planejador exclui sorteios sem distribuição confiável e identifica estimativas.
+        A cobertura é parcial. Dos {c.tiers} registros de tier, {c.unknownWeights} não têm peso oficial
+        confirmado.{' '}
+        {c.weightEstimates && (
+          <>
+            Há estimativas da comunidade para {c.weightEstimates.tiers} tiers, em{' '}
+            {c.weightEstimates.bases} bases com cobertura parcial ou completa.{' '}
+          </>
+        )}
+        Sorteios com pesos faltantes ficam fora do cálculo.
       </Notice>
       <small>
         Build de dados {c.build} · {time(c.updatedAt)} BRT

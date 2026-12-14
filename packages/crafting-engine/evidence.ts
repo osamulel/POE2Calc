@@ -94,6 +94,8 @@ export function logCoverage(classId: string, report: Report) {
     'Orb of Augmentation',
     'Exalted Orb',
     'Omen of Greater Exaltation',
+    'Omen of Sinistral Exaltation',
+    'Omen of Dextral Exaltation',
     'Fracturing Orb',
     'Regal Orb',
     'Orb of Alchemy',

@@ -224,7 +224,10 @@ describe('Ramos de execução do catálogo', () => {
       prices: { 'perfect-orb-of-transmutation': 2 },
       item: input('Waystone (Tier 1)', { ilvl: 82 }),
     })
-    expect(solve(buildGraph(map, c).graph, map).strategies).toHaveLength(0)
+    // Fica o melhor tier disponível de cada tipo mesmo quando todos são nível 1.
+    expect(plan(map).steps[0]?.actionId).toBe('perfect-orb-of-transmutation')
+    const below = { ...map, item: { ...map.item!, ilvl: 69 } }
+    expect(solve(buildGraph(below, c).graph, below).strategies).toHaveLength(0)
   })
   it('conta afixos sem inferir tipo, lado ou valor aleatório', () => {
     const r = request('Ornate Greaves', [goal('affixCount', undefined, 6)], {
@@ -252,7 +255,7 @@ describe('Ramos de execução do catálogo', () => {
       [goal(movement, undefined, 30), goal(life, undefined, 30), goal('sockets', undefined, 1)],
       {
         prices: {
-          'magic-ornate-greaves-movementvelocity5': 5,
+          'magic-ornate-greaves-movementvelocity5-ilvl-70': 5,
           'lesser-essence-of-the-body': 2,
           'artificers-orb': 1,
         },

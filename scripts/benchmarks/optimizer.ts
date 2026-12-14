@@ -102,3 +102,5 @@ for (const objective of ['cost', 'chance'] as const) {
 }
 const policy = solve(reference, { objective: 'chance', budget: 12 }).strategies[0]!
 bench('monte-carlo-50k', 8, () => simulate(reference, policy, { seed: 13, trials: 50_000 }).completed)
+
+await import('./crafting.js')

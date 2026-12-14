@@ -66,7 +66,12 @@ describe('Catalysts — transição até a receita', () => {
     expect(service('validateAction', data)).toMatchObject({ valid: true })
     expect(service('simulate', data)).toMatchObject({ item: { qualityType: 'Minion' }, p: 1 })
     expect(
-      service('advance', { recipe, stepId: step.id, outcomeId: step.outcomes[0].id }),
+      service('advance', {
+        recipe,
+        stepId: step.id,
+        outcomeId: step.outcomes[0].id,
+        budget: input.budget,
+      }),
     ).toMatchObject({ decision: 'success', remaining: 0, item: { qualityType: 'Minion' } })
   })
   it('confere o tipo pelo marcador do material e executa um plano para cada classe elegível', () => {

@@ -12,6 +12,14 @@ A função retorna `strategies`, `warnings` e `statesEvaluated`. A contagem regi
 
 O tutorial começa em `graph.start` com `strategy.effectiveBudget`. Use `choose(strategy, stateId, saldo)` e depois `remainingAfter(strategy, saldo, action.cost, outcome.cost)`. Repita a decisão no destino. `null` sinaliza parada ou sucesso conforme o marcador de meta. Em custo a decisão é estacionária e o saldo serve apenas de referência. Em chance uma mesma linha pode requerer outra ação após o gasto. `usageByAction[estado][ação]` é a quantidade média de visitas desse par. As compras devem incluir todas as ações com fluxo positivo, mesmo as usadas apenas após várias voltas.
 
+## Escolha de base e abrangência
+
+O [gerador](../packages/crafting-engine/graph.ts) filtra os requisitos incompatíveis antes do limite de 24 bases. Em cada busca permite 440 estados e 4.500 desfechos. Prioriza ofertas, estoque e preços. Se a exploração ampla ficar truncada, uma nova passagem pode considerar só ações financiadas. Para múltiplos afixos naturais sem caminho estrutural, o recorte alternativo usa uma base, adições naturais e agrupa faixas que já satisfazem a mesma meta. O aviso de busca limitada permanece no resultado. Use a faixa da aplicação observada antes de mudar os requisitos.
+
+Quando falta uma única linha natural obrigatória sem grupo em uma compra gerada, o [comparador de níveis](../packages/crafting-engine/levels.ts) testa mudanças de tier e pisos de moeda. A busca compara o iLvl mínimo e os níveis de maior chance direta por moeda. O preço de uma compra é próprio do nível. Itens existentes, ofertas, pedidos com nível fixo e estados com outros objetivos pendentes ficam fora dessa varredura. O melhor nível de uma aplicação pode diferir do melhor nível de uma sequência de recuperação.
+
+A prévia pode resolver o grafo mais duas vezes excluindo o primeiro tipo de rolagem de cada opção mostrada, inclusive versões adquiridas por fragmentos ou reforja. Isso diversifica os métodos quando várias bases só repetem o mesmo resultado. As alternativas sem preço têm ordenação estrutural. Para comparar economicamente as rotas é preciso preencher as cotações. Consulte os [limites numéricos](research/NUMERICAL_LIMITS.md).
+
 ## Algoritmos escolhidos
 
 1. **Pré-processamento.** Validação de custos, massa e referências. Ordenação por identificadores e distribuição estável, indexação numérica dos estados e eliminação de resultados de massa zero. O grafo de entrada fica intacto.

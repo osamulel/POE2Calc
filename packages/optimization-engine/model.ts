@@ -173,6 +173,29 @@ export function compile(graph: Graph, budget: number): Model {
   return { states, start: positions.get(graph.start)!, ticks, scale, size, rounded, capped }
 }
 
+// Depois da validação integral, descarte estados sem caminho a partir da
+// entrada (por exemplo, um item cuja aquisição não tem preço). Para a curva
+// de uma política fixa, mantenha só os débitos e destinos que ela visita.
+export function reachable(model: Model, policy?: Policy): Model {
+  const keep = new Set([model.start])
+  const moves = (i: number) => (!policy ? model.states[i]!.moves : policy[i] ? [policy[i]!] : [])
+  for (const i of keep) {
+    for (const move of moves(i)) for (const edge of move.edges) keep.add(edge.to)
+  }
+  if (!policy && keep.size === model.states.length) return model
+  const ids = [...keep].sort((a, b) => a - b)
+  const positions = new Map(ids.map((id, index) => [id, index]))
+  let size = ids.length
+  const states = ids.map((i) => ({
+    ...model.states[i]!,
+    moves: moves(i).map((move) => {
+      size += move.edges.length
+      return { ...move, edges: move.edges.map((e) => ({ ...e, to: positions.get(e.to)! })) }
+    }),
+  }))
+  return { ...model, start: positions.get(model.start)!, size, states }
+}
+
 export function smaller(a: number, b: number) {
   return a < b && b - a > 64 * Number.EPSILON * Math.max(Math.abs(a), Math.abs(b))
 }

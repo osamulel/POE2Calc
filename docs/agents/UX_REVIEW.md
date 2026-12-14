@@ -1,0 +1,29 @@
+# Revisão da jornada de craft
+
+Em 14/12/2026, o agente de UX examinou os fluxos de [RF01 a RF14 e da seção 11](../REQUIREMENTS.md) aplicáveis ao cenário do cetro. A verificação usou Playwright com Chromium 156 no servidor local em desenvolvimento. Foram inspecionadas capturas de 1440 × 930, 390 × 844 e 320 × 844 px, a largura do documento, o foco ativo e os nomes acessíveis dos controles. Os dois tamanhos menores usaram emulação de toque.
+
+Os testes usaram a API, o catálogo e as receitas do projeto. A resposta do mercado foi substituída por cotações vazias para conferir a prévia e o preenchimento manual. Todos os valores em ex abaixo são preços de teste ou resultados calculados com esses preços. As probabilidades dependem dos pesos comunitários e da disponibilidade da base indicada.
+
+## Reprodução
+
+Em **Cetros**, adicionar os afixos naturais obrigatórios `+# to Level of all Minion Skills` com mínimo 3 e `#% increased Spirit` com mínimo 40. Selecionar a linha simples de Spirit, sem Mana. Escolher **Menor custo médio** e 200 ex de referência. Os passos principais também constam em [cetro.spec.ts](../../tests/e2e/cetro.spec.ts).
+
+1. **Comparar bases no computador.** A prévia ofereceu Aromatic Sceptre mágico com +3. O comparativo de Perfect Regal Orb mostrou 2,76% no iLvl 55 e 2,9% no iLvl 59. Com 2 ex pela base e 1 ex pela moeda, apareceram 103,5 ex de custo médio e 85,65% de chance com 200 ex. Na compra, conferir o iLvl 59 no diálogo do Trade e fechá-lo com Esc. No tutorial, reservar a primeira peça após o erro, comprar outra e selecionar Spirit. O histórico registrou 6 ex.
+2. **Rattling Sceptre no celular.** Em **Rolagens naturais**, fixar iLvl 55 e habilitar a recuperação após Regal Orb. Informar 3 ex pela base e 1 ex por unidade de Perfect Regal Orb, Omen of Sinistral Exaltation e Perfect Exalted Orb. A primeira peça teve estimativa de 12,46% incluindo recuperação. Com 200 ex, a chance indicada foi 98,76% e o custo médio foi 47,7198 ex. Marcar uma compra, iniciar o tutorial e filtrar por `Sufixo`. Selecionar o resultado de resistência elemental dos aliados, seguir para a etapa 4 e registrar Spirit com o Omen e a Perfect Exalted Orb. Foram registrados 6 ex, com 194 ex de referência restante. Reabrir a sessão pelo histórico confirmou a conclusão.
+3. **Estimativas desativadas.** Repetir o cálculo com a inclusão de chances naturais desmarcada. O sistema informou que nenhuma estratégia foi calculada e explicou como voltar à configuração. Esse cenário reproduz a limitação de rotas garantidas. A captura original se referia a pesos ainda sem confirmação.
+4. **Orçamento limitado.** No caso de Fireball em [planejador.spec.ts](../../tests/e2e/planejador.spec.ts), a perda na primeira tentativa permite recomeçar. Na segunda, a mesma perda levaria à parada por falta de saldo. O sucesso registrado na segunda tentativa deixou 2 ex de 10 ex.
+
+## Problemas encontrados e ajustes conferidos
+
+- **Probabilidades ambíguas, impacto alto, RF07 e RF08.** Após o recálculo, o mesmo espaço do cartão trocava a estimativa da primeira peça por uma porcentagem sem legenda. O cartão agora distingue “12,46% na 1ª peça” na prévia e “98,76% com 200 ex” no plano precificado. O resumo mantém as duas medidas.
+- **Resultados parecidos, impacto alto, RF10 a RF12.** No Regal, filtrar por `increased Spirit` encontra dois resultados de 2,76%. Cada botão agora informa o próximo passo. O afixo simples indica “Concluir” e o híbrido indica “Continuar → etapa 17”. O filtro apresenta “2 de 21 resultados” e orienta como limpar uma busca sem correspondências. A região de status permite anunciar a mudança. Nos planos com limite de saldo, a decisão é consultada no mesmo cálculo usado pelo assistente.
+- **Compras e recuperação, impacto médio, RF09.** As duas linhas condicionais enumeravam 20 etapas consecutivas. Quando os materiais participam de ramos alternativos da mesma rolagem, a lista informa “Recuperação · Uma das etapas 3–22”. O consumo médio permanece separado da quantidade inicial. O checklist passou de 0 para 1 de 4 conferidos.
+- **Navegação em tela estreita, impacto médio, seção 11.** Na largura de 390 px, as ações de compras e tutorial apareciam após os 20 ramos do plano, a cerca de 6.300 px do topo. Agora aparecem logo após as métricas, antes do passo a passo, a cerca de 2.000 px do topo. O assistente ganhou atalhos entre a etapa e o estado do item. No computador o cartão de ações permanece ao lado dos custos.
+- **Foco, impacto médio, seção 11.** A mudança de tela deixava o foco no corpo da página, inclusive ao terminar. O título de destino recebe o foco após o fechamento do cálculo. As trocas de etapa focam a ação corrente. O fechamento do diálogo do Trade devolve o foco ao botão de origem.
+- **Ausência de rota, impacto médio, RF14.** O aviso principal usa linguagem de custo médio. A explicação técnica permanece em **Dados e limites da busca**. Quando as estimativas estão desativadas e existe um afixo natural obrigatório, a tela destaca **Alterar item** e orienta como ativá-las ou importar uma base preparada.
+
+Os ajustes estão em [results.tsx](../../apps/web/components/results.tsx), [style.css](../../apps/web/app/style.css) e na passagem do estado de processamento em [page.tsx](../../apps/web/app/page.tsx). As telas verificadas couberam nas três larguras sem rolagem horizontal do documento.
+
+## Limites e recomendações
+
+A verificação cobre esses percursos de seleção, orçamento, compras, execução e histórico. Ainda convém testar a navegação com leitor de tela em aparelho físico, a importação de itens durante a recuperação e o uso com cotações reais. A prévia pode listar bases com probabilidades idênticas. Para facilitar a escolha, vale mostrar os implícitos que diferenciam essas bases e explicar quando o jogador ainda precisa cotá-las.

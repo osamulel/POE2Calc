@@ -12,3 +12,8 @@
 - ADR 08. Manter ouro como estoque separado. O serviço Reshape requer a tarifa observada e ouro suficiente. A tarifa de confirmação do Well é informada pelo jogador em ex e não é acumulável como estoque.
 - ADR 09. Conservar saldo e registro de gastos ao replanejar. Em um empate de chance, custo e orçamento efetivo, preferir condições desejáveis garantidas nos sucessos das estratégias encontradas. Sinalizar os limites de busca e o custo mínimo conhecido mesmo na prévia sem preço.
 - ADR 10. Hospedar a interface e o proxy no mesmo domínio. Testar sem infraestrutura remota e também com PostgreSQL e Redis em Compose. A entrega local não cria infraestrutura externa.
+
+- ADR 11. Manter as estimativas comunitárias em arquivo independente e vinculado ao catálogo por patch, liga, build e hash. A ausência de um peso elegível exclui aquele sorteio. Só a entrada explícita do jogador permite completar dados no cenário manual de uma base.
+- ADR 12. Tratar a peça que falhou como reservada, sem valor de revenda, salvo destruição expressa. A recuperação opcional após Regal observa o grupo sorteado e compara novas adições com a reposição. A chance da primeira peça encerra no primeiro abandono ou sucesso.
+- ADR 13. Separar preço, estoque e filtros de compra por iLvl em alvos naturais. As ofertas observadas mantêm os atributos declarados. O avanço HTTP em modo de chance exige saldo atual inclusive em uma recompra.
+- ADR 14. Registrar cenários estimados separadamente dos efeitos verificados. O relatório de aceite distingue uma tentativa em uma base, uma receita que cobre um par de ação e classe e a cobertura integral de todas as variantes.

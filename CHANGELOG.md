@@ -1,5 +1,13 @@
 # Histórico de mudanças
 
+## 0.2.0 · 14/12/2026
+
+- Sorteios naturais por grupo, raridade, vagas, iLvl, piso de moeda e faixas de valores. Estimativas de origem rastreável e cenários manuais por base. Desativação disponível.
+- Comparação de níveis e métodos, chance por peça, reserva, recuperação após Regal e métricas de tentativas, reinício e destruição. A cotação e o estoque das bases geradas com alvo natural passam a incluir o iLvl na chave. Informe novamente esses valores para um plano antigo.
+- 22 essências e dois Omens na extensão de substituição. A [matriz](docs/ITEMS_MATRIX.md) passa de 462 a 486 ações com pelo menos um caso verificado. A [cobertura estimada](docs/research/NATURAL_COVERAGE.md) segue separada.
+- Leitura de linhas em português e inglês, implícitos, ambiguidade e itens únicos observados. Correções no avanço por saldo, no worker em desenvolvimento e na seleção de resultados no celular.
+- [Auditoria de requisitos](docs/ACCEPTANCE.md), comparação independente dos pesos, testes por classe e desempenho de cenários reais do catálogo. Cobertura integral em aberto.
+
 ## 0.1.0 · 14/12/2026
 
 ### Implementação

@@ -44,3 +44,7 @@ n\left[x\log(x/p)+(1-x)\log((1-x)/(1-p))\right]\le\log(2K/0{,}05).
 São 55 passos de bisseção por extremo. A alocação de erro entre as duas caudas e os \(K\) pontos usa a desigualdade da união. Sob a hipótese de ensaios independentes, a cobertura simultânea é de ao menos 95%, mesmo ao parar nos lotes previstos. Com número fixo de ensaios, \(K=1\). O intervalo estima variabilidade das amostras para uma política fixa. Falhas do catálogo, incerteza de preço, erro do modelo e viés de escolha entre políticas não estão incluídos. Médias de custos e quantis empíricos não recebem garantia de cobertura.
 
 Referência de fundamento estatístico em [Chernoff, A Measure of Asymptotic Efficiency for Tests of a Hypothesis Based on the Sum of Observations](https://doi.org/10.1214/aoms/1177729330). O teste de convergência não substitui a auditoria independente.
+
+## Conferência independente de sorteios
+
+Execute `AUDIT_ROLLS=1 pnpm exec vitest run tests/mathematical/rolls.test.ts` para reproduzir a [auditoria de cetro e botas](research/ROLL_AUDIT.md). São 100 mil simulações com semente por cenário, além de enumeração da distribuição e comparação dos dois objetivos. A amostragem usa os pesos comunitários. Ela mede o erro da implementação no modelo escolhido. Não constitui coleta de eventos do jogo.

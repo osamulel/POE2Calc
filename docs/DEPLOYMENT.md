@@ -74,11 +74,17 @@ O fluxo em `.github/workflows/ci.yml` instala o lockfile, verifica o catálogo, 
 
 A implantação pública requer uma decisão de acesso e autorização separadas. Antes disso configure TLS, autenticação caso haja usuários distintos, limites no proxy de entrada e monitoramento externo. IDs opacos de trabalho e receita funcionam como referências privadas. O serviço não separa contas autenticadas. Em redes com autoridade certificadora própria, injete a CA temporariamente com segredos BuildKit nos passos de instalação e mantenha a validação TLS habilitada.
 
-### Evidências de 14/12/2026
+### Evidências de 14/12/2026 na versão inicial
 
 No ambiente Cloud, com Node 24, Docker 29.9.2 e Compose 2.40.3, a rede de build exigiu uma CA interna para o npm. Um Dockerfile temporário montou essa CA como segredo BuildKit nas instruções de instalação. O certificado não entrou no projeto nem nas imagens. A porta local de teste foi 13478.
 
 - PostgreSQL 17 e Redis 7 iniciaram em contêineres. A migração foi aplicada novamente sem duplicações. O backup foi restaurado em outro banco e a consulta de revisão devolveu o digest original.
 - O Compose respondeu com os cinco serviços contínuos saudáveis e o processo de migração encerrado com código zero. A imagem standalone serviu a página, o CSS, dez scripts e os três PNGs. A verificação de implantação atravessou o proxy do Next, importou Ice Nova, recebeu eventos SSE e concluiu a receita com o item e o insumo em estoque. O mercado externo estava desativado nesse teste.
 - Separadamente, a API em Node no host gravou o instantâneo 458937 do POE2 Scout no PostgreSQL de teste. A consulta foi confirmada pelo ID do instantâneo e pela liga. A configuração de Ornate Greaves testada com essa fonte devolveu uma prévia e avisou da ausência de cotações da base preparada.
-- Os oito casos em `tests/api` passaram com as duas URLs de teste. Eles cobrem o contrato real e, em cenários isolados, falhas, cancelamento, capacidade, cache, expiração, consultas e persistência. O workflow remoto do GitHub depende da publicação autorizada do repositório.
+- Os oito casos em `tests/api` passaram com as duas URLs de teste. Eles cobrem o contrato real e, em cenários isolados, falhas, cancelamento, capacidade, cache, expiração, consultas e persistência. A [primeira execução hospedada](https://github.com/osamulel/POE2Calc/actions/runs/49332240370) passou no repositório privado.
+
+### Validação da versão 0.2.0
+
+O ensaio em ambiente isolado repetiu as duas modalidades de execução. Em Compose, os cinco serviços ficaram saudáveis e o processo de migração terminou com código zero. O teste de implantação e os 11 fluxos Playwright passaram. A execução de produção local com threads também passou nos 11 fluxos. O build do Docker usou novamente o segredo temporário para a CA do ambiente.
+
+No PostgreSQL, a revisão registrou uma linha de origem e 51 conjuntos de pesos. A [consulta do cetro](DATABASE.md) recuperou o peso 600 do tier de Espírito de 39 a 44%. O backup feito com o script do projeto foi restaurado em um novo banco. A mesma consulta retornou a mesma revisão, peso e origem. Os testes de serviço utilizaram dados isolados e a execução do navegador em Compose manteve a consulta externa de preços desativada.

@@ -75,7 +75,11 @@ test('configura um afixo e seu tier, calcula, compra e retoma as botas após rec
   await expect(page.getByText('Completar cotações')).toBeVisible()
   await price(page, /^Preço de Ornate Greaves .*Movement Speed/i, '3')
   await price(page, "Preço de Artificer's Orb", '2')
-  await price(page, 'Preço de Lesser Essence of the Body', '1')
+  // Sem preços, as duas essências satisfazem o mínimo com o mesmo número de etapas.
+  const essence = page.getByRole('spinbutton', { name: /^Preço de (Lesser )?Essence of the Body$/ })
+  await expect(essence).toHaveCount(1)
+  const material = (await essence.getAttribute('aria-label'))!.replace('Preço de ', '')
+  await essence.fill('1')
   await button(page, 'Recalcular').click()
   await expect(page.getByText('Custos e probabilidade')).toBeVisible()
   await expect(page.getByText('Custo médio até o acerto').locator('..')).toContainText('6 ex')
@@ -92,11 +96,14 @@ test('configura um afixo e seu tier, calcula, compra e retoma as botas após rec
   await button(page, /Ornate Greaves.*Em andamento/).click()
   await expect(page.getByLabel('Gasto efetivo')).toHaveValue('2')
   await button(page, /encaixe.+Augment.*100%/i).click()
-  await button(page, /^Rare .*100%/).click()
+  await button(
+    page,
+    material.startsWith('Lesser') ? /^Rare .*30-39.*100%/ : /^Rare .*80-99.*100%/,
+  ).click()
   await expect(page.getByRole('heading', { name: 'Alvo atingido' })).toBeVisible()
   await expect(page.getByText(/Gasto registrado de 6 ex/)).toBeVisible()
   await button(page, 'Ver gastos').click()
-  await expect(page.getByRole('dialog')).toContainText('Lesser Essence of the Body')
+  await expect(page.getByRole('dialog')).toContainText(material)
 })
 
 test('orçamento limitado, perda, recompra e êxito no segundo ciclo de corrupção estimada', async ({
@@ -298,4 +305,48 @@ test('a extração de um componente requer confirmação da destruição da peç
   await action.click()
   await expect(page.getByText(/Componentes recuperados · Lesser Iron Rune/)).toBeVisible()
   await fits(page)
+})
+
+test('confere o nome de um único observado e a passiva na oferta e no Trade', async ({ page }) => {
+  await offline(page)
+  await home(page)
+  await button(page, /^Categoria/).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('searchbox').fill('Amuletos')
+  await dialog
+    .getByRole('button', { name: /^Amuletos\b/ })
+    .first()
+    .click()
+  await button(page, 'Ofertas de base').click()
+  await button(page, /Adicionar oferta da categoria/).click()
+  await page
+    .getByLabel('Texto do item')
+    .fill('Item Class: Amulets\nRarity: Unique\nAstramentis\nStellar Amulet\n--------\nItem Level: 83')
+  await button(page, 'Ler item').click()
+  await expect(page.getByLabel('Nome do único')).toHaveValue('Astramentis')
+  await page.getByLabel('Passiva', { exact: true }).fill('Insulated Treads')
+  await page.getByLabel('Preço da oferta em ex').fill('7')
+  await button(page, 'Adicionar oferta').click()
+  await expect(dialog).toContainText('Astramentis')
+  await button(page, 'Concluir').click()
+  for (const [term, key, value] of [
+    ['Astramentis', /^Nome do item observado/, 'Astramentis'],
+    ['Raridade', /^Raridade/, 'unique'],
+  ] as const) {
+    await button(page, 'Adicionar propriedade').click()
+    await dialog.getByRole('searchbox').fill(term)
+    await button(page, key).click()
+    await dialog.getByRole('combobox', { name: 'Valor da propriedade' }).selectOption(value)
+    await button(page, 'Adicionar ao item').click()
+  }
+  await calculate(page)
+  await expect(page.getByText('Custo médio até o acerto').locator('..')).toContainText('7 ex')
+  await button(page, /Lista de compras/).click()
+  await button(page, 'Filtros do Trade').first().click()
+  await expect(dialog).toContainText('Astramentis')
+  await expect(dialog).toContainText('Insulated Treads')
+  await page.keyboard.press('Escape')
+  await button(page, 'Iniciar tutorial').click()
+  await button(page, /Astramentis.*disponível/).click()
+  await expect(page.getByText(/Gasto registrado de 7 ex/)).toBeVisible()
 })

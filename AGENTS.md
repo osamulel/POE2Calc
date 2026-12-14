@@ -3,13 +3,17 @@
 Objetivo do produto — descobrir em código políticas de craft para o patch ativo de Path of Exile 2, apresentar custos, compras e uma execução orientada em pt-BR. O escopo de produto e os critérios de aceite estão em docs/REQUIREMENTS.md. Leia na ordem AGENTS.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md e os documentos técnicos da tarefa.
 
 ## Execução
-Use Node 24, pnpm da raiz, Python 3 para o pipeline. Rode pnpm install --frozen-lockfile, pnpm dev, pnpm data:validate, pnpm typecheck, pnpm test, pnpm benchmark, pnpm build e pnpm test:e2e conforme a alteração. apps/web é Next App Router na porta 3000. apps/api é Fastify na 3001. apps/worker faz processamento pesado, packages/database contém migrations. Veja README.md e docs/DEPLOYMENT.md para infraestrutura. Não publique, envie credenciais ou contrate serviços sem autorização.
+Use Node 24, pnpm da raiz, Python 3 para o pipeline. Rode pnpm install --frozen-lockfile, pnpm dev, pnpm data:validate, pnpm data:weights, pnpm data:natural, pnpm data:coverage, pnpm typecheck, pnpm test, pnpm benchmark, pnpm build e pnpm test:e2e conforme a alteração. apps/web é Next App Router na porta 3000. apps/api é Fastify na 3001. apps/worker faz processamento pesado, packages/database contém migrations. Veja README.md e docs/DEPLOYMENT.md para infraestrutura. Não publique, envie credenciais ou contrate serviços sem autorização.
 
 ## Responsabilidades
 - Arquitetura coordena contratos, integração, decisões e continuidade. Dados e pesquisa conciliam duas trilhas independentes, inventário por origem e por resultado.
 - Implementação do domínio em packages/domain e crafting-engine. O motor calcula opções legais sem importar UI, mercado ou persistência. Otimização e matemática mantêm os três motores numéricos. recipe-generator traduz o mesmo plano. O cliente nunca inventa resultados ou estratégias.
 - Backend e infraestrutura mantêm contratos, cache, limites e migrations. Mercado responde por cotações de materiais e lacunas. UX, frontend e QA validam a jornada inteira. Revisores independentes conferem matemática, API e integração. Evite edições concorrentes no mesmo arquivo.
 - TypeScript estrito, ESM, imports relativos com .js nos módulos Node. Valide entradas na fronteira. Mantenha a simulação reproduzível. Use o formatador e testes de regressão. Mantenha identificadores estáveis independentes da tradução.
+
+## Controle de aceite
+
+Mantenha a revisão cruzada da seção 18.2 e a situação de cada critério no [relatório de aceite](docs/ACCEPTANCE.md). Cada alteração em pesos deve conferir o vínculo entre base, conjunto, tier e revisão ativa. Uma estimativa comunitária e um valor manual permanecem separados de um efeito garantido. Para mudar o formato dos identificadores de preço, teste os níveis e a persistência do estoque.
 
 ## Novos dados e ações
 1. Verifique patch, hotfixes e liga em fontes oficiais, anote data, evidência e condições de uso. Confira disponibilidade, origem, efeitos, custo, pesos e restrições com fontes independentes. Preserve conflitos e lacunas explicitamente. Modelos de linguagem e exemplos não são evidência.

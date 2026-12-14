@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import type { Catalog } from '../domain/index.js'
-import { catalogSchema } from './schema.js'
+import { catalogSchema, weightSchema } from './schema.js'
 
 function json(path: string): unknown {
   return JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
@@ -20,11 +20,24 @@ if (
   throw new Error('Catálogo incompatível com a versão ou liga em uso')
 }
 const { classes, bases, modifiers, meta } = snapshot
+const weightsPath = '../../data/reference/weights.json'
+const estimates = existsSync(new URL(weightsPath, import.meta.url))
+  ? weightSchema.parse(json(weightsPath))
+  : undefined
+const compatibleEstimates =
+  estimates &&
+  estimates.patch === meta.patch &&
+  estimates.league === meta.league &&
+  estimates.build === meta.build &&
+  estimates.sourceHash === meta.sourceHash
+    ? estimates
+    : undefined
 const catalog: Catalog & { essences: typeof snapshot.essences } = {
   classes,
   bases,
   modifiers,
   essences: snapshot.essences,
+  estimates: compatibleEstimates,
 }
 
 /** Read-only, process-wide snapshot, loaded outside planning loops. */
@@ -69,6 +82,14 @@ const coverage = {
   modifiers: modifiers.length,
   tiers: tiers.size,
   unknownWeights: [...tiers.values()].filter((t) => t.weight === null).length,
+  weightEstimates: {
+    bases: Object.keys(compatibleEstimates?.basePools ?? {}).length,
+    pools: Object.keys(compatibleEstimates?.pools ?? {}).length,
+    tiers: new Set(
+      Object.values(compatibleEstimates?.pools ?? {}).flatMap((p) => Object.keys(p.weights)),
+    ).size,
+    collectedAt: compatibleEstimates?.collectedAt ?? null,
+  },
   essences: essences.length,
   actions: actionRows.length,
   families: new Set(actionRows.map((a) => a.family)).size,

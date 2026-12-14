@@ -5,6 +5,7 @@ import {
   balanceTicks,
   priceTicks,
   compile,
+  reachable,
   LIMITS,
   LimitError,
   Meter,
@@ -63,12 +64,13 @@ export function choose(strategy: ExecutionPolicy, stateId: string, budget: numbe
 }
 
 function evaluate(
-  model: Model,
+  full: Model,
   meter: Meter,
   objective: SolveOptions['objective'],
   maxPoints: number,
   original: boolean,
 ): Strategy | undefined {
+  const model = reachable(full)
   const { states, start, scale, ticks } = model
   const optimal = original && !model.rounded && !model.capped
   if (
@@ -85,7 +87,16 @@ function evaluate(
     if (!plan) return
     const { policy, costs, ...metrics } = plan
     const cost = costs[start]!
-    const result = budgetValues(model, meter, maxPoints, policy, cost)
+    const selected = reachable(model, policy)
+    const result = budgetValues(
+      selected,
+      meter,
+      maxPoints,
+      selected.states.map((s) => s.moves[0]),
+      cost,
+    )
+    if (result.percentiles.p95 == null && maxPoints > 1)
+      meter.warnings.add('Alguns percentis de gasto não foram alcançados dentro do limite da curva.')
     return {
       objective,
       optimal,

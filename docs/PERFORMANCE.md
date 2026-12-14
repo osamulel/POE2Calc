@@ -1,34 +1,91 @@
 # Desempenho dos motores
 
-Rode `pnpm benchmark` na raiz. O comando executa `scripts/benchmarks/optimizer.ts` e emite uma linha JSON de ambiente e uma por tarefa. Os dados são sintéticos e definidos no próprio script. Não representam probabilidades ou preços do jogo.
+Rode `pnpm benchmark` na raiz para obter uma linha JSON por medição. A primeira parte executa grafos sintéticos em [optimizer.ts](../scripts/benchmarks/optimizer.ts). A segunda usa o catálogo ativo e também roda isoladamente com `pnpm exec tsx scripts/benchmarks/crafting.ts`. As entradas completas estão em [crafting.ts](../scripts/benchmarks/crafting.ts). Nenhum caso precisa de servidor, banco ou cotações externas.
 
-## Medição de 14/12/2026 às 12h22 de São Paulo
+## Medição de 14/12/2026 às 14h00 de São Paulo
 
-Linux x64, Node.js 24.22.3, CPU AMD EPYC 9V74, quatro unidades lógicas disponíveis e limite do ambiente de 16 GiB. Uma execução de aquecimento por tarefa, seguida das repetições indicadas. O cronômetro `performance.now()` mede a chamada na mesma instância do Node. Quantis por posto superior, sem exclusão de outliers. As execuções compartilham recursos da máquina com outras tarefas. P95 em três ou oito observações coincide com o máximo e serve como registro exploratório.
+- Linux x64, Node.js 24.22.3, AMD EPYC 9V74, quatro unidades lógicas disponíveis e limite de 16 GiB. Os recursos da máquina eram compartilhados com outras tarefas. O pico de memória residente do processo inteiro foi de 791,6 MiB, incluindo as duas partes e a thread de trabalho.
+- Patch 1.0.0 Hotfix 9, liga Conquerors of Wraeclast, build 1.0.0.2.8, 2.829 bases e 1.100 modificadores de `data/current/catalog.json`. O script registra o `sourceHash`. Os pesos de `data/reference/weights.json`, coletados em 14/12/2026, são estimativas. Todos os preços são fictícios em ex e o estoque inicial é vazio.
+- Cada linha das tabelas tem um aquecimento e depois `n` chamadas sequenciais. `performance.now()` mede o tempo transcorrido. Os percentis usam o posto superior sem remover valores extremos. Com menos de 20 amostras, P95 coincide com o máximo. Os tempos variam com a carga e a compilação JIT.
+- Os planos passam por `service('optimize')`, incluindo validação, geração de estados, otimização, receitas e serialização JSON em UTF-8. O catálogo já está em memória. O script compara o resumo de todas as repetições ao aquecimento fora do cronômetro e falha se ele variar.
 
-| Caso | Repetições | Contagem | P50 em ms | P95 em ms |
-|---|---:|---:|---:|---:|
-| Normalização de 50 mil pesos | 20 | 50.000 | 2,565 | 3,708 |
-| A/B por custo | 30 | 106 | 0,121 | 0,391 |
-| Determinístico de 500 estados por custo | 12 | 500 | 1,240 | 5,741 |
-| Cadeia de 120 estados por custo | 8 | 19.440 | 5,303 | 8,412 |
-| Cadeia de 500 estados por custo | 3 | 323.500 | 115,237 | 152,476 |
-| A/B por chance | 30 | 200 | 0,323 | 1,462 |
-| Determinístico de 500 estados por chance | 12 | 500 | 4,618 | 27,061 |
-| Cadeia de 120 estados por chance | 8 | 19.320 | 15,004 | 51,688 |
-| Cadeia de 500 estados por chance | 3 | 300.500 | 215,410 | 349,108 |
-| Monte Carlo com 50 mil ensaios | 8 | 50.000 | 20,776 | 34,608 |
+## Planejamento com dados do catálogo
 
-A contagem mede entradas para pesos, ensaios para simulação e avaliações de estados para planejamento. Cada chamada de planejamento solicita uma única política, sem cache de resultados entre chamadas. O script confere que ela possui probabilidade positiva e `optimal` no modelo. Resultados de referência podem diferir com agendamento, compilação JIT e limites da máquina.
+| Cenário             |   n | Estados | Avaliações | Receitas | Bytes de JSON | P50 em ms | P95 em ms |
+| ------------------- | --: | ------: | ---------: | -------: | ------------: | --------: | --------: |
+| `ice-nova`          |  20 |       4 |          2 |        1 |         4.207 |     0,703 |     1,143 |
+| `sceptre-preview`   |  20 |     175 |      2.540 |        3 |        60.444 |    83,144 |   125,179 |
+| `sceptre-levels`    |  20 |      13 |      1.285 |        2 |        28.182 |    11,859 |    26,740 |
+| `sceptre-55`        |  20 |       6 |        657 |        1 |        16.473 |     1,706 |     6,942 |
+| `sceptre-59`        |  20 |       6 |        621 |        1 |        16.384 |     1,408 |     5,616 |
+| `recover-55-cost`   |  20 |      66 |     24.437 |        3 |       278.929 |    40,934 |    71,069 |
+| `recover-55-chance` |  20 |      66 |     32.773 |        3 |       420.338 |    38,901 |    79,274 |
+| `boots-count-6`     |  20 |       9 |         10 |        2 |        18.921 |     6,460 |     9,987 |
+| `boots-targets-6`   |   5 |      74 |  1.219.552 |        3 |     1.522.896 | 1.553,395 | 1.647,854 |
 
-## Conjuntos
+Estados são os nós distintos do grafo final. Avaliações contabilizam o trabalho do otimizador, incluindo novas visitas, saldos, políticas alternativas e prévias. A construção de um grafo descartado entra no tempo total, mas seus nós ficam fora dessas contagens. Os bytes cobrem a resposta com todas as receitas.
 
-- **A/B** reproduz a seção 21.3 dos requisitos com saldo de 200 ex. Na simulação o saldo é 12 ex, semente 13, sem parada antecipada e em um único processo.
-- **Cadeia estocástica** inclui um estado final. Nos demais, a primeira ação custa 1, avança com chance 0,8 e repete o estado com chance 0,2. As outras duas custam 3 e 5 e avançam com certeza. Saldos de 160 e 600 para 120 e 500 estados.
-- **Cadeia determinística** usa os 500 estados sem a ação aleatória e saldo de 1.500 ex.
+### Cetro com +3 em habilidades de lacaios e pelo menos 40% de Espírito
 
-## Limites da comparação
+O cenário [da captura](../tests/e2e/cetro.spec.ts) pede as duas linhas naturais obrigatórias, com Espírito simples, sem a linha híbrida de Mana. O orçamento é de 200 ex. A prévia por classe permite qualquer base. Sem cotações, o objetivo solicitado é custo e a ordenação considera o número médio de ações. Ela mostra três métodos. A estimativa por peça permanece disponível e as métricas de custo e chance no orçamento ficam em `null`.
 
-Esses ensaios caracterizam o cálculo sobre grafos em memória. Não medem a busca de modificadores, a compilação do grafo de itens, o tempo de fila, a serialização completa de receitas, a latência de cache e de rede ou a experiência do navegador. Nenhum deles certifica isoladamente as metas de resposta do produto. Custos irregulares e muitos ciclos gratuitos podem exigir muito mais trabalho. Aumentar a precisão e o número de alternativas também pode ampliar o tempo. Os limites ficam registrados em `OPTIMIZATION.md`.
+Com a base Rattling Sceptre, o cenário de comparação atribui 2 ex a cada variante mágica que já tem +3, com iLvl 55 ou 59, e 1 ex a Perfect Regal Orb. Os casos fixos cotam somente a variante selecionada. Cada compra com afixos naturais tem seu próprio identificador com o sufixo `-ilvl-N`. O script confirma o iLvl da compra na lista de materiais e no plano quando o pedido fixa o nível. A comparação de Perfect Regal Orb retornou 2,7586% no iLvl 55, 2,8986% no 59 e 1,1765% nos níveis 60 e 82. A compra recomendada com essas cotações foi o iLvl 59.
 
-Não há evidência nesses ensaios para migrar os motores para Rust ou WebAssembly. Antes de uma migração, meça o tempo de cada etapa em grafos representativos da liga, o custo da transferência entre processos, o uso de memória e os percentis sob concorrência. Para perfil local do benchmark use `node --cpu-prof --import tsx scripts/benchmarks/optimizer.ts` em um diretório de trabalho descartável ou configure `--cpu-prof-dir`. Perfis brutos não são parte do catálogo.
+Os dois casos de recuperação fixam iLvl 55, permitem continuar em ramos de falha do Regal e usam 3 ex para o cetro mágico. Perfect Regal Orb, Perfect Exalted Orb e Omen of Sinistral Exaltation custam 1 ex cada.
+
+| Política da primeira receita | Sucesso antes de trocar a peça | Sucesso em 200 ex | Gasto médio em ex |
+| ---------------------------- | -----------------------------: | ----------------: | ----------------: |
+| iLvl 55, custo               |                        2,7586% |          84,2176% |          108,7500 |
+| iLvl 59, custo               |                        2,8986% |          85,6485% |          103,5000 |
+| Recuperação, custo           |                       12,4578% |          98,7607% |           47,7198 |
+| Recuperação, chance          |                       12,4578% |          98,7607% |           47,1284 |
+
+No objetivo de custo, o gasto médio acompanha as tentativas até o sucesso. No objetivo de chance, inclui o gasto até o sucesso ou a parada com o saldo disponível. A diferença entre os dois valores de recuperação reflete esses critérios.
+
+### Gema e botas
+
+- `ice-nova` parte de uma gema de nível 1 com dois encaixes. A meta exige exatamente três. Lesser Jeweller’s Orb custa 1 ex e consome o orçamento.
+- `boots-count-6` pede seis afixos quaisquer em Ornate Greaves com 10 ex. Base, Orb of Alchemy e Exalted Orb custam 1 ex cada, Omen of Greater Exaltation custa 0,5 ex. A primeira rota custa 3,5 ex.
+- `boots-targets-6` exige simultaneamente ao menos 30% de velocidade de movimento, 100 de vida, 50% de aumento de armadura e 26% de cada resistência a fogo, frio e raio. A base Ornate Greaves de iLvl 83, Orb of Transmutation, Orb of Augmentation, Regal Orb e Exalted Orb custam 1 ex cada. Orçamento de 200 ex.
+
+**A busca ampla das seis propriedades atingiu o limite.** O motor repetiu a busca priorizando ações com estoque ou preço. A primeira receita contém 69 passos possíveis, incluindo ramificações, e estima 0,0499% de sucesso em 200 ex. O custo médio de 390.003,60 ex até o acerto caracteriza o subconjunto explorado. A medição não certifica ótimo global.
+
+## Consultas, cache e progresso
+
+| Operação           |   n | P50 em ms | P95 em ms |
+| ------------------ | --: | --------: | --------: |
+| `search-spirit`    |  50 |     0,107 |     0,322 |
+| `validate-magic`   |  50 |     0,199 |     0,431 |
+| `roll-regal-55`    |  20 |     1,954 |     5,458 |
+| `cache-recover-55` | 100 |     2,255 |     4,406 |
+
+A busca por `spirit` em Rattling Sceptre retornou dois modificadores. A validação usa um cetro mágico de iLvl 55 com +3. A verificação de Regal Orb comum pelo contrato `validateAction` inclui a construção do grafo. As 103 entradas elegíveis somam 79.200 de peso, sendo 900 aceitos para Espírito ≥ 40%, ou 1,1364%.
+
+O cache em memória de `localJobs` recebeu o mesmo pedido de recuperação por custo e o mesmo escopo. O ensaio mede a chave, a consulta e o JSON da resposta. Confere o ID reutilizado e que houve somente um cálculo, anterior à medição.
+
+Em duas chamadas adicionais, `run` iniciou uma thread para as seis propriedades das botas e a reutilizou para a recuperação do cetro. A primeira execução incluiu abertura da thread, leitura do catálogo e transferência do resultado. Registrou o aviso de 40% em 795,649 ms e terminou em 2.855,049 ms. A segunda emitiu o aviso em 2,483 ms e terminou em 73,781 ms. Cada caso tem uma observação. Os pedidos são diferentes e os tempos não isolam o custo de inicialização.
+
+As amostras locais ficaram abaixo das metas numéricas da [seção 17.2](REQUIREMENTS.md) para busca, validação, probabilidade, planejamento simples e intermediário e cache. A thread informou progresso de execução e entregou as receitas ao final. **A entrega progressiva de receitas parciais continua sem comprovação.** Fila em produção, rede, Redis, banco, concorrência de clientes e renderização no navegador estão fora desses tempos.
+
+## Grafos sintéticos de referência
+
+| Operação                   |   n | Contagem | P50 em ms | P95 em ms |
+| -------------------------- | --: | -------: | --------: | --------: |
+| `weighted-50k`             |  20 |   50.000 |     4,185 |     6,298 |
+| `A-B-cost`                 |  30 |      106 |     0,238 |     0,953 |
+| `deterministic-500-cost`   |  12 |      500 |     2,044 |    10,914 |
+| `chain-120-cost`           |   8 |   19.440 |     5,972 |    26,966 |
+| `chain-500-cost`           |   3 |  323.500 |   239,193 |   263,032 |
+| `A-B-chance`               |  30 |      200 |     0,212 |     0,550 |
+| `deterministic-500-chance` |  12 |      500 |    11,568 |    23,066 |
+| `chain-120-chance`         |   8 |   19.320 |    15,369 |    21,711 |
+| `chain-500-chance`         |   3 |  300.500 |   210,020 |   324,346 |
+| `monte-carlo-50k`          |   8 |   50.000 |    35,297 |    57,286 |
+
+A contagem mede entradas na normalização de pesos, ensaios na simulação e avaliações de estados nos demais casos. Cada solução pede uma política com probabilidade positiva e `optimal` no modelo.
+
+- A/B reproduz a seção 21.3 com saldo de 200 ex. Na simulação o saldo é de 12 ex, semente 13, 50 mil ensaios em um processo.
+- A cadeia estocástica inclui um estado final. Em cada outro estado uma ação de custo 1 avança com probabilidade 0,8 e repete com 0,2. As outras custam 3 e 5 e sempre avançam. Os saldos são de 160 e 600 para 120 e 500 estados.
+- A cadeia determinística mantém as duas últimas ações em 500 estados e saldo de 1.500 ex.
+
+Os limites de cálculo estão em [OPTIMIZATION.md](OPTIMIZATION.md). Para investigar uso de CPU, rode `node --cpu-prof --cpu-prof-dir=/tmp --import tsx scripts/benchmarks/optimizer.ts`. Antes de decidir sobre Rust ou WebAssembly, compare o tempo de construção do grafo, solução, transferência e serialização em condições de carga controlada.

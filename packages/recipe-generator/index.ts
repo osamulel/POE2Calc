@@ -18,6 +18,7 @@ export type Branch = {
   to: string
   after: Item | null
   complete: boolean
+  destroyed?: boolean
   nextStepId: string | null
   decision: 'success' | 'continue' | 'restart' | 'recover' | 'stop'
 }
@@ -28,6 +29,7 @@ export type Step = Omit<ActionDetail, 'id' | 'labels'> & {
   before: Item | null
   cost: number | null
   outcomes: Branch[]
+  rollOptions?: { name: string; chance: number; cost: number | null; selected: boolean }[]
 }
 export type Recipe = {
   id: string
@@ -44,6 +46,11 @@ export type Recipe = {
   budget: number
   economicCost: number | null
   conditionalCost: number | null
+  /** Sucesso antes da primeira necessidade de substituir a peça. */
+  firstAttempt?: number
+  expectedAttempts?: number
+  restartChance?: number
+  destructionChance?: number
   metrics: Pick<
     Strategy,
     | 'expectedCost'
@@ -62,6 +69,46 @@ function select(recipe: Recipe, state: string, budget: number) {
   const id = choose(recipe.policy, state, budget)
   return recipe.steps.find((s) => s.stateId === state && s.actionId === id)
 }
+function attemptMetrics(recipe: Recipe) {
+  type Chances = { success: number; restart: number; destroyed: number }
+  const memo = new Map<string, Chances>()
+  const active = new Set<string>()
+  function visit(state: string, balance: number): Chances | undefined {
+    const step = select(recipe, state, balance)
+    const total = { success: 0, restart: 0, destroyed: 0 }
+    if (!step) return total
+    const key = step.id + '/' + (recipe.policy.objective === 'chance' ? balance : 0)
+    if (memo.has(key)) return memo.get(key)!
+    if (active.has(state) || memo.size > 5000) return
+    active.add(state)
+    for (const o of step.outcomes) {
+      if (o.complete) {
+        total.success += o.p
+        continue
+      }
+      const next = remainingAfter(recipe.policy, balance, step.cost ?? 0, o.additional)
+      if (o.after === null) {
+        if (select(recipe, o.to, next)) total.restart += o.p
+        if (o.destroyed) total.destroyed += o.p
+      } else {
+        const child = visit(o.to, next)
+        if (!child) return
+        total.success += o.p * child.success
+        total.restart += o.p * child.restart
+        total.destroyed += o.p * child.destroyed
+      }
+    }
+    active.delete(state)
+    memo.set(key, total)
+    return total
+  }
+  const chance = visit(recipe.start, recipe.policy.effectiveBudget)
+  if (chance) {
+    recipe.firstAttempt = Math.min(1, chance.success)
+    recipe.restartChance = Math.min(1, chance.restart)
+    recipe.destructionChance = Math.min(1, chance.destroyed)
+  }
+}
 export function advance(recipe: Recipe, stepId: string, outcomeId: string, budget = recipe.budget) {
   if (!recipe.priced && recipe.objective === 'chance')
     throw new Error('Preencha os preços antes de executar um plano com orçamento limitado.')
@@ -79,7 +126,7 @@ function project(recipe: Recipe, stepId: string, outcomeId: string, budget = rec
     ? 'success'
     : !next
       ? 'stop'
-      : outcome.to === recipe.start
+      : outcome.to === recipe.start || (!outcome.after && next.actionId.startsWith('buy-'))
         ? 'restart'
         : !outcome.after || Number(next.id) <= Number(stepId)
           ? 'recover'
@@ -151,6 +198,7 @@ export function recipeFrom(
   ]
   const seen = new Set<string>()
   const balances = new Map<string, number>()
+  let purchases = 0
   let certain = true
   let i = 0
   for (let pass = 0; pass < 2; pass++) {
@@ -182,8 +230,23 @@ export function recipeFrom(
         cost,
         outcomes: [],
       }
+      if (step.roll) {
+        step.rollOptions = Object.values(result.details[state]!).flatMap((other) => {
+          if (!other.roll || (!other.id.startsWith('roll-') && other.id !== actionId)) return []
+          const move = result.graph.states[state]!.actions.find((a) => a.id === other.id)
+          return [
+            {
+              name: other.name,
+              chance: other.roll.acceptedWeight / other.roll.totalWeight,
+              cost: move?.cost ?? null,
+              selected: other.id === actionId,
+            },
+          ]
+        })
+      }
       recipe.steps.push(step)
       const visits = plan.usageByAction[state]?.[actionId] ?? 0
+      if (actionId.startsWith('buy-')) purchases += visits
       for (const r of detail.resources) {
         const row = entries.get(r.id) ?? {
           ...r,
@@ -222,6 +285,7 @@ export function recipeFrom(
           to: edge.to,
           after: result.states[edge.to] ?? null,
           complete,
+          ...(detail.destroyed?.includes(j) ? { destroyed: true } : {}),
           nextStepId: null,
           decision: 'stop',
         })
@@ -258,5 +322,11 @@ export function recipeFrom(
     (n, r) => (r.price === null ? n : n + r.price * r.initial),
     0,
   )
+  if (recipe.steps.some((s) => s.roll || s.outcomes.some((o) => o.destroyed))) {
+    attemptMetrics(recipe)
+    if (recipe.steps.every((s) => s.before || s.actionId.startsWith('buy-')))
+      recipe.expectedAttempts =
+        purchases + (recipe.initial && !recipe.steps[0]?.actionId.startsWith('buy-') ? 1 : 0)
+  }
   return recipe
 }

@@ -16,6 +16,6 @@
 | 11 | Perfilar, revisar arquitetura e matemática | Evidências de qualidade e correções |
 | 12 | Validar instalação, build e operação | Relatório de aceite, lacunas, recuperação e deploy |
 
-## Continuidade da versão 0.1.0
+## Continuidade da versão 0.2.0
 
-Os marcos de engenharia foram exercitados numa entrega local. A pesquisa, a normalização, as regras e as interações continuam em ciclos por família. O próximo ciclo segue [TASKS](TASKS.md), com pesquisa de pesos e disponibilidade, ampliação das transições de estados observados, validação por caso e reavaliação dos limites de busca. O resultado de cada ciclo deve atualizar a [matriz](docs/ITEMS_MATRIX.md). A publicação depende de autorização e revisão operacional.
+O [aceite por critério](docs/ACCEPTANCE.md) acompanha cada ciclo. A revisão 0.2.0 introduziu probabilidades por conjunto e nível, validação de intervalos e alternativas após Regal. A próxima etapa inclui medir os quatro tiers de lacaios sem peso, obter pesos nas classes ausentes e comparar a previsão com observações independentes da liga. A pesquisa, a normalização, as regras e as interações continuam em ciclos por família. O próximo ciclo segue [TASKS](TASKS.md), com pesquisa de pesos e disponibilidade, ampliação das transições de estados observados, validação por caso e reavaliação dos limites de busca. O resultado de cada ciclo deve atualizar a [matriz](docs/ITEMS_MATRIX.md). A publicação depende de autorização e revisão operacional.

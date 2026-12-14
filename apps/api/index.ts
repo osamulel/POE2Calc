@@ -16,6 +16,11 @@ function* rows(): Iterable<CatalogRecord> {
     }
   }
   for (const entity of essences) yield { kind: 'essences', id: entity.id, details: entity }
+  if (catalog.estimates) {
+    const { pools, ...metadata } = catalog.estimates
+    yield { kind: 'weightSources', id: 'natural', details: metadata }
+    for (const [id, details] of Object.entries(pools)) yield { kind: 'weightPools', id, details }
+  }
   for (let offset = 0; ;) {
     const page = service('actions', { limit: 500, offset }) as { items: { id: string }[]; total: number }
     for (const entity of page.items) yield { kind: 'actions', id: entity.id, details: entity }

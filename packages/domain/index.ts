@@ -3,6 +3,17 @@ export type Catalog = {
   bases: Base[]
   modifiers: Modifier[]
   essences?: { id: string; name: string; mods: Record<string, string> }[]
+  estimates?: WeightSnapshot
+}
+export type WeightSnapshot = {
+  patch: string
+  league: string
+  build: string
+  sourceHash: string
+  collectedAt: string
+  quality: 'ESTIMATED'
+  basePools: Record<string, string>
+  pools: Record<string, { url: string; weights: Record<string, number> }>
 }
 export type ItemClass = { id: string; name: string }
 export type Base = {
@@ -34,10 +45,21 @@ export type Tier = {
   min: number | null
   max: number | null
   weight: number | null
+  /** Apenas na consulta por base. A estimativa não substitui weight. */
+  estimatedWeight?: number | null
   stats?: { id: string; min: number; max: number }[]
   text?: string
 }
-export type Affix = { id: string; tierId?: string; tier?: number; value?: number; fractured?: boolean }
+/** Intervalos ainda indistinguíveis depois de observar o resultado da etapa. */
+export type RollRange = { tierId: string; min: number | null; max: number | null }
+export type Affix = {
+  id: string
+  tierId?: string
+  tier?: number
+  value?: number
+  fractured?: boolean
+  rolls?: RollRange[]
+}
 export type Item = {
   baseId: string
   classId: string
@@ -82,6 +104,11 @@ export type Goal = {
 export type PlanRequest = {
   classId: string
   baseId?: string
+  baseLevel?: number
+  naturalRolls?: boolean
+  recoverRegal?: boolean
+  /** Cenário particular de uma única base. Não altera o catálogo. */
+  weightOverrides?: Record<string, number>
   item?: Item
   goals: Goal[]
   groups?: Record<string, number>

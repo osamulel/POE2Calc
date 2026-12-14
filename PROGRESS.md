@@ -1,32 +1,34 @@
 # Estado do projeto em 14/12/2026
 
-**Versão funcional 0.1.0 com cobertura parcial.** A primeira entrega técnica percorreu as fases 0 a 12. O build e a execução local foram validados. As fases 1, 3, 4, 6, 7 e 10 prosseguem para alcançar o escopo de todas as categorias, mecânicas e interações. O aceite integral da seção 25 depende das lacunas da [matriz](docs/ITEMS_MATRIX.md). Não houve publicação externa nem contratação de serviços.
+**Versão funcional 0.2.0 com aceite parcial.** A [revisão dos 63 critérios](docs/ACCEPTANCE.md) registra 33 atendidos, 29 parciais e um sem demonstração universal de ponta a ponta. Esses critérios têm pesos distintos. O resultado não é um percentual de conclusão do produto. O código é compartilhado no [repositório privado](https://github.com/osamulel/POE2Calc). Não há site público nem contratação de serviços nesta entrega.
 
 ## Última rodada
 
-A rodada terminou com a geração das receitas de identificação, extração, conversão de gemas, Desecration e escolha no Well, revisão da precificação e do saldo, validação independente, recompilação a partir do ZIP e teste do conjunto Docker. A aplicação serve a interface em pt-BR com dois objetivos econômicos, importação editável, catálogo, ofertas, compras, tutorial, histórico e replanejamento.
+A auditoria retomou as 27 seções dos [requisitos originais](docs/REQUIREMENTS.md). O planejador passou a considerar adições naturais com estimativas por base, intervalos, promoções, alternativas de nível, reinícios e recuperação opcional após Regal. Uma nova extensão trata trocas por essências e Omens. A interface distingue chance na primeira peça e chance no orçamento, preserva a cotação por nível e orienta o jogador em ramos diferentes.
 
-As responsabilidades de arquitetura e frontend foram coordenadas pela liderança. Pesquisa de mecânicas, dados, domínio, otimização, auditoria matemática, mercado, UX, backend e infraestrutura, QA e revisão independente tiveram frentes especializadas. Uma frente complementar verificou Catalysts. As evidências de revisão estão em [auditoria matemática](docs/agents/MATH_AUDIT.md), [revisão de código](docs/agents/CODE_REVIEW.md) e [validação](docs/VALIDATION.md).
+O [teste do cetro](README.md#reproduzir-o-cetro) considera as 15 bases. O resultado com Perfect Regal sobre um cetro mágico com +3 já presente é de 2,89855% de chance estimada no iLvl 59 para obter pelo menos 40% na linha simples de Espírito. Não há pesos válidos dos quatro tiers para gerar o próprio +3. A [comparação independente](docs/research/WEIGHTS_COMPARISON.md) explica por que os pesos históricos de outro grupo continuam excluídos.
 
 ## Catálogo e evidências
 
-- Em 14/12/2026 às 12h07 de Brasília foram conferidos o patch **1.0.0 Hotfix 9**, a liga **Conquerors of Wraeclast** e a revisão de dados **1.0.0.2.8**. Veja [versão e fontes](docs/GAME_VERSION.md). A auditoria de mercado das 12h38 usa o agregado das 11h00, com 409 estimativas e a unidade ex. O aplicativo consulta a fonte de preços sob demanda.
-- Foram indexadas 56 classes, 2.829 bases e recursos, 1.100 famílias por conjunto de afixos e 2.382 IDs distintos de modificador. Todos os pesos naturais estão em aberto. A triagem mantém 517 registros de únicos e 197 efeitos de essência sob revisão.
-- Há 865 ações em 41 famílias. O inventário distingue 610 com evidência de acesso, 245 pendentes e 10 indisponíveis. A matriz cruza 48.440 pares, dos quais 4.844 condicionais. Os 3.432 pares com tutorial abrangem 464 ações. Excluídas duas variantes estimadas, ficam **3.402 pares verificados, 462 ações, 41 classes e 20 famílias** com ao menos um cenário de software. A porcentagem 53,4% usa somente o inventário de ações documentadas.
-- A [lista dos 393 IDs pendentes](data/normalized/coverage.json) e o [registro de problemas](docs/KNOWN_ISSUES.md) preservam o restante. As ações com dados incertos ficam fora da previsão correspondente ou recebem ressalva explícita. A dupla corrupção usa estimativa comunitária de 50% para sobrevivência. Não houve aferição dentro do jogo.
+- Em 14/12/2026, a referência confirmada pela [verificação oficial](docs/GAME_VERSION.md) era **1.0.0 Hotfix 9**, liga **Conquerors of Wraeclast**, build de dados **1.0.0.2.8**. A consulta de [mercado](docs/MARKET.md) das 14h01 de Brasília obteve 407 estimativas e a unidade ex.
+- Há 56 classes, 2.829 bases e recursos, 1.100 conjuntos de afixos e 2.382 IDs distintos de modificador. A [pesquisa de pesos](docs/research/WEIGHTS_DATA.md) conciliou 6.762 valores nas 51 tabelas, com 1.125 de 2.354 IDs naturais representados em ao menos uma base. Há 517 registros de únicos e 197 relações de essência ainda em revisão no inventário.
+- Em 1.316 bases com afixos naturais, o [ensaio por base](docs/research/NATURAL_COVERAGE.md) encontrou 440 entradas normais e 578 mágicas com um sorteio calculável. Restaram 285 sem estimativas suficientes nos estados testados e 13 bloqueadas. A matriz isolada de variantes marca 291 de 552 casos com estimativa. Os controles sintéticos jamais entram nas contagens de dados reais.
+- Das 865 ações em 41 famílias, há 610 com evidência de acesso, 245 pendentes e 10 indisponíveis. A [matriz](docs/ITEMS_MATRIX.md) cruza 48.440 pares, dos quais 4.844 condicionais. São 3.584 pares com tutorial em 488 ações e **3.549 pares verificados em 486 ações, 41 classes e 20 famílias**. Os [369 IDs pendentes](data/normalized/coverage.json) seguem no [backlog](TASKS.md). Os 35 pares com tutorial sem verificação plena são 30 de dupla corrupção e cinco relacionados a Hysteria.
 
 ## Verificações concluídas
 
-| Procedimento | Resultado |
+| Procedimento | Evidência da versão 0.2.0 |
 |---|---|
-| Instalação limpa do código extraído e dependências travadas | Instalação offline com cache do pnpm, validação, regeneração de matriz e build aprovados |
-| Integridade e pesquisa | 37 hashes na ingestão. Auditoria offline de 865 ações, 89 reforjas, 959 passivas, três trajetos de encaixes e uma qualidade de gema |
-| ESLint, TypeScript, build Next | Aprovados |
-| Vitest com PostgreSQL e Redis de teste | 176 testes aprovados em 19 arquivos |
-| Chromium contra build com threads locais | Oito fluxos aprovados em 19,6 s |
-| Chromium contra Compose com fila, banco e worker | Oito fluxos aprovados em 21,5 s, teste de implantação aprovado |
-| Integrações e operação | Mercado consultado com sucesso, backup e restauração conferidos em banco de teste. Compose usou certificado temporário da rede fornecido pelo BuildKit. CI preparado, sem execução remota |
-| Auditoria | 320 políticas, 720 combinações de grafo e saldo e 80 receitas conferidas por método independente. Benchmarks repetidos em Node 24 |
+| Dados e pesquisa | Catálogo, sete testes Python dos pesos e diferenças, matriz, 89 reforjas, 959 passivas e quatro trajetos de gema |
+| Qualidade | ESLint, TypeScript da raiz e da web, build de produção e imagem standalone aprovados |
+| Vitest | 343 testes em 27 arquivos com PostgreSQL 17 e Redis 7 isolados, nenhum omitido |
+| Chromium | 11 fluxos em 32,4 s com threads locais, 11 em 35,2 s com Docker Compose |
+| Serviços | Migração, verificações de saúde, fila e testes de implantação aprovados. [Restauração separada](docs/DEPLOYMENT.md) manteve a revisão e o peso de Espírito conferido em SQL |
+| Desempenho | [Benchmarks reais do catálogo](docs/PERFORMANCE.md) com consultas, duas modalidades, cache, recuperação e seis metas de afixo |
+
+## Revisão cruzada
+
+Pesquisa conferiu os [dados e a receita do cetro](docs/agents/MECHANICS_REVIEW.md). A [engenharia de dados](docs/agents/DATA_REVIEW.md) conferiu regras, concessões e projeções. A [auditoria matemática](docs/research/ROLL_AUDIT.md) usou enumeração e simulação independente. [QA](docs/research/SCENARIOS.md) verificou ordens, custos, compras e contratos. [UX](docs/agents/UX_REVIEW.md) avaliou o navegador em três larguras. A [revisão independente](docs/agents/REVIEW_020.md) reproduziu e conferiu quatro correções de integração. A [validação consolidada](docs/VALIDATION.md) reúne os resultados.
 
 ## Retomar o trabalho
 

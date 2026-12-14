@@ -1,18 +1,42 @@
 import { contextFor, matches } from '../crafting-engine/targets.js'
+import { weightsFor } from '../crafting-engine/natural.js'
 import { validateWell } from '../crafting-engine/desecration.js'
 import { readFileSync } from 'node:fs'
 import { z } from 'zod'
 import { getCatalog, getCoverage } from '../game-data/index.js'
 import { buildGraph, validateItem, simulateAction } from '../crafting-engine/index.js'
 import { capabilities, compatible } from '../crafting-engine/capabilities.js'
+import type { Capability } from '../crafting-engine/types.js'
 import { baseSearch, baseSearchSchema, manualPricesSchema } from '../market/index.js'
-import { solve } from '../optimization-engine/index.js'
+import { solve, type Graph } from '../optimization-engine/index.js'
 import { recipeFrom, advance, type Recipe } from '../recipe-generator/index.js'
 import { parseItem, fold } from '../item-parser/index.js'
 import version from '../../data/reference/version.json' with { type: 'json' }
 import { itemSchema, planSchema, actionSchema, listSchema } from './schema.js'
 import type { PlanRequest } from '../domain/index.js'
 export { planSchema }
+
+const classTargets = new Map<string, Capability[]>()
+function classCapabilities(classId: string) {
+  const hit = classTargets.get(classId)
+  if (hit) return hit
+  const catalog = getCatalog()
+  const ids = new Map<string, Capability>()
+  for (const base of catalog.bases.filter((b) => b.classId === classId)) {
+    for (const cap of capabilities(base, catalog)) {
+      const existing = ids.get(cap.id)
+      if (!existing) ids.set(cap.id, { ...cap })
+      else {
+        if (cap.min !== undefined) existing.min = Math.min(existing.min ?? Infinity, cap.min)
+        if (cap.max !== undefined) existing.max = Math.max(existing.max ?? -Infinity, cap.max)
+        if (cap.options) existing.options = [...new Set([...(existing.options ?? []), ...cap.options])]
+      }
+    }
+  }
+  const rows = [...ids.values()]
+  if (rows.length) classTargets.set(classId, rows)
+  return rows
+}
 
 function lookup(op: string, input: unknown) {
   const c = getCatalog()
@@ -34,8 +58,8 @@ function lookup(op: string, input: unknown) {
           (!term || fold([x.name, ...x.implicits, ...x.tags].join(' ')).includes(term)),
       ),
     )
-  if (op === 'modifiers')
-    return page(
+  if (op === 'modifiers') {
+    const result = page(
       c.modifiers.filter(
         (x) =>
           (!classId || x.classIds.includes(classId)) &&
@@ -43,12 +67,62 @@ function lookup(op: string, input: unknown) {
           (!term || fold([x.name, x.group, ...x.tags].join(' ')).includes(term)),
       ),
     )
+    if (!b) return result
+    const source = weightsFor(b.id, c.estimates)
+    return {
+      ...result,
+      weightSource: source?.url ?? null,
+      items: result.items.map((mod) =>
+        mod.source !== 'natural'
+          ? mod
+          : {
+              ...mod,
+              tiers: mod.tiers.map((tier) => ({
+                ...tier,
+                estimatedWeight: source?.weights[tier.id] ?? null,
+              })),
+            },
+      ),
+    }
+  }
   if (b) return page(capabilities(b, c).filter((a) => fold(a.name).includes(term)))
+  if (classId) return page(classCapabilities(classId).filter((a) => fold(a.name).includes(term)))
   const inventory = JSON.parse(
     readFileSync(new URL('../../data/reference/actions.json', import.meta.url), 'utf8'),
   )
   const all: unknown[] = Array.isArray(inventory) ? inventory : inventory.actions
   return page(all.filter((x) => !term || fold(JSON.stringify(x)).includes(term)))
+}
+
+// Duas bases de nomes diferentes podem descrever exatamente o mesmo sorteio.
+// Preserve ofertas observadas, afixos iniciais e custos distintos na comparação.
+function methodKey(recipe: Recipe) {
+  const natural = recipe.steps.some((s) => s.roll)
+  return JSON.stringify(
+    recipe.steps.map((step) => {
+      const item = step.outcomes[0]?.after
+      if (natural && step.actionId.startsWith('buy-') && !step.actionId.startsWith('buy-offer-'))
+        return [
+          'base',
+          item?.ilvl,
+          item?.rarity,
+          item?.affixes,
+          step.cost,
+          step.resources.map((r) => r.owned),
+        ]
+      return [
+        step.actionId,
+        step.cost,
+        step.outcomes.map((o) => o.p),
+        step.resources.map((r) => [r.id, r.quantity]),
+      ]
+    }),
+  )
+}
+
+function rollMethod(id: string) {
+  const start = id.indexOf('roll-')
+  return start < 0 ? undefined : id.slice(start)
 }
 
 export function optimize(request: PlanRequest) {
@@ -72,12 +146,50 @@ export function optimize(request: PlanRequest) {
     for (const s of priced.strategies) recipes.push(recipeFrom(result, s, request, version.patch, true))
     if (!recipes.length && missingPrices.length) {
       // Contagem de etapas apenas para uma prévia, sem imputar preço ou chance dentro do orçamento.
-      const draft = solve(result.unpricedGraph, { objective: 'cost', budget: 0, maxStrategies: 5 })
+      const draft = solve(result.unpricedGraph, {
+        objective: 'cost',
+        budget: 0,
+        maxStrategies: 5,
+        maxPoints: 1,
+      })
       statesEvaluated += draft.statesEvaluated
+      const methods = new Set<string>()
+      const addPreview = (recipe: Recipe) => {
+        const key = methodKey(recipe)
+        if (!recipe.shopping.some((row) => row.additional === null) || methods.has(key)) return
+        methods.add(key)
+        recipes.push(recipe)
+      }
       for (const s of draft.strategies) {
-        const recipe = recipeFrom(result, s, request, version.patch, false)
-        if (recipe.shopping.some((row) => row.additional === null)) recipes.push(recipe)
+        addPreview(recipeFrom(result, s, request, version.patch, false))
         if (recipes.length === 3) break
+      }
+      // O solver primeiro varia a compra. Quando isso repete o método,
+      // procure também políticas sem o primeiro sorteio de cada opção exibida.
+      const tried = new Set<string>()
+      for (let i = 0; i < 2 && recipes.length < 3; i++) {
+        for (const r of recipes) {
+          const first = r.steps.find((s) => s.roll)
+          const method = first && rollMethod(first.actionId)
+          if (method) tried.add(method)
+        }
+        if (!tried.size) break
+        const graph: Graph = { start: result.unpricedGraph.start, states: {} }
+        for (const [id, state] of Object.entries(result.unpricedGraph.states)) {
+          graph.states[id] = {
+            ...state,
+            actions: state.actions.filter(
+              (a) => !result.details[id]?.[a.id]?.roll || !tried.has(rollMethod(a.id) ?? ''),
+            ),
+          }
+        }
+        const next = solve(graph, { objective: 'cost', budget: 0, maxStrategies: 1, maxPoints: 1 })
+        statesEvaluated += next.statesEvaluated
+        const best = next.strategies[0]
+        if (!best) break
+        const count = recipes.length
+        addPreview(recipeFrom(result, best, request, version.patch, false))
+        if (recipes.length === count) break
       }
       if (objective === 'chance') {
         recipes.sort((a, b) => Number(a.knownMinimum > budget) - Number(b.knownMinimum > budget))
@@ -132,10 +244,12 @@ export function optimize(request: PlanRequest) {
   }
   const names = new Set<string>()
   const distinct = recipes.filter((r) => {
-    const signature = r.steps
-      .map((s) => s.name + ' ' + s.resources.map((a) => a.id + ' ' + a.quantity).join(','))
-      .sort()
-      .join('|')
+    const signature = r.steps.some((s) => s.roll)
+      ? methodKey(r)
+      : r.steps
+          .map((s) => s.name + ' ' + s.resources.map((a) => a.id + ' ' + a.quantity).join(','))
+          .sort()
+          .join('|')
     if (names.has(signature)) return false
     names.add(signature)
     return true
@@ -196,6 +310,8 @@ export function service(operation: string, input: unknown): unknown {
           budget: z.number().nonnegative().optional(),
         })
         .parse(input)
+      if (recipe.objective === 'chance' && budget === undefined)
+        throw new Error('Informe o saldo atual para avançar uma estratégia com orçamento limitado.')
       return advance(recipe, stepId, outcomeId, budget)
     }
     case 'validateAction':

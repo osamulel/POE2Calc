@@ -54,6 +54,9 @@ function execute(
       onError(new Cancelled())
     }
     function receive(msg: { progress?: number; error?: string; result?: unknown }) {
+      // Em desenvolvimento o Node comunica importações ao supervisor pelo
+      // mesmo canal. Esses avisos não encerram a tarefa da aplicação.
+      if (Object.hasOwn(msg, 'watch:import') || Object.hasOwn(msg, 'watch:require')) return
       if (msg.progress) return progress(msg.progress)
       if (msg.error) reject(new InvalidInput(msg.error))
       else if (msg.result && typeof msg.result === 'object') resolve(msg.result)

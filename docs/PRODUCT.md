@@ -14,4 +14,6 @@ Planejador de craft de Path of Exile 2, em português brasileiro. A sessão come
 
 Uma regra pode ser condicional ao preço, ao acesso a um local ou ao estado do item. Um dado sem peso de geração confiável não recebe probabilidade arbitrária. Uma fração calculada para um grafo é válida sob as hipóteses dele. Estimativas comunitárias, como a sobrevivência na dupla corrupção, não predizem o efeito individual. Nenhuma ação no jogo ou compra é executada pelo site.
 
+Para testar o caso do cetro, siga o [roteiro reproduzível](../README.md#reproduzir-o-cetro). A probabilidade de cada peça pressupõe o item indicado no início da tentativa. Confirme a disponibilidade, nível e preço da peça. As estimativas comunitárias podem ser desativadas no formulário.
+
 Veja [requisitos do produto](REQUIREMENTS.md), [matriz real](ITEMS_MATRIX.md), [limitações](KNOWN_ISSUES.md) e [validação](VALIDATION.md).

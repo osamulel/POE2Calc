@@ -12600,7 +12600,7 @@ use.Currency/CurrencyCorruptedEssenceAbyss,essences,VaultKey,available,unknown,a
 use.Currency/CurrencyCorruptedEssenceAbyss,essences,Wand,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceAbyss,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceAbyss,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceAbyss,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceBreach,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceBreach,essences,Amulet,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceBreach,essences,Amulet,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceBreach,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceBreach,essences,AtlasCurrency,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceBreach,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
@@ -12633,7 +12633,7 @@ use.Currency/CurrencyCorruptedEssenceBreach,essences,One Hand Sword,available,un
 use.Currency/CurrencyCorruptedEssenceBreach,essences,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceBreach,essences,Quiver,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceBreach,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceBreach,essences,Ring,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceBreach,essences,Ring,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceBreach,essences,Sceptre,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceBreach,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceBreach,essences,Spear,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceBreach,,pending,pending,pending,pending
@@ -12717,7 +12717,7 @@ use.Currency/CurrencyCorruptedEssenceHorror,essences,AssassinCoin,available,unkn
 use.Currency/CurrencyCorruptedEssenceHorror,essences,AtlasCurrency,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Body Armour,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHorror,essences,Boots,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHorror,essences,Boots,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Bow,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHorror,essences,BrequelFruit,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
@@ -12727,7 +12727,7 @@ use.Currency/CurrencyCorruptedEssenceHorror,essences,Crossbow,available,unknown,
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Dagger,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHorror,essences,Gloves,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHorror,essences,Gloves,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Helmet,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHorror,essences,IncubatorStackable,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHorror,essences,IncursionArm,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
@@ -12768,23 +12768,23 @@ use.Currency/CurrencyCorruptedEssenceHorror,essences,VaultKey,available,unknown,
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Wand,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHorror,essences,Warstaff,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHorror,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Amulet,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Amulet,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,AtlasCurrency,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Belt,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Body Armour,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Boots,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Belt,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Body Armour,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Boots,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Bow,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,BrequelFruit,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Buckler,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,CrestShield,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Buckler,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,CrestShield,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Crossbow,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Dagger,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Focus,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Gloves,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Helmet,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Focus,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Gloves,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Helmet,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,IncubatorStackable,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,IncursionArm,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,IncursionLeg,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
@@ -12799,9 +12799,9 @@ use.Currency/CurrencyCorruptedEssenceHysteria,essences,Omen,available,unknown,ac
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,One Hand Mace,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,One Hand Sword,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Quiver,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Quiver,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Ring,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Ring,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Sceptre,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Spear,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
@@ -12809,9 +12809,9 @@ use.Currency/CurrencyCorruptedEssenceHysteria,essences,StackableCurrency,availab
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Staff,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Support Skill Gem,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Talisman,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,Targe,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,Targe,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,TowerAugmentation,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceHysteria,essences,TowerShield,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceHysteria,essences,TowerShield,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,TrapTool,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Two Hand Mace,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceHysteria,essences,Two Hand Sword,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceHysteria,,pending,pending,pending,pending
@@ -12827,7 +12827,7 @@ use.Currency/CurrencyCorruptedEssenceInsanity,essences,Active Skill Gem,availabl
 use.Currency/CurrencyCorruptedEssenceInsanity,essences,Amulet,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceInsanity,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceInsanity,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceInsanity,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceInsanity,essences,AtlasCurrency,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceInsanity,,pending,pending,pending,pending
-use.Currency/CurrencyCorruptedEssenceInsanity,essences,Belt,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceInsanity,,pending,pending,pending,pending
+use.Currency/CurrencyCorruptedEssenceInsanity,essences,Belt,available,conditional,actions.json#use.Currency/CurrencyCorruptedEssenceInsanity,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyCorruptedEssenceInsanity,essences,Body Armour,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceInsanity,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceInsanity,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceInsanity,,pending,pending,pending,pending
 use.Currency/CurrencyCorruptedEssenceInsanity,essences,Bow,available,unknown,actions.json#use.Currency/CurrencyCorruptedEssenceInsanity,,pending,pending,pending,pending
@@ -18850,7 +18850,7 @@ use.Currency/CurrencyPerfectEssenceAlly,essences,PinnacleKeyStackable,available,
 use.Currency/CurrencyPerfectEssenceAlly,essences,Quiver,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAlly,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAlly,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAlly,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAlly,essences,Ring,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAlly,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAlly,essences,Sceptre,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAlly,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceAlly,essences,Sceptre,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAlly,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceAlly,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAlly,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAlly,essences,Spear,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAlly,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAlly,essences,StackableCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAlly,,pending,pending,pending,pending
@@ -18878,13 +18878,13 @@ use.Currency/CurrencyPerfectEssenceAttack,essences,AtlasCurrency,available,unkno
 use.Currency/CurrencyPerfectEssenceAttack,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Body Armour,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceAttack,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceAttack,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,BrequelFruit,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Buckler,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,CrestShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceAttack,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceAttack,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceAttack,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Gloves,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
@@ -18900,25 +18900,25 @@ use.Currency/CurrencyPerfectEssenceAttack,essences,Map,available,unknown,actions
 use.Currency/CurrencyPerfectEssenceAttack,essences,MapFragment,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Meta Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Omen,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceAttack,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceAttack,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceAttack,essences,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Quiver,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Ring,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Sceptre,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceAttack,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceAttack,essences,StackableCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Staff,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Support Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceAttack,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceAttack,essences,Targe,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,TowerAugmentation,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,TowerShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceAttack,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceAttack,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceAttack,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceAttack,essences,UltimatumKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,UncutReservationGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,UncutSkillGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
@@ -18926,7 +18926,7 @@ use.Currency/CurrencyPerfectEssenceAttack,essences,UncutSupportGemStackable,avai
 use.Currency/CurrencyPerfectEssenceAttack,essences,UtilityFlask,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,VaultKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttack,essences,Wand,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceAttack,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceAttack,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttack,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceAttribute,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttribute,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttribute,essences,Amulet,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceAttribute,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceAttribute,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceAttribute,,pending,pending,pending,pending
@@ -19022,7 +19022,7 @@ use.Currency/CurrencyPerfectEssenceCaster,essences,Sceptre,available,unknown,act
 use.Currency/CurrencyPerfectEssenceCaster,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCaster,essences,Spear,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCaster,essences,StackableCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCaster,essences,Staff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCaster,essences,Staff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCaster,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceCaster,essences,Support Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCaster,essences,Talisman,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCaster,essences,Targe,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
@@ -19037,14 +19037,14 @@ use.Currency/CurrencyPerfectEssenceCaster,essences,UncutSkillGemStackable,availa
 use.Currency/CurrencyPerfectEssenceCaster,essences,UncutSupportGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCaster,essences,UtilityFlask,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCaster,essences,VaultKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCaster,essences,Wand,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCaster,essences,Wand,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCaster,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceCaster,essences,Warstaff,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceChaos,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceChaos,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceChaos,essences,Amulet,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceChaos,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceChaos,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceChaos,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceChaos,essences,AtlasCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceChaos,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceChaos,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceChaos,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceChaos,essences,Body Armour,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceChaos,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceChaos,essences,Body Armour,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceChaos,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceChaos,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceChaos,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceChaos,essences,Bow,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceChaos,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceChaos,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceChaos,,pending,pending,pending,pending
@@ -19102,13 +19102,13 @@ use.Currency/CurrencyPerfectEssenceCold,essences,AtlasCurrency,available,unknown
 use.Currency/CurrencyPerfectEssenceCold,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Body Armour,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCold,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceCold,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,BrequelFruit,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Buckler,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,CrestShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCold,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceCold,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceCold,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Gloves,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
@@ -19124,25 +19124,25 @@ use.Currency/CurrencyPerfectEssenceCold,essences,Map,available,unknown,actions.j
 use.Currency/CurrencyPerfectEssenceCold,essences,MapFragment,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Meta Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Omen,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCold,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceCold,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceCold,essences,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Quiver,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Ring,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Sceptre,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCold,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceCold,essences,StackableCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Staff,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Support Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCold,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceCold,essences,Targe,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,TowerAugmentation,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,TowerShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCold,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceCold,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceCold,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceCold,essences,UltimatumKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,UncutReservationGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,UncutSkillGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
@@ -19150,7 +19150,7 @@ use.Currency/CurrencyPerfectEssenceCold,essences,UncutSupportGemStackable,availa
 use.Currency/CurrencyPerfectEssenceCold,essences,UtilityFlask,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,VaultKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCold,essences,Wand,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCold,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCold,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCold,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceColdResist,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceColdResist,essences,Amulet,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceColdResist,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
@@ -19168,7 +19168,7 @@ use.Currency/CurrencyPerfectEssenceColdResist,essences,Dagger,available,unknown,
 use.Currency/CurrencyPerfectEssenceColdResist,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceColdResist,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceColdResist,essences,Gloves,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceColdResist,essences,Helmet,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceColdResist,essences,Helmet,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceColdResist,essences,IncubatorStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceColdResist,essences,IncursionArm,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceColdResist,essences,IncursionLeg,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceColdResist,,pending,pending,pending,pending
@@ -19212,7 +19212,7 @@ use.Currency/CurrencyPerfectEssenceCritical,essences,Amulet,available,unknown,ac
 use.Currency/CurrencyPerfectEssenceCritical,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCritical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCritical,essences,AtlasCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCritical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCritical,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCritical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceCritical,essences,Body Armour,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCritical,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceCritical,essences,Body Armour,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceCritical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceCritical,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCritical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCritical,essences,Bow,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCritical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCritical,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCritical,,pending,pending,pending,pending
@@ -19264,7 +19264,7 @@ use.Currency/CurrencyPerfectEssenceCritical,essences,VaultKey,available,unknown,
 use.Currency/CurrencyPerfectEssenceCritical,essences,Wand,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCritical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceCritical,essences,Warstaff,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceCritical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceDefences,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceDefences,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceDefences,essences,Amulet,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceDefences,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceDefences,essences,Amulet,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceDefences,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceDefences,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceDefences,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceDefences,essences,AtlasCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceDefences,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceDefences,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceDefences,,pending,pending,pending,pending
@@ -19326,13 +19326,13 @@ use.Currency/CurrencyPerfectEssenceFire,essences,AtlasCurrency,available,unknown
 use.Currency/CurrencyPerfectEssenceFire,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Body Armour,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceFire,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceFire,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,BrequelFruit,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Buckler,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,CrestShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceFire,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceFire,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceFire,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Gloves,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
@@ -19348,25 +19348,25 @@ use.Currency/CurrencyPerfectEssenceFire,essences,Map,available,unknown,actions.j
 use.Currency/CurrencyPerfectEssenceFire,essences,MapFragment,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Meta Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Omen,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceFire,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceFire,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceFire,essences,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Quiver,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Ring,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Sceptre,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceFire,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceFire,essences,StackableCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Staff,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Support Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceFire,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceFire,essences,Targe,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,TowerAugmentation,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,TowerShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceFire,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceFire,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceFire,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceFire,essences,UltimatumKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,UncutReservationGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,UncutSkillGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
@@ -19374,12 +19374,12 @@ use.Currency/CurrencyPerfectEssenceFire,essences,UncutSupportGemStackable,availa
 use.Currency/CurrencyPerfectEssenceFire,essences,UtilityFlask,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,VaultKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFire,essences,Wand,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFire,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceFire,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFire,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceFireResist,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFireResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFireResist,essences,Amulet,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFireResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFireResist,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFireResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFireResist,essences,AtlasCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFireResist,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceFireResist,essences,Belt,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFireResist,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceFireResist,essences,Belt,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceFireResist,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceFireResist,essences,Body Armour,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFireResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFireResist,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFireResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceFireResist,essences,Bow,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceFireResist,,pending,pending,pending,pending
@@ -19436,7 +19436,7 @@ use.Currency/CurrencyPerfectEssenceLife,essences,Amulet,available,unknown,action
 use.Currency/CurrencyPerfectEssenceLife,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLife,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLife,essences,AtlasCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLife,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLife,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLife,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLife,essences,Body Armour,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLife,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceLife,essences,Body Armour,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLife,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceLife,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLife,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLife,essences,Bow,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLife,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLife,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLife,,pending,pending,pending,pending
@@ -19494,13 +19494,13 @@ use.Currency/CurrencyPerfectEssenceLightning,essences,AtlasCurrency,available,un
 use.Currency/CurrencyPerfectEssenceLightning,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Body Armour,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceLightning,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceLightning,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,BrequelFruit,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Buckler,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,CrestShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceLightning,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceLightning,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceLightning,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Gloves,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
@@ -19516,25 +19516,25 @@ use.Currency/CurrencyPerfectEssenceLightning,essences,Map,available,unknown,acti
 use.Currency/CurrencyPerfectEssenceLightning,essences,MapFragment,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Meta Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Omen,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceLightning,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceLightning,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceLightning,essences,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Quiver,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Ring,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Sceptre,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceLightning,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceLightning,essences,StackableCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Staff,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Support Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceLightning,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceLightning,essences,Targe,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,TowerAugmentation,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,TowerShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceLightning,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceLightning,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceLightning,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceLightning,essences,UltimatumKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,UncutReservationGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,UncutSkillGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
@@ -19542,7 +19542,7 @@ use.Currency/CurrencyPerfectEssenceLightning,essences,UncutSupportGemStackable,a
 use.Currency/CurrencyPerfectEssenceLightning,essences,UtilityFlask,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,VaultKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightning,essences,Wand,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightning,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceLightning,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightning,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceLightningResist,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightningResist,essences,Amulet,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightningResist,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
@@ -19559,7 +19559,7 @@ use.Currency/CurrencyPerfectEssenceLightningResist,essences,Crossbow,available,u
 use.Currency/CurrencyPerfectEssenceLightningResist,essences,Dagger,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightningResist,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightningResist,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceLightningResist,essences,Gloves,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceLightningResist,essences,Gloves,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceLightningResist,essences,Helmet,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightningResist,essences,IncubatorStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceLightningResist,essences,IncursionArm,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceLightningResist,,pending,pending,pending,pending
@@ -19633,7 +19633,7 @@ use.Currency/CurrencyPerfectEssenceMana,essences,One Hand Sword,available,unknow
 use.Currency/CurrencyPerfectEssenceMana,essences,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceMana,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceMana,essences,Quiver,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceMana,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceMana,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceMana,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceMana,essences,Ring,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceMana,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceMana,essences,Ring,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceMana,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceMana,essences,Sceptre,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceMana,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceMana,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceMana,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceMana,essences,Spear,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceMana,,pending,pending,pending,pending
@@ -19662,13 +19662,13 @@ use.Currency/CurrencyPerfectEssencePhysical,essences,AtlasCurrency,available,unk
 use.Currency/CurrencyPerfectEssencePhysical,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Body Armour,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssencePhysical,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssencePhysical,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,BrequelFruit,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Buckler,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,CrestShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssencePhysical,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssencePhysical,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssencePhysical,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Gloves,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
@@ -19684,25 +19684,25 @@ use.Currency/CurrencyPerfectEssencePhysical,essences,Map,available,unknown,actio
 use.Currency/CurrencyPerfectEssencePhysical,essences,MapFragment,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Meta Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Omen,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssencePhysical,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssencePhysical,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssencePhysical,essences,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Quiver,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Ring,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Sceptre,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssencePhysical,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssencePhysical,essences,StackableCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Staff,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Support Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssencePhysical,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssencePhysical,essences,Targe,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,TowerAugmentation,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,TowerShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssencePhysical,essences,TrapTool,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssencePhysical,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssencePhysical,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssencePhysical,essences,UltimatumKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,UncutReservationGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,UncutSkillGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
@@ -19710,7 +19710,7 @@ use.Currency/CurrencyPerfectEssencePhysical,essences,UncutSupportGemStackable,av
 use.Currency/CurrencyPerfectEssencePhysical,essences,UtilityFlask,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,VaultKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssencePhysical,essences,Wand,available,unknown,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssencePhysical,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssencePhysical,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssencePhysical,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceRarity,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceRarity,essences,Amulet,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceRarity,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
@@ -19727,7 +19727,7 @@ use.Currency/CurrencyPerfectEssenceRarity,essences,Crossbow,available,unknown,ac
 use.Currency/CurrencyPerfectEssenceRarity,essences,Dagger,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceRarity,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceRarity,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceRarity,essences,Gloves,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceRarity,essences,Gloves,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceRarity,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceRarity,essences,Helmet,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceRarity,essences,IncubatorStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceRarity,essences,IncursionArm,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceRarity,,pending,pending,pending,pending
@@ -19774,13 +19774,13 @@ use.Currency/CurrencyPerfectEssenceSpeed,essences,AtlasCurrency,available,unknow
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Belt,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Body Armour,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Boots,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeed,essences,Bow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Breachstone,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,BrequelFruit,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Buckler,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,CrestShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeed,essences,Crossbow,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceSpeed,essences,Dagger,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Focus,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Gloves,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
@@ -19796,25 +19796,25 @@ use.Currency/CurrencyPerfectEssenceSpeed,essences,Map,available,unknown,actions.
 use.Currency/CurrencyPerfectEssenceSpeed,essences,MapFragment,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Meta Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Omen,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeed,essences,One Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceSpeed,essences,One Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeed,essences,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Quiver,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Relic,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Ring,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Sceptre,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeed,essences,Spear,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeed,essences,StackableCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Staff,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Support Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeed,essences,Talisman,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Targe,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,TowerAugmentation,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,TowerShield,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,TrapTool,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeed,essences,Two Hand Mace,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/CurrencyPerfectEssenceSpeed,essences,Two Hand Sword,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeed,essences,UltimatumKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,UncutReservationGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,UncutSkillGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
@@ -19822,7 +19822,7 @@ use.Currency/CurrencyPerfectEssenceSpeed,essences,UncutSupportGemStackable,avail
 use.Currency/CurrencyPerfectEssenceSpeed,essences,UtilityFlask,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,VaultKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeed,essences,Wand,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeed,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeed,essences,Warstaff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeed,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Amulet,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,AssassinCoin,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
@@ -19838,7 +19838,7 @@ use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,CrestShield,available,un
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Crossbow,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Dagger,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Expedition2Logbooks,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Focus,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Focus,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Gloves,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Helmet,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,IncubatorStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
@@ -19862,7 +19862,7 @@ use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Sceptre,available,unknow
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,SoulCore,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Spear,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,StackableCurrency,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Staff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Staff,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Support Skill Gem,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Talisman,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Targe,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
@@ -19877,7 +19877,7 @@ use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,UncutSkillGemStackable,a
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,UncutSupportGemStackable,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,UtilityFlask,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,VaultKey,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
-use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Wand,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
+use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Wand,available,conditional,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/CurrencyPerfectEssenceSpeedCaster,essences,Warstaff,available,unknown,actions.json#use.Currency/CurrencyPerfectEssenceSpeedCaster,,pending,pending,pending,pending
 use.Currency/CurrencyRemoveMod,affixes,Active Skill Gem,available,unknown,actions.json#use.Currency/CurrencyRemoveMod,,pending,pending,pending,pending
 use.Currency/CurrencyRemoveMod,affixes,Amulet,available,conditional,actions.json#use.Currency/CurrencyRemoveMod,tests/integration/qa-matrix.test.ts,yes,yes,yes,yes
@@ -26992,23 +26992,23 @@ use.Currency/OmenOnLowLifeRecoverCharges,auxiliary-effects,VaultKey,available,un
 use.Currency/OmenOnLowLifeRecoverCharges,auxiliary-effects,Wand,available,unknown,actions.json#use.Currency/OmenOnLowLifeRecoverCharges,,pending,pending,pending,pending
 use.Currency/OmenOnLowLifeRecoverCharges,auxiliary-effects,Warstaff,available,unknown,actions.json#use.Currency/OmenOnLowLifeRecoverCharges,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,Active Skill Gem,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Amulet,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Amulet,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,AssassinCoin,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,AtlasCurrency,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Belt,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Body Armour,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Boots,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Bow,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Belt,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Body Armour,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Boots,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Bow,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,Breachstone,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,BrequelFruit,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Buckler,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,CrestShield,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Crossbow,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Dagger,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Buckler,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,CrestShield,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Crossbow,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Dagger,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,Expedition2Logbooks,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Focus,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Gloves,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Helmet,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Focus,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Gloves,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Helmet,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,IncubatorStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,IncursionArm,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,IncursionLeg,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
@@ -27020,51 +27020,51 @@ use.Currency/OmenOnPerfectEssencePrefix,omens,Map,available,unknown,actions.json
 use.Currency/OmenOnPerfectEssencePrefix,omens,MapFragment,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,Meta Skill Gem,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,Omen,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,One Hand Mace,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,One Hand Sword,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,One Hand Mace,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,One Hand Sword,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Quiver,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Quiver,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,Relic,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Ring,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Sceptre,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Ring,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Sceptre,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,SoulCore,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Spear,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Spear,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,StackableCurrency,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Staff,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Staff,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,Support Skill Gem,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Talisman,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Targe,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Talisman,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Targe,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,TowerAugmentation,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,TowerShield,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,TrapTool,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Two Hand Mace,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Two Hand Sword,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,TowerShield,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,TrapTool,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Two Hand Mace,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Two Hand Sword,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssencePrefix,omens,UltimatumKey,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,UncutReservationGemStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,UncutSkillGemStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,UncutSupportGemStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,UtilityFlask,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssencePrefix,omens,VaultKey,available,unknown,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Wand,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssencePrefix,omens,Warstaff,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssencePrefix,omens,Wand,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssencePrefix,omens,Warstaff,available,conditional,actions.json#use.Currency/OmenOnPerfectEssencePrefix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,Active Skill Gem,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Amulet,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Amulet,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,AssassinCoin,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,AtlasCurrency,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Belt,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Body Armour,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Boots,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Bow,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Belt,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Body Armour,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Boots,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Bow,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,Breachstone,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,BrequelFruit,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Buckler,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,CrestShield,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Crossbow,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Dagger,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Buckler,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,CrestShield,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Crossbow,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Dagger,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,Expedition2Logbooks,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Focus,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Gloves,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Helmet,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Focus,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Gloves,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Helmet,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,IncubatorStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,IncursionArm,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,IncursionLeg,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
@@ -27076,33 +27076,33 @@ use.Currency/OmenOnPerfectEssenceSuffix,omens,Map,available,unknown,actions.json
 use.Currency/OmenOnPerfectEssenceSuffix,omens,MapFragment,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,Meta Skill Gem,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,Omen,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,One Hand Mace,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,One Hand Sword,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,One Hand Mace,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,One Hand Sword,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,PinnacleKeyStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Quiver,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Quiver,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,Relic,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Ring,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Sceptre,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Ring,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Sceptre,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,SoulCore,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Spear,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Spear,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,StackableCurrency,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Staff,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Staff,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,Support Skill Gem,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Talisman,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Targe,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Talisman,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Targe,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,TowerAugmentation,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,TowerShield,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,TrapTool,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Two Hand Mace,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Two Hand Sword,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,TowerShield,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,TrapTool,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Two Hand Mace,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Two Hand Sword,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnPerfectEssenceSuffix,omens,UltimatumKey,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,UncutReservationGemStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,UncutSkillGemStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,UncutSupportGemStackable,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,UtilityFlask,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
 use.Currency/OmenOnPerfectEssenceSuffix,omens,VaultKey,available,unknown,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Wand,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
-use.Currency/OmenOnPerfectEssenceSuffix,omens,Warstaff,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,,pending,pending,pending,pending
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Wand,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnPerfectEssenceSuffix,omens,Warstaff,available,conditional,actions.json#use.Currency/OmenOnPerfectEssenceSuffix,tests/crafting/affix-extension.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnRegalAddExistingModType,omens,Active Skill Gem,unknown,unknown,actions.json#use.Currency/OmenOnRegalAddExistingModType,,pending,pending,pending,pending
 use.Currency/OmenOnRegalAddExistingModType,omens,Amulet,unknown,unknown,actions.json#use.Currency/OmenOnRegalAddExistingModType,,pending,pending,pending,pending
 use.Currency/OmenOnRegalAddExistingModType,omens,AssassinCoin,unknown,unknown,actions.json#use.Currency/OmenOnRegalAddExistingModType,,pending,pending,pending,pending

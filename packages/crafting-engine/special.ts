@@ -92,7 +92,7 @@ export function corruptionActions(item: Item, ctx: Context, report: Report): Tra
           p: risk.twiceCorrupted,
           label: 'Twice Corrupted · efeito não projetado',
         },
-        { item: null, p: risk.destroyed, label: 'Item destruído · avaliar outra base' },
+        { item: null, destroyed: true, p: risk.destroyed, label: 'Item destruído · avaliar outra base' },
       ],
     },
   ]
@@ -143,7 +143,12 @@ export function combine(ctx: Context, item: Item): Transition[] {
 }
 
 export function withShards(action: Transition, catalog: Catalog): Transition[] {
-  if (!action.id.startsWith('artificers-orb') && action.id !== 'regal-orb') return [action]
+  if (
+    !action.id.startsWith('artificers-orb') &&
+    action.id !== 'regal-orb' &&
+    action.id !== 'roll-regal-orb'
+  )
+    return [action]
   const output = catalog.bases.find((b) => b.name === action.name)
   if (!output) return [action]
   const component = stackComponent(output, catalog)

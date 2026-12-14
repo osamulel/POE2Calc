@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Check, ChevronRight, RefreshCw, X } from 'lucide-react'
 import { marketMaxAge } from '@core/domain'
@@ -10,7 +10,17 @@ import { Configure, GoalDialog, Groups, updateGoals } from '@/components/configu
 import { SelectItem } from '@/components/common'
 import { ImportEditor, Prices, Offers, Trade, baseInput } from '@/components/inputs'
 import { CoverageInfo, HistoryView, Route } from '@/components/results'
-import { api, className, ex, fold, initial, time, useCatalog, useMarket } from '@/lib/data'
+import {
+  api,
+  className,
+  ex,
+  fold,
+  initial,
+  observedTargets,
+  time,
+  useCatalog,
+  useMarket,
+} from '@/lib/data'
 import { usePlans } from '@/lib/store'
 import type { Form, Job, PlanResult, Session, Sheet, View, Inputs, Base, Item } from '@/lib/types'
 
@@ -67,7 +77,8 @@ function Workspace() {
     view === 'catalog' ? catalogClass : form.classId,
     view === 'catalog' ? undefined : form.baseId,
   )
-  const { base, targets, classes, coverage } = cat
+  const { base, classes, coverage } = cat
+  const targets = useMemo(() => observedTargets(form, cat.targets), [form, cat.targets])
   const close = () => show(undefined)
   const go = (v: View) => {
     close()
@@ -121,6 +132,9 @@ function Workspace() {
       goals: same ? form.goals : [],
       groups: same ? form.groups : undefined,
       qualityPerUse: undefined,
+      baseLevel: same ? form.baseLevel : undefined,
+      recoverRegal: same && baseId ? form.recoverRegal : undefined,
+      weightOverrides: same && form.baseId === baseId ? form.weightOverrides : undefined,
       starts: same ? form.starts : undefined,
       item: undefined,
     })
@@ -370,7 +384,7 @@ function Workspace() {
           <Configure
             form={form}
             set={change}
-            catalog={cat}
+            catalog={{ ...cat, targets }}
             show={show}
             edit={(i) => {
               editing(i)
@@ -412,6 +426,7 @@ function Workspace() {
         )}
         {session?.plan && sessionView && (
           <Route
+            busy={!!busy}
             view={view}
             s={session}
             go={go}
@@ -507,6 +522,9 @@ function Workspace() {
                   ...form,
                   baseId: item.baseId,
                   classId: item.classId,
+                  weightOverrides: form.baseId === item.baseId ? form.weightOverrides : undefined,
+                  baseLevel: undefined,
+                  recoverRegal: same ? form.recoverRegal : undefined,
                   item,
                   goals: same ? form.goals : [],
                   groups: same ? form.groups : undefined,

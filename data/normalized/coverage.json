@@ -22,7 +22,7 @@
     "Amulet": {
       "unknown": 746,
       "conditional": 109,
-      "verified": 63,
+      "verified": 68,
       "excluded": 10
     },
     "AssassinCoin": {
@@ -38,25 +38,25 @@
       "unknown": 766,
       "conditional": 89,
       "excluded": 10,
-      "verified": 46
+      "verified": 51
     },
     "Body Armour": {
       "unknown": 672,
       "conditional": 183,
       "excluded": 10,
-      "verified": 136
+      "verified": 141
     },
     "Boots": {
       "unknown": 666,
       "conditional": 189,
       "excluded": 10,
-      "verified": 144
+      "verified": 148
     },
     "Bow": {
       "unknown": 657,
       "conditional": 198,
       "excluded": 10,
-      "verified": 144
+      "verified": 152
     },
     "Breachstone": {
       "unknown": 855,
@@ -70,25 +70,25 @@
       "unknown": 699,
       "conditional": 156,
       "excluded": 10,
-      "verified": 115
+      "verified": 118
     },
     "CrestShield": {
       "unknown": 694,
       "conditional": 161,
       "excluded": 10,
-      "verified": 118
+      "verified": 121
     },
     "Crossbow": {
       "unknown": 659,
       "conditional": 196,
       "excluded": 10,
-      "verified": 142
+      "verified": 150
     },
     "Dagger": {
       "unknown": 662,
       "conditional": 193,
       "excluded": 10,
-      "verified": 140
+      "verified": 148
     },
     "Expedition2Logbooks": {
       "unknown": 851,
@@ -100,19 +100,19 @@
       "unknown": 688,
       "conditional": 167,
       "excluded": 10,
-      "verified": 122
+      "verified": 125
     },
     "Gloves": {
       "unknown": 656,
       "conditional": 199,
       "excluded": 10,
-      "verified": 149
+      "verified": 155
     },
     "Helmet": {
       "unknown": 660,
       "conditional": 195,
       "excluded": 10,
-      "verified": 150
+      "verified": 154
     },
     "IncubatorStackable": {
       "unknown": 855,
@@ -172,13 +172,13 @@
       "unknown": 659,
       "conditional": 196,
       "excluded": 10,
-      "verified": 142
+      "verified": 150
     },
     "One Hand Sword": {
       "unknown": 662,
       "conditional": 193,
       "excluded": 10,
-      "verified": 140
+      "verified": 148
     },
     "PinnacleKeyStackable": {
       "unknown": 854,
@@ -202,13 +202,13 @@
       "unknown": 749,
       "conditional": 106,
       "excluded": 10,
-      "verified": 61
+      "verified": 66
     },
     "Sceptre": {
       "unknown": 717,
       "conditional": 138,
       "excluded": 10,
-      "verified": 89
+      "verified": 92
     },
     "SoulCore": {
       "unknown": 824,
@@ -220,7 +220,7 @@
       "unknown": 659,
       "conditional": 196,
       "excluded": 10,
-      "verified": 142
+      "verified": 150
     },
     "StackableCurrency": {
       "unknown": 800,
@@ -232,7 +232,7 @@
       "unknown": 693,
       "conditional": 162,
       "excluded": 10,
-      "verified": 110
+      "verified": 114
     },
     "Support Skill Gem": {
       "unknown": 849,
@@ -244,13 +244,13 @@
       "unknown": 660,
       "conditional": 195,
       "excluded": 10,
-      "verified": 141
+      "verified": 149
     },
     "Targe": {
       "unknown": 693,
       "conditional": 162,
       "excluded": 10,
-      "verified": 119
+      "verified": 122
     },
     "TowerAugmentation": {
       "unknown": 841,
@@ -262,25 +262,25 @@
       "unknown": 694,
       "conditional": 161,
       "excluded": 10,
-      "verified": 118
+      "verified": 121
     },
     "TrapTool": {
       "unknown": 769,
       "conditional": 86,
       "excluded": 10,
-      "verified": 41
+      "verified": 48
     },
     "Two Hand Mace": {
       "unknown": 660,
       "conditional": 195,
       "excluded": 10,
-      "verified": 141
+      "verified": 149
     },
     "Two Hand Sword": {
       "unknown": 662,
       "conditional": 193,
       "excluded": 10,
-      "verified": 140
+      "verified": 148
     },
     "UltimatumKey": {
       "unknown": 855,
@@ -312,13 +312,13 @@
       "unknown": 691,
       "conditional": 164,
       "excluded": 10,
-      "verified": 112
+      "verified": 116
     },
     "Warstaff": {
       "unknown": 659,
       "conditional": 196,
       "excluded": 10,
-      "verified": 142
+      "verified": 150
     }
   },
   "byFamily": {
@@ -431,7 +431,7 @@
     "essences": {
       "unknown": 3947,
       "conditional": 645,
-      "verified": 439
+      "verified": 534
     },
     "copy": {
       "unknown": 29,
@@ -490,7 +490,7 @@
     "omens": {
       "unknown": 1130,
       "conditional": 606,
-      "verified": 97,
+      "verified": 149,
       "excluded": 280
     },
     "sagas": {
@@ -500,17 +500,17 @@
     }
   },
   "pairsByStage": {
-    "engine": 3432,
-    "planner": 3432,
-    "tutorial": 3432,
-    "verified": 3402
+    "engine": 3584,
+    "planner": 3584,
+    "tutorial": 3584,
+    "verified": 3549
   },
   "families": 41,
   "actionsByStage": {
-    "engine": 464,
-    "planner": 464,
-    "tutorial": 464,
-    "verified": 462
+    "engine": 488,
+    "planner": 488,
+    "tutorial": 488,
+    "verified": 486
   },
   "availability": {
     "unknown": 245,
@@ -621,11 +621,7 @@
     "use.Currency/ConquerorsReforgeWeaponLowQuest",
     "use.Currency/ConquerorsReforgeWeaponModTier",
     "use.Currency/CurrencyCorruptedEssenceAbyss",
-    "use.Currency/CurrencyCorruptedEssenceBreach",
     "use.Currency/CurrencyCorruptedEssenceDelirium",
-    "use.Currency/CurrencyCorruptedEssenceHorror",
-    "use.Currency/CurrencyCorruptedEssenceHysteria",
-    "use.Currency/CurrencyCorruptedEssenceInsanity",
     "use.Currency/CurrencyEssenceAttribute",
     "use.Currency/CurrencyEssenceDefences",
     "use.Currency/CurrencyGreaterEssenceAttribute",
@@ -651,25 +647,7 @@
     "use.Currency/CurrencyLesserEssenceDefences",
     "use.Currency/CurrencyLesserEssenceMana",
     "use.Currency/CurrencyModValues",
-    "use.Currency/CurrencyPerfectEssenceAlly",
-    "use.Currency/CurrencyPerfectEssenceAttack",
     "use.Currency/CurrencyPerfectEssenceAttribute",
-    "use.Currency/CurrencyPerfectEssenceCaster",
-    "use.Currency/CurrencyPerfectEssenceChaos",
-    "use.Currency/CurrencyPerfectEssenceCold",
-    "use.Currency/CurrencyPerfectEssenceColdResist",
-    "use.Currency/CurrencyPerfectEssenceCritical",
-    "use.Currency/CurrencyPerfectEssenceDefences",
-    "use.Currency/CurrencyPerfectEssenceFire",
-    "use.Currency/CurrencyPerfectEssenceFireResist",
-    "use.Currency/CurrencyPerfectEssenceLife",
-    "use.Currency/CurrencyPerfectEssenceLightning",
-    "use.Currency/CurrencyPerfectEssenceLightningResist",
-    "use.Currency/CurrencyPerfectEssenceMana",
-    "use.Currency/CurrencyPerfectEssencePhysical",
-    "use.Currency/CurrencyPerfectEssenceRarity",
-    "use.Currency/CurrencyPerfectEssenceSpeed",
-    "use.Currency/CurrencyPerfectEssenceSpeedCaster",
     "use.Currency/CurrencyRerollRare",
     "use.Currency/CurrencyRerollRare2",
     "use.Currency/CurrencyRerollRare3",
@@ -778,8 +756,6 @@
     "use.Currency/OmenOnExaltConsumeQuality",
     "use.Currency/OmenOnLowLifeFullyHeal",
     "use.Currency/OmenOnLowLifeRecoverCharges",
-    "use.Currency/OmenOnPerfectEssencePrefix",
-    "use.Currency/OmenOnPerfectEssenceSuffix",
     "use.Currency/OmenOnRegalAddExistingModType",
     "use.Currency/OmenOnRegalPrefix",
     "use.Currency/OmenOnRegalSuffix",
@@ -912,5 +888,283 @@
     "use.SoulCores/SoulCoreVision",
     "use.SoulCores/TalismanFox",
     "use.SoulCores/ThesisOfExperiments"
-  ]
+  ],
+  "estimatedNatural": {
+    "source": "data/normalized/estimated-actions.json",
+    "test": "scripts/validation/estimated-actions.ts",
+    "cases": 552,
+    "counts": {
+      "NO_COMPLETE_DRAW": 69,
+      "ESTIMATED": 291,
+      "NO_ESTIMATES": 192
+    },
+    "pairs": 220,
+    "actions": 14,
+    "classes": 20,
+    "alsoVerified": 180,
+    "pairsByFamily": {
+      "affixes": 180,
+      "omens": 40
+    },
+    "byClass": {
+      "Amulet": {
+        "NO_COMPLETE_DRAW": 3,
+        "ESTIMATED": 15,
+        "pairs": 11
+      },
+      "Belt": {
+        "NO_COMPLETE_DRAW": 3,
+        "ESTIMATED": 15,
+        "pairs": 11
+      },
+      "Body Armour": {
+        "ESTIMATED": 18,
+        "pairs": 14
+      },
+      "Boots": {
+        "ESTIMATED": 18,
+        "pairs": 14
+      },
+      "Bow": {
+        "NO_COMPLETE_DRAW": 4,
+        "ESTIMATED": 14,
+        "pairs": 10
+      },
+      "Buckler": {
+        "ESTIMATED": 18,
+        "pairs": 14
+      },
+      "CrestShield": {
+        "NO_ESTIMATES": 18
+      },
+      "Crossbow": {
+        "NO_COMPLETE_DRAW": 3,
+        "ESTIMATED": 15,
+        "pairs": 11
+      },
+      "Dagger": {
+        "NO_ESTIMATES": 18
+      },
+      "Focus": {
+        "NO_COMPLETE_DRAW": 5,
+        "ESTIMATED": 13,
+        "pairs": 9
+      },
+      "Gloves": {
+        "ESTIMATED": 16,
+        "NO_COMPLETE_DRAW": 2,
+        "pairs": 12
+      },
+      "Helmet": {
+        "ESTIMATED": 18,
+        "pairs": 14
+      },
+      "Jewel": {
+        "NO_ESTIMATES": 18
+      },
+      "LifeFlask": {
+        "NO_ESTIMATES": 6
+      },
+      "ManaFlask": {
+        "NO_ESTIMATES": 6
+      },
+      "Map": {
+        "NO_ESTIMATES": 18
+      },
+      "One Hand Mace": {
+        "NO_COMPLETE_DRAW": 5,
+        "ESTIMATED": 13,
+        "pairs": 10
+      },
+      "One Hand Sword": {
+        "NO_ESTIMATES": 18
+      },
+      "Quiver": {
+        "ESTIMATED": 17,
+        "NO_COMPLETE_DRAW": 1,
+        "pairs": 13
+      },
+      "Relic": {
+        "NO_ESTIMATES": 6
+      },
+      "Ring": {
+        "NO_COMPLETE_DRAW": 3,
+        "ESTIMATED": 15,
+        "pairs": 11
+      },
+      "Sceptre": {
+        "ESTIMATED": 16,
+        "NO_COMPLETE_DRAW": 2,
+        "pairs": 12
+      },
+      "Spear": {
+        "NO_COMPLETE_DRAW": 4,
+        "ESTIMATED": 14,
+        "pairs": 10
+      },
+      "Staff": {
+        "NO_COMPLETE_DRAW": 10,
+        "ESTIMATED": 8,
+        "pairs": 7
+      },
+      "Talisman": {
+        "NO_COMPLETE_DRAW": 5,
+        "ESTIMATED": 13,
+        "pairs": 10
+      },
+      "Targe": {
+        "NO_ESTIMATES": 18
+      },
+      "TowerAugmentation": {
+        "NO_ESTIMATES": 6
+      },
+      "TowerShield": {
+        "NO_ESTIMATES": 18
+      },
+      "TrapTool": {
+        "NO_ESTIMATES": 18
+      },
+      "Two Hand Mace": {
+        "NO_COMPLETE_DRAW": 5,
+        "ESTIMATED": 13,
+        "pairs": 10
+      },
+      "Two Hand Sword": {
+        "NO_ESTIMATES": 18
+      },
+      "UtilityFlask": {
+        "NO_ESTIMATES": 6
+      },
+      "Wand": {
+        "NO_COMPLETE_DRAW": 10,
+        "ESTIMATED": 8,
+        "pairs": 7
+      },
+      "Warstaff": {
+        "NO_COMPLETE_DRAW": 4,
+        "ESTIMATED": 14,
+        "pairs": 10
+      }
+    },
+    "byVariant": [
+      {
+        "actionId": "use.Currency/CurrencyUpgradeToMagic",
+        "omenId": null,
+        "NO_COMPLETE_DRAW": 13,
+        "ESTIMATED": 7,
+        "NO_ESTIMATES": 14
+      },
+      {
+        "actionId": "use.Currency/CurrencyUpgradeToMagic2",
+        "omenId": null,
+        "NO_COMPLETE_DRAW": 15,
+        "ESTIMATED": 5,
+        "NO_ESTIMATES": 14
+      },
+      {
+        "actionId": "use.Currency/CurrencyUpgradeToMagic3",
+        "omenId": null,
+        "NO_COMPLETE_DRAW": 16,
+        "ESTIMATED": 4,
+        "NO_ESTIMATES": 14
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToMagic",
+        "omenId": null,
+        "ESTIMATED": 20,
+        "NO_ESTIMATES": 14
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToMagic2",
+        "omenId": null,
+        "ESTIMATED": 20,
+        "NO_ESTIMATES": 14
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToMagic3",
+        "omenId": null,
+        "ESTIMATED": 18,
+        "NO_ESTIMATES": 14,
+        "NO_COMPLETE_DRAW": 2
+      },
+      {
+        "actionId": "use.Currency/CurrencyUpgradeMagicToRare",
+        "omenId": null,
+        "ESTIMATED": 20,
+        "NO_ESTIMATES": 9
+      },
+      {
+        "actionId": "use.Currency/CurrencyUpgradeMagicToRare2",
+        "omenId": null,
+        "ESTIMATED": 17,
+        "NO_ESTIMATES": 9,
+        "NO_COMPLETE_DRAW": 3
+      },
+      {
+        "actionId": "use.Currency/CurrencyUpgradeMagicToRare3",
+        "omenId": null,
+        "ESTIMATED": 11,
+        "NO_COMPLETE_DRAW": 9,
+        "NO_ESTIMATES": 9
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToRare",
+        "omenId": null,
+        "ESTIMATED": 20,
+        "NO_ESTIMATES": 9
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToRare",
+        "omenId": "use.Currency/OmenOnExaltAddPrefixes",
+        "ESTIMATED": 20,
+        "NO_ESTIMATES": 9
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToRare",
+        "omenId": "use.Currency/OmenOnExaltAddSuffixes",
+        "ESTIMATED": 20,
+        "NO_ESTIMATES": 9
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToRare2",
+        "omenId": null,
+        "ESTIMATED": 20,
+        "NO_ESTIMATES": 9
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToRare2",
+        "omenId": "use.Currency/OmenOnExaltAddPrefixes",
+        "ESTIMATED": 18,
+        "NO_ESTIMATES": 9,
+        "NO_COMPLETE_DRAW": 2
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToRare2",
+        "omenId": "use.Currency/OmenOnExaltAddSuffixes",
+        "ESTIMATED": 20,
+        "NO_ESTIMATES": 9
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToRare3",
+        "omenId": null,
+        "ESTIMATED": 18,
+        "NO_ESTIMATES": 9,
+        "NO_COMPLETE_DRAW": 2
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToRare3",
+        "omenId": "use.Currency/OmenOnExaltAddPrefixes",
+        "ESTIMATED": 18,
+        "NO_ESTIMATES": 9,
+        "NO_COMPLETE_DRAW": 2
+      },
+      {
+        "actionId": "use.Currency/CurrencyAddModToRare3",
+        "omenId": "use.Currency/OmenOnExaltAddSuffixes",
+        "ESTIMATED": 15,
+        "NO_ESTIMATES": 9,
+        "NO_COMPLETE_DRAW": 5
+      }
+    ]
+  }
 }

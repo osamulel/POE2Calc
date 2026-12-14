@@ -56,7 +56,7 @@ export function useCatalog(classId: string, baseId?: string) {
   const base = bases.data?.items.find((b) => b.id === baseId) ?? bases.data?.items[0]
   const params = cls + (base ? '&baseId=' + encodeURIComponent(base.id) : '')
   const mods = usePage<Modifier>('items/modifiers' + (baseId ? params : cls), !!base)
-  const caps = usePage<Capability>('crafting/actions' + params, !!base)
+  const caps = usePage<Capability>('crafting/actions' + (baseId ? params : cls), !!base)
   const coverage = useQuery({ queryKey: ['coverage'], queryFn: () => api<Coverage>('game/coverage') })
   const targets = useMemo<Target[]>(
     () => [
@@ -86,6 +86,26 @@ export function useMarket() {
     staleTime: 900000,
     refetchInterval: 900000,
   })
+}
+/** As opções de únicos vêm de peças observadas nesta sessão. */
+export function observedTargets(form: Form, targets: Target[]): Target[] {
+  const unique = [form.item, ...(form.starts ?? []).map((s) => s.item)].filter(
+    (item) =>
+      item?.rarity === 'unique' &&
+      item.classId === form.classId &&
+      (!form.baseId || item.baseId === form.baseId),
+  )
+  if (!unique.length) return targets
+  const names = unique.flatMap((i) => (i?.name ? [i.name] : []))
+  const merged = [...targets]
+  function extend(id: string, name: string, values: string[]) {
+    const index = merged.findIndex((t) => t.id === id)
+    const options = [...new Set([...values, ...(merged[index]?.cap?.options ?? [])])]
+    merged[index < 0 ? merged.length : index] = { id, name, cap: { id, name, options } }
+  }
+  extend('rarity', 'Raridade', ['unique'])
+  if (names.length) extend('identity', 'Nome do item observado', names)
+  return merged
 }
 export const fmt = (n: number, places = 4) =>
   n.toLocaleString('pt-BR', { maximumFractionDigits: places })

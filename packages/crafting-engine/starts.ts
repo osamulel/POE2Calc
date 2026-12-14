@@ -69,20 +69,34 @@ function purchase(
   extra: string[] = [],
   price?: number,
 ): Transition {
+  const variant = ctx.catalog.bases.some(
+    (b) => b.classId === ctx.base.classId && b.name === ctx.base.name && b.id !== ctx.base.id,
+  )
+  const distinction = variant ? ctx.base.implicits.join(' · ') || ctx.base.id.split('/').at(-1)! : ''
+  if (variant) {
+    description += ' · ' + distinction
+    id += '-' + resourceId(ctx.base.id.split('/').at(-1)!)
+  }
+  const exactLevel =
+    price == null &&
+    item.ilvl !== undefined &&
+    ctx.request.goals.some((g) => ctx.modifiers.get(g.id)?.source === 'natural')
+  if (exactLevel) id += '-ilvl-' + item.ilvl
   const expected = [description, ...(item.ilvl ? ['Item Level ' + item.ilvl] : []), ...extra]
+  const material = description + (exactLevel ? ' · iLvl ' + item.ilvl : '')
   return {
     id: 'buy-' + id,
     family: 'Aquisição',
     name: 'Obter ' + ctx.base.name,
-    ingredients: [{ id, name: description, price }],
+    ingredients: [{ id, name: material, price }],
     requires: expected,
     instructions: [
       'Confira seu inventário ou encontre ' + description + ' no Trade.',
-      'Antes de comprar, confirme ' + expected.join(' · ') + '.',
+      'Antes de comprar, confirme ' + expected.join(' · ').replace(/\.$/, '') + '.',
       'Se a base divergir, importe o item e recalcule.',
     ],
     source: 'https://www.pathofexile.com/trade2',
-    outcomes: certain(item, description + ' disponível'),
+    outcomes: certain(item, material + ' disponível'),
   }
 }
 
@@ -119,6 +133,7 @@ function prepared(ctx: Context, baseItem: Item): Transition[] {
     if (donor) candidates.set(donor.tier.id, donor)
   }
   for (const { m, tier } of candidates.values()) {
+    if (request.baseLevel !== undefined && tier.level > request.baseLevel) continue
     const item: Item = {
       ...baseItem,
       rarity: 'magic',
@@ -159,18 +174,34 @@ export function acquisitions(ctx: Context, report: Report): Transition[] {
     const affixes = item.affixes.map(
       (a) => ctx.modifiers.get(a.id)?.name + ' ' + (a.value ?? '') + (a.fractured ? ' (Fractured)' : ''),
     )
+    const extras = [
+      item.name,
+      item.allocation && 'Passiva ' + item.allocation,
+      item.corrupted && 'Corrupted',
+      item.mirrored && 'Mirrored',
+      item.sanctified && 'Sanctified',
+      item.quality != null && item.quality + '% de qualidade',
+      item.sockets != null && item.sockets + ' encaixes',
+      ...(item.socketed ?? []),
+    ].filter((v): v is string => !!v)
     result.push(
       purchase(
         ctx,
         item,
         'offer-' + i + '-' + slug,
-        base.name + ' (oferta ' + (i + 1) + ', ' + item.rarity + ')',
-        affixes,
+        [base.name + ' (oferta ' + (i + 1) + ', ' + item.rarity + ')', ...extras].join(' · '),
+        [
+          ...affixes,
+          'Confirme que há outras peças equivalentes pelo mesmo preço caso precise repetir a compra.',
+        ],
         price,
       ),
     )
   })
-  if (level === Infinity) {
+  if (
+    level === Infinity ||
+    (level != null && request.baseLevel !== undefined && request.baseLevel < level)
+  ) {
     report('Aquisição', 'rule', 'Tiers, grupos ou espaços incompatíveis com esta base.', base.name)
     return result
   }
@@ -179,7 +210,7 @@ export function acquisitions(ctx: Context, report: Report): Transition[] {
     classId: base.classId,
     rarity: 'normal',
     affixes: [],
-    ...(level === null ? {} : { ilvl: level }),
+    ...(level === null ? {} : { ilvl: request.baseLevel ?? level }),
     ...(qualityMaterial(base) || ['Ring', 'Amulet', 'Jewel'].includes(base.classId)
       ? { quality: 0 }
       : {}),
@@ -189,6 +220,18 @@ export function acquisitions(ctx: Context, report: Report): Transition[] {
       : {}),
   }
   const identityOnly = request.goals.every((g) => g.id === 'identity' || g.mode === 'optional')
+  if (
+    !identityOnly &&
+    (base.tags.includes('map_key_highest') || base.implicits.includes('Can roll Ring Modifiers'))
+  ) {
+    report(
+      'Aquisição',
+      'missing-data',
+      'Esta base especial não tem aquisição normal e conjunto de afixos validados. Importe uma peça existente.',
+      base.name,
+    )
+    return result
+  }
   if (
     base.classId === 'Sceptre' &&
     request.goals.some((g) => ['sockets', 'socketed'].includes(g.id) && g.mode === 'required')

@@ -80,7 +80,11 @@ Os totais abaixo correspondem ao inventário de pesquisa deste patch. A coluna d
 - A página do [Recombinator](https://poe2db.tw/us/Recombinator) ainda descreve o mecanismo. O índice de [Expedition](https://poe2db.tw/us/Expedition) informa desativação. Nenhuma reativação foi localizada no lançamento ou nos hotfixes. A bancada e Omen of Recombination seguem bloqueados, com evidência comunitária e sem nova confirmação oficial.
 - [Tempered Rune](https://poe2db.tw/us/Tempered_Rune) é encontrada nos dados, sem confirmação suficiente de acesso. A ausência de preço não comprova desativação. As duas conversões dessa família e as duas de Vision foram retiradas dos 93 pares de atualização levantados na [tabela da bancada](https://poe2db.tw/us/Reforging_Bench).
 - Dois IDs aparecem como Crimson Copper. Bloodstone of Sevira tem descrição vazia. Em Bloodvial of Sevira, efeito e instruções discordam sobre Belt e Ring. O uso individual dos materiais de castelo permanece pendente mesmo com a conquista e a função geral da bancada documentadas pela GGG.
-- O levantamento não cobriu todas as ofertas de NPCs, combinações de Omens, efeitos de todos os únicos, alternativas de salas e da árvore de Breach, passivas de personagem ou serviços vinculados à progressão. Os pesos naturais também estão ausentes. Confira as [fontes e licenças](DATA_SOURCES.md) e a [revisão de pesos](../data/normalized/weight-review.json).
+- O levantamento não cobriu todas as ofertas de NPCs, combinações de Omens, efeitos de todos os únicos, alternativas de salas e da árvore de Breach, passivas de personagem ou serviços vinculados à progressão. Há pesos naturais comunitários para parte dos conjuntos, com [origem por base](research/WEIGHTS_DATA.md). Confira as [fontes e licenças](DATA_SOURCES.md) e a [revisão de pesos](../data/normalized/weight-review.json).
+
+## Evidência adicional da versão 0.2.0
+
+Os testes de [substituição de afixos](research/AFFIX_EXTENSION.md) acrescentam 152 pares com tutorial, 147 deles verificados. A [matriz](ITEMS_MATRIX.md) conserva os cinco pares em disputa. A cobertura de adições naturais é registrada separadamente com 291 casos estimados em 552 combinações de variante e classe. Esses casos correspondem a 220 pares de ação e classe, dos quais 180 também têm efeito verificado em outro teste. Somá-los novamente duplicaria a cobertura.
 
 ## Reprodução
 

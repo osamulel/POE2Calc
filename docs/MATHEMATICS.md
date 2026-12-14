@@ -44,3 +44,9 @@ Para tentativas idênticas e independentes, com reinício total, chance \(p>0\) 
 - [Bertsekas e Tsitsiklis, An Analysis of Stochastic Shortest Path Problems](https://doi.org/10.1287/moor.16.3.580) examina hipóteses de caminhos mínimos estocásticos.
 - [Grassmann, Taksar e Heyman](https://doi.org/10.1287/opre.33.5.1107) motivam a eliminação com termos não negativos para evitar cancelamento numérico em cadeias de Markov.
 - Os exemplos executáveis estão em `tests/optimization/solver.test.ts` e `tests/probability`. Confira também `PROBABILITY_ENGINE.md`, `OPTIMIZATION.md` e `SIMULATION.md`. A revisão matemática independente é acompanhada em `../TASKS.md`.
+
+## Primeira peça e política de reposição
+
+Defina como fronteira o primeiro sucesso, a reserva ou destruição da peça, ou a parada por falta de saldo. Na receita, somam-se as probabilidades condicionais dos sucessos até essa fronteira. No ramo de abandono só há reinício se a política ainda escolher um passo com o saldo restante. A destruição exige uma marca explícita. Essas métricas não são mutuamente exclusivas, pois uma perda pode ser seguida de recompra.
+
+A média de tentativas usa o fluxo de compras mais a primeira peça quando ela já existe e é utilizada. No modo de chance a soma termina no sucesso ou na parada. Em custo continua até o sucesso. Para o cetro mágico no nível 59 a taxa direta de 400/13.800 implica 34,5 peças em média. Se cada compra custasse 2 ex e cada orbe 1 ex, a média seria 103,5 ex. Com 200 ex caberiam 66 tentativas completas. A [auditoria de ramos](research/ROLL_AUDIT.md) confere o caso em que a despesa varia após a primeira ação.

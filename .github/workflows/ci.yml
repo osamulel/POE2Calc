@@ -37,6 +37,8 @@ jobs:
       - run: npm install -g pnpm@11.25.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm data:validate
+      - run: pnpm data:weights
+      - run: pnpm data:natural
       - run: pnpm data:research
       - run: pnpm data:coverage
       - run: git diff --exit-code -- data/normalized/coverage.json data/normalized/matrix.csv docs/ITEMS_MATRIX.md

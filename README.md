@@ -2,9 +2,9 @@
 
 Planejador de craft de **Path of Exile 2** em português brasileiro. Você define o resultado, traz um item ou compara bases e escolhe entre minimizar o custo adicional médio até o acerto e maximizar a chance de sucesso com um saldo em Exalted Orbs. O motor constrói um grafo de estados, compara políticas e deriva dele a lista de compras e o tutorial. A execução dispensa serviços de IA.
 
-**Versão 0.1.0, cobertura parcial.** A [verificação do patch](docs/GAME_VERSION.md) de 14/12/2026 identificou **1.0.0 Hotfix 9** e **Conquerors of Wraeclast**, liga de comércio. Há 56 categorias, 2.829 bases e recursos, 1.100 famílias de modificadores por conjunto de elegibilidade e 865 registros de ação. A [matriz](docs/ITEMS_MATRIX.md) registra cenários verificados de ponta a ponta em 462 ações. O total de mecânicas do jogo permanece em investigação. Confira os [limites de uso](docs/KNOWN_ISSUES.md) antes de gastar recursos.
+**Versão 0.2.0, cobertura parcial.** A [verificação do patch](docs/GAME_VERSION.md) de 14/12/2026 identificou **1.0.0 Hotfix 9** e **Conquerors of Wraeclast**, liga de comércio. Há 56 categorias, 2.829 bases e recursos, 1.100 famílias de modificadores por conjunto de elegibilidade e 865 registros de ação. A [matriz](docs/ITEMS_MATRIX.md) registra cenários verificados de ponta a ponta em 486 ações. O total de mecânicas do jogo permanece em investigação. Confira os [limites de uso](docs/KNOWN_ISSUES.md) antes de gastar recursos.
 
-[Testar no navegador com GitHub Codespaces](#testar-no-navegador-com-github-codespaces) · [Rodar localmente](#rodar-localmente) · [Primeiro cálculo](#primeiro-cálculo)
+[Auditoria dos 63 critérios](docs/ACCEPTANCE.md) · [Reproduzir o cetro](#reproduzir-o-cetro) · [Testar no navegador com GitHub Codespaces](#testar-no-navegador-com-github-codespaces) · [Rodar localmente](#rodar-localmente) · [Primeiro cálculo](#primeiro-cálculo)
 
 ![Criação de um objetivo no Exile Forge](docs/ux/planejador.png)
 
@@ -55,6 +55,15 @@ Sockets: 2
 
 O projeto lê rótulos em inglês e parte dos rótulos em português. Prefira nomes de bases em inglês. Confira os campos e corrija linhas ambíguas manualmente. O programa não acessa a sua conta, não compra itens e não controla o cliente do jogo.
 
+## Reproduzir o cetro
+
+1. Selecione **Cetros** e **Comparar bases**. Adicione a linha natural **to Level of all Minion Skills** com mínimo 3 e a linha simples **increased Spirit** com mínimo 40. A linha que inclui Mana é um híbrido diferente. Mantenha **Menor custo médio**, informe 200 ex e calcule.
+2. Sem preços, compare as prévias. O **Aromatic Sceptre** mágico de iLvl 59 com apenas +3 já presente permite usar **Perfect Regal Orb**. No modelo comunitário, o afixo de Espírito atende em 400 de 13.800 unidades de peso, cerca de **2,90% na primeira peça**. Em média, são 34,5 tentativas caso sempre seja possível recomprar nas mesmas condições.
+3. Para testar a recuperação, fixe **Rattling Sceptre**, abra **Rolagens naturais**, informe iLvl 55 e marque **Avaliar recuperação**. Compare a aplicação isolada de Perfect Regal (2,76%) com os ramos que podem aproveitar a base rara antes de recomeçar. A prévia com recuperação chega a **12,46% na primeira peça**. O plano pode mudar com os preços.
+4. Confirme no Trade a base, o nível, os afixos e o preço. Complete as cotações ou o estoque e recalcule. A chance com o saldo considera as tentativas possíveis. No tutorial, escolha a linha que saiu de fato. Uma falha pode deixar uma peça aproveitável.
+
+Os pesos do próprio +3 continuam desconhecidos. O custo da base preparada inclui essa linha. Consulte a [origem das estimativas](docs/research/WEIGHTS_DATA.md) e a [conferência independente](docs/agents/MECHANICS_REVIEW.md). O mesmo motor foi exercitado em [1.316 bases com afixos naturais](docs/research/NATURAL_COVERAGE.md). As chances dependem dos concorrentes disponíveis em cada estado.
+
 ## Build e serviços
 
 ```sh
@@ -70,6 +79,8 @@ Para testar a compilação em outra janela do terminal, use `pnpm smoke http://l
 |---|---|
 | `pnpm typecheck` e `pnpm lint` | Tipos e análise estática |
 | `pnpm data:validate` | Patch, liga, exclusões, restrições, tiers e integridade |
+| `pnpm data:weights` | Valida a tabela comunitária e os testes de comparação de revisões |
+| `pnpm data:natural` | Confere variantes e tentativas por classe, com controles sintéticos separados |
 | `pnpm data:research` | Auditoria das fontes locais e 1.052 receitas de referência |
 | `pnpm data:coverage` | Regenera o relatório e a matriz em CSV |
 | `pnpm test` | Regras, contratos, otimização, simulação, auditorias e integrações |

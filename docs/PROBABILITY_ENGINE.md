@@ -24,3 +24,9 @@ O módulo puro `packages/probability-engine/index.ts` usa números em ponto flut
 5. Adicione testes de elegibilidade e de massa. Teste a regra por uma rota até o objetivo e também por estados inválidos. A disponibilidade destes operadores matemáticos não valida automaticamente famílias de craft.
 
 Execute `pnpm exec vitest run tests/probability tests/optimization`. Os testes cobrem condicionamento, reposição, estabilidade para pesos grandes, invariantes geradas por fast-check, repetibilidade, laços, orçamento e política adaptativa.
+
+## Estimativas de adição natural
+
+O [enumerador](../packages/crafting-engine/natural-pool.ts) produz todos os concorrentes por base, iLvl, lado, marca de proteção, grupos ocupados e variante. A seleção de alvos vem depois. Em [natural.ts](../packages/crafting-engine/natural.ts) a massa de um tier é dividida pelo peso total elegível, inclusive os concorrentes que encerram a tentativa. Um único peso ausente impede prever esse sorteio.
+
+Para um valor escalar, [ranges.ts](../packages/probability-engine/ranges.ts) divide a faixa na escala discreta da estatística. Cada segmento tem a fração de posições admissíveis, evitando dupla contagem em metas sobrepostas. Campos compostos sem limites escalares podem ser avaliados por tier. O modelo pressupõe valores internos equiprováveis e competição conjunta dos lados livres. Essas hipóteses permanecem comunitárias. [Cálculo e simulação independentes](research/ROLL_AUDIT.md) verificam as contas condicionais.

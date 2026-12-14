@@ -16,6 +16,8 @@ const modifier = z
 export const baseSearchSchema = z
   .strictObject({
     base: label.optional(),
+    uniqueName: label.optional(),
+    allocation: label.optional(),
     itemClass: label.optional(),
     ilvl: bound.optional(),
     maxIlvl: bound.optional(),
@@ -42,6 +44,8 @@ export function baseSearch(input: BaseSearch) {
   const filters: string[] = []
   if (q.itemClass) filters.push('Classe · ' + q.itemClass)
   if (q.base) filters.push('Base · ' + q.base)
+  if (q.uniqueName) filters.push('Nome do único · ' + q.uniqueName)
+  if (q.allocation) filters.push('Passiva alocada · ' + q.allocation)
   if (q.rarity) filters.push('Raridade · ' + q.rarity)
   if (q.ilvl !== undefined) filters.push('Item Level ≥ ' + q.ilvl)
   if (q.maxIlvl !== undefined) filters.push('Item Level ≤ ' + q.maxIlvl)

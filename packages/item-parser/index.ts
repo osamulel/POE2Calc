@@ -1,30 +1,11 @@
 import type { Catalog, Item, Modifier, Base } from '../domain/index.js'
-export const fold = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
+import { baseName, classMatches, headerLabels, label, magicNames } from './language.js'
+import { isFractured, matcher, matchesImplicit } from './modifiers.js'
+
+export { fold } from './language.js'
 export const eligible = (m: Modifier, b: Base) =>
   m.classIds.includes(b.classId) && (!m.baseIds?.length || m.baseIds.includes(b.id))
-const normalize = (s: string) =>
-  fold(s)
-    .replace(/\[([^\]|]+)\|?([^\]]*)\]/g, '$1$2')
-    .replace(/\(\s*\d+\s*[-–]\s*\d+\s*\)/g, '#')
-    .replace(/\d+(?:[.,]\d+)?/g, '#')
-    .replace(/[^a-z%#]/g, '')
-    .replace(/#+/g, '#')
-const translated: Record<string, string> = {
-  '#develocidadedemovimentoaumentada': 'MovementVelocity',
-  '#%develocidadedemovimentoaumentada': 'MovementVelocity',
-  '#%develocidadedemovimento': 'MovementVelocity',
-  '#devidamaxima': 'IncreasedLife',
-  '#devidamaximaadicional': 'IncreasedLife',
-  '#avidamaxima': 'IncreasedLife',
-  '#%deresistenciaafogo': 'FireResistance',
-  '#%deresistenciaagelo': 'ColdResistance',
-  '#%deresistenciaaraio': 'LightningResistance',
-}
+
 export type Parsed = {
   item: Item | null
   warnings: string[]
@@ -32,198 +13,263 @@ export type Parsed = {
   choices: Base[]
   className?: string
 }
+
+const rarities: Record<string, Item['rarity']> = {
+  normal: 'normal',
+  magic: 'magic',
+  magico: 'magic',
+  magica: 'magic',
+  rare: 'rare',
+  raro: 'rare',
+  rara: 'rare',
+  unique: 'unique',
+  unico: 'unique',
+  unica: 'unique',
+  gem: 'normal',
+  gema: 'normal',
+  currency: 'normal',
+  moeda: 'normal',
+}
+const classKey = /^(?:item class|classe (?:do|de) item):\s*(.*)$/
+const rarityKey = /^(?:rarity|raridade):\s*(.*)$/
+const baseKey = /^(?:base type|tipo (?:de )?base|base):\s*(.*)$/
+const separator = /^-{4,}$/
+const quality = /^(?:quality|qualidade)(?:\s*\(([^)]+)\))?:\s*\+?(\d{1,3})%?(?:\s*\([^)]+\))?$/
+const ilvl = /^(?:item level|nivel (?:do|de) item):\s*(\d{1,3})$/
+const level = /^(?:level|nivel):\s*(\d{1,3})(?:\s*\([^)]+\))?$/
+const sockets = /^(?:sockets|encaixes|engastes):\s*(.*)$/
+const skill = /^(?:grants skill|concede (?:a )?habilidade):/
+const grants = /^(?:grants skill|concede (?:a )?habilidade):\s*(?:level|nivel)\s*(\d{1,3})(?=\s|$)/
+const twice = /^(?:twice corrupted|duplamente corrompid[oa]|corrompid[oa] duas vezes)$/
+const corrupted = /^(?:corrompid[oa]|corrupted)$/
+const mirrored = /^(?:espelhad[oa]|mirrored)$/
+const sanctified = /^(?:sanctified|santificad[oa])$/
+const unidentified = /^(?:unidentified|nao identificad[ao])$/
+const fractured = /^(?:fractured(?: item)?|(?:item )?fraturad[oa])$/
+const implicitTag = /\bimplicit[oa]?\b/
+const socketedTag = /\b(?:rune|runa|augment|soul core|nucleo de alma|idol|idolo)\b/
+const properties =
+  /^(?:requirements|requisitos|requires|requer|level|nivel|str|dex|int|for|des|strength|forca|dexterity|destreza|intelligence|inteligencia|armour|armadura|energy shield|escudo de energia|evasion(?: rating)?|evasao|chance to block|block chance|chance de bloqueio|spirit|espirito|(?:physical|elemental|chaos|cold|lightning|fire) damage|dano (?:fisico|elemental|de caos|de gelo|de raio|de fogo)|attacks per second|ataques por segundo|critical (?:hit|strike) chance|chance de (?:acerto|golpe) critico|weapon range|alcance da arma|stack size|tamanho da pilha|waystone tier|area level|nivel da area):/
+const instruction = /^(?:requires level |requer nivel |shift click |right click |clique (?:com |para ))/
+
+type Block = { header?: string; lines: string[] }
+function sections(lines: string[], item: Item, unresolved: string[]) {
+  const blocks: Block[] = []
+  let current: Block = { lines: [] }
+  function flush(header?: string) {
+    if (current.header || current.lines.length) blocks.push(current)
+    current = { header, lines: [] }
+  }
+  for (const line of lines) {
+    const f = label(line)
+    if (separator.test(f)) {
+      flush()
+      continue
+    }
+    if (f.startsWith('{')) {
+      flush(line)
+      if (/\b(?:fractured|fraturad[oa])\b/.test(headerLabels(line))) item.fractured = true
+      continue
+    }
+    const info = headerLabels(current.header ?? '')
+    if (isFractured(line) || fractured.test(f)) item.fractured = true
+    if (twice.test(f)) item.twiceCorrupted = true
+    if (item.twiceCorrupted || corrupted.test(f)) item.corrupted = true
+    if (mirrored.test(f)) item.mirrored = true
+    if (sanctified.test(f)) item.sanctified = true
+    if (unidentified.test(f)) item.identification = 'unidentified'
+    if ([twice, corrupted, mirrored, sanctified, fractured, unidentified].some((re) => re.test(f))) {
+      flush()
+      continue
+    }
+    if (/^(?:allocates|aloca) /.test(f)) {
+      item.allocation = line.replace(/^\S+\s+/, '').replace(/\s*\([^)]+\)$/, '')
+      current.header = undefined
+      continue
+    }
+    if (implicitTag.test(info) || /\(implicit[oa]?\)/.test(f) || skill.test(f)) {
+      item.implicits!.push(line)
+      continue
+    }
+    if (
+      socketedTag.test(info) ||
+      /\((?:rune|runa|augment|soul core|nucleo de alma|idol|idolo)\)/.test(f)
+    ) {
+      item.socketed!.push(line)
+      continue
+    }
+    if (ilvl.test(f) || sockets.test(f) || quality.test(f) || properties.test(f) || instruction.test(f))
+      continue
+    if (f.startsWith('(') && f.endsWith(')') && !/\d/.test(f)) {
+      unresolved.push(line)
+      continue
+    }
+    current.lines.push(line)
+  }
+  flush()
+  return blocks.filter((b) => {
+    const info = headerLabels(b.header ?? '')
+    return !implicitTag.test(info) && !socketedTag.test(info)
+  })
+}
+
+function variants(candidates: Base[], implicits: string[]) {
+  if (candidates.length <= 1) return candidates
+  let options = candidates
+  for (const line of implicits) {
+    const evidence = candidates.filter((b) => b.implicits.some((i) => matchesImplicit(line, i)))
+    if (evidence.length) options = options.filter((b) => evidence.includes(b))
+  }
+  return options
+}
+
+function readSockets(input: string) {
+  if (/^\d{1,2}$/.test(input)) return Number(input)
+  if (/^[rgbwsad](?:[\s-]+[rgbwsad])*$/.test(input)) return input.split(/[\s-]+/).length
+  return undefined
+}
+
 export function parseItem(text: string, catalog: Catalog): Parsed {
   const lines = text
-    .replace(/\r/g, '')
-    .split('\n')
+    .split(/\r\n?|\n/)
     .map((l) => l.trim())
     .filter(Boolean)
-  const warnings: string[] = [],
-    unresolved: string[] = []
-  if (lines.length > 400 || lines.some((l) => l.length > 1024))
+  const warnings: string[] = []
+  const unresolved: string[] = []
+  if (text.length > 65536 || lines.length > 400 || lines.some((l) => l.length > 1024))
     throw new Error('Texto muito longo. Cole apenas um item por vez.')
-  const separator = lines.findIndex((l) => /^-{4,}/.test(l))
-  const header = lines.slice(0, separator < 0 ? Math.min(lines.length, 6) : Math.min(8, separator))
-  const get = (re: RegExp) => lines.map((l) => fold(l).match(re)?.[1]).find(Boolean)
-  const num = (re: RegExp) => {
-    const found = get(re)
-    return found ? Number(found) : undefined
-  }
-  const cls = get(/^(?:item class|classe (?:do|de) item):\s*(.*)$/)
-  const kind = catalog.classes.find((c) => [fold(c.id), fold(c.name)].includes(cls ?? ''))
-  const names = header.filter((l) => !l.includes(':') && !l.startsWith('{'))
-  const candidates = names.map((l) => ' ' + fold(l) + ' ')
-  const choices = catalog.bases
-    .filter(
-      (b) =>
-        (!kind || b.classId === kind.id) &&
-        b.name &&
-        candidates.some((l) => l.includes(' ' + fold(b.name) + ' ')),
-    )
-    .sort((a, b) => b.name.length - a.name.length)
-  const base = choices.find((b) => fold(b.name) === fold(names.at(-1) ?? '')) ?? choices[0]
-  if (!base)
-    return {
-      item: null,
-      choices: [],
-      warnings: [
-        'Base não reconhecida. Confira o nome em inglês e selecione a base para corrigir manualmente.',
-      ],
-      unresolved: lines,
-      className: cls,
-    }
-  if (choices.filter((b) => b.name === base.name).length > 1)
-    warnings.push('Há variantes com o mesmo nome. Confirme a base.')
-  const rarity = get(/^(?:rarity|raridade):\s*(.*)$/)
-  const rarities: Record<string, Item['rarity']> = {
-    normal: 'normal',
-    magic: 'magic',
-    magico: 'magic',
-    magica: 'magic',
-    rare: 'rare',
-    raro: 'rare',
-    rara: 'rare',
-    unique: 'unique',
-    unico: 'unique',
-    unica: 'unique',
-    gem: 'normal',
-    gema: 'normal',
-    currency: 'normal',
-  }
-  if (!rarity || !Object.hasOwn(rarities, rarity))
-    warnings.push('Confirme a raridade antes de calcular.')
-  const twiceCorrupted = lines.some((l) =>
-    /^(?:twice corrupted|duplamente corrompid[oa]|corrompid[oa] duas vezes)$/.test(fold(l)),
+  const fields = lines.map(label)
+  const get = (re: RegExp) => fields.map((f) => re.exec(f)?.[1]).find(Boolean)
+  const cls = get(classKey)
+  const fail = (warning: string, choices: Base[] = []): Parsed => ({
+    item: null,
+    choices,
+    warnings: [warning],
+    unresolved: lines,
+    className: cls,
+  })
+  if ([classKey, rarityKey, baseKey, ilvl].some((re) => fields.filter((s) => re.test(s)).length > 1))
+    return fail('Foram encontrados cabeçalhos repetidos. Cole um único item por vez.')
+  const boundary = fields.findIndex(
+    (s) =>
+      separator.test(s) ||
+      (s.includes(':') && !classKey.test(s) && !rarityKey.test(s) && !baseKey.test(s)) ||
+      s.startsWith('{'),
   )
-  const gem = base.classId.includes('Gem')
-  const socketText = get(/^(?:sockets|encaixes):\s*(.*)$/)
-  const qualityLine = lines.find((l) => /^(?:quality|qualidade)/i.test(l))
+  const end = boundary >= 0 ? boundary : Math.min(lines.length, 6)
+  const header = lines.slice(0, end)
+  const names = header.filter((l) => !l.includes(':'))
+  const name = baseName(get(baseKey) ?? names.at(-1) ?? '')
+  const classes = cls ? catalog.classes.filter((c) => classMatches(c.id, c.name, cls)) : []
+  if (cls && !classes.length) {
+    warnings.push('Classe não reconhecida. Confirme a classe indicada pela base.')
+    unresolved.push(lines[fields.findIndex((s) => classKey.test(s))])
+  }
+  const rarity = get(rarityKey)
+  const validRarity = rarity && Object.hasOwn(rarities, rarity) ? rarities[rarity] : undefined
+  if (!validRarity) warnings.push('Confirme a raridade antes de calcular.')
+  if (names.length > 2) unresolved.push(...names.slice(1, -1))
+  const eligibleBases = catalog.bases.filter(
+    (b) => !classes.length || classes.some((c) => c.id === b.classId),
+  )
+  let choices = eligibleBases.filter((b) => label(b.name) === name)
+  // O nome gerado de uma peça mágica envolve o nome da base. Uma peça rara
+  // mostra a base em outra linha, depois do nome próprio.
+  if (
+    !choices.length &&
+    validRarity === 'magic' &&
+    names.length === 1 &&
+    !get(baseKey) &&
+    !/\b(?:advanced|expert)\b/.test(name)
+  ) {
+    const decorated = magicNames(name)
+    const inName = eligibleBases.filter(
+      (b) =>
+        label(b.name) !== label(b.classId) &&
+        decorated.some((s) => s.includes(' ' + label(b.name) + ' ')),
+    )
+    const longest = Math.max(0, ...inName.map((b) => b.name.length))
+    choices = inName.filter((b) => b.name.length === longest)
+  }
+  if (!choices.length)
+    return fail(
+      'Base não reconhecida para esta classe. Confira o nome em inglês ou selecione a base manualmente.',
+    )
   const item: Item = {
-    baseId: base.id,
-    classId: base.classId,
-    rarity: rarity && Object.hasOwn(rarities, rarity) ? rarities[rarity]! : 'normal',
-    ilvl: num(/^(?:item level|nivel do item):\s*(\d+)/),
-    quality: num(/^(?:quality|qualidade)[^:]*:\s*\+?(\d+)/),
-    grantedSkillLevel: ['Staff', 'Wand', 'Sceptre'].includes(base.classId)
-      ? num(/^(?:grants skill|concede habilidade):\s*(?:level|nivel)\s*(\d+)/)
-      : undefined,
-    qualityType: qualityLine?.match(/\(([^)]+)\)\s*:/)?.[1],
-    gemLevel: gem ? num(/^(?:level|nivel):\s*(\d+)/) : undefined,
-    sockets: socketText
-      ? /^\d+$/.test(socketText)
-        ? Number(socketText)
-        : socketText.split(/[\s-]+/).filter(Boolean).length
-      : undefined,
-    twiceCorrupted,
-    corrupted:
-      twiceCorrupted || lines.some((l) => /^corrompido$|^corrompida$|^corrupted$/.test(fold(l))),
-    mirrored: lines.some((l) => /^espelhad[oa]$|^mirrored$/.test(fold(l))),
-    name: names[0],
+    baseId: '',
+    classId: choices[0].classId,
+    name: names[0] ?? choices[0].name,
+    rarity: validRarity ?? 'normal',
     affixes: [],
     implicits: [],
     socketed: [],
+    corrupted: false,
+    twiceCorrupted: false,
+    mirrored: false,
   }
-  if (lines.some((l) => /^(?:sanctified|santificad[oa])$/.test(fold(l)))) item.sanctified = true
-  if (lines.some((l) => /(?:desecrated|profanad[oa])/.test(fold(l)))) {
+  const body = lines.slice(end)
+  const blocks = sections(body, item, unresolved)
+  const options = variants(choices, item.implicits!)
+  if (options.length !== 1)
+    return fail(
+      'Há variantes com o mesmo nome. Confira o implícito ou a habilidade concedida e selecione a base manualmente.',
+      choices,
+    )
+  const base = options[0]
+  item.baseId = base.id
+  item.classId = base.classId
+  const gem = ['Active Skill Gem', 'Meta Skill Gem'].includes(base.classId)
+  let inRequirements = false
+  for (const line of body) {
+    const f = label(line)
+    if (separator.test(f)) inRequirements = false
+    if (/^(?:requirements|requisitos):/.test(f)) inRequirements = true
+    const q = quality.exec(f)
+    if (q) {
+      item.quality = Number(q[2])
+      item.qualityType = line.match(/\(([^)]+)\)\s*:/)?.[1]
+    }
+    if (ilvl.test(f)) item.ilvl = Number(ilvl.exec(f)![1])
+    if (gem && !inRequirements && item.gemLevel == null && level.test(f))
+      item.gemLevel = Number(level.exec(f)![1])
+    if (['Staff', 'Wand', 'Sceptre'].includes(base.classId) && grants.test(f))
+      item.grantedSkillLevel = Number(grants.exec(f)![1])
+    const slots = sockets.exec(f)
+    if (slots) {
+      item.sockets = readSockets(slots[1])
+      if (item.sockets == null) unresolved.push(line)
+    }
+  }
+  if (body.some((l) => /\b(?:desecrated|profanad[oa])\b/.test(label(l)))) {
     item.desecration = 'revealed'
     warnings.push(
       'Há uma referência a Desecrated. Confira se a linha está oculta, em escolha ou já foi revelada.',
     )
   }
-  if (separator < 0) warnings.push('Texto incompleto. Confira os detalhes e os afixos manualmente.')
-  const pool = catalog.modifiers.filter((m) => eligible(m, base))
-  let tier: number | undefined,
-    fractured = false,
-    implicit = false,
-    afterLevel = false
-  for (const line of lines.slice(header.length)) {
-    const f = fold(line)
-    if (/^item level:|^nivel do item:/.test(f)) {
-      afterLevel = true
+  if (!fields.some((s) => separator.test(s)))
+    warnings.push('Texto incompleto. Confira os detalhes e os afixos manualmente.')
+  const read = matcher(
+    catalog.modifiers.filter((m) => eligible(m, base)),
+    item.ilvl,
+  )
+  for (const block of blocks) {
+    if (item.rarity === 'unique' || item.rarity === 'normal' || item.identification === 'unidentified') {
+      if (block.header) unresolved.push(block.header)
+      unresolved.push(...block.lines)
       continue
     }
-    if (/^-{4,}/.test(line)) {
-      tier = undefined
-      fractured = implicit = false
-      continue
-    }
-    if (line.startsWith('{')) {
-      tier = numFrom(line, /(?:tier|nivel|grau):?\s*(\d+)/i)
-      fractured = /fractured|fraturad/.test(f)
-      implicit = /implicit/.test(f)
-      continue
-    }
-    if (implicit || /\(implicit[oa]?\)/.test(f)) {
-      item.implicits!.push(line)
-      implicit = false
-      continue
-    }
-    if (/\(rune|\(runa|\(augment|\(soul core/.test(f)) {
-      item.socketed!.push(line)
-      continue
-    }
-    if (/^(?:allocates|aloca) /.test(f)) {
-      item.allocation = line
-        .split(' ')
-        .slice(1)
-        .join(' ')
-        .replace(/\s*\([^)]+\)$/, '')
-      continue
-    }
-    if (
-      /^(?:twice corrupted|duplamente corrompid[oa]|corrompid[oa] duas vezes|corrupted|corrompid[ao]|mirrored|espelhad[oa]|sanctified|santificad[oa]|unidentified|nao identificad[ao])$/.test(
-        f,
-      ) ||
-      f.includes(':') ||
-      /^(?:requirements|requisitos|requires|requer|shift click|right click|clique)/.test(f)
-    )
-      continue
-    const stripped = line
-      .replace(/\s*\((?:fractured|fraturad[oa]|desecrated|augmented|crafted|enchant)\)/gi, '')
-      .replace(/(?<=\d)\(\d+[-–]\d+\)/g, '')
-    const plain = normalize(stripped)
-    const value = numFrom(stripped, /([-+]?\d+(?:[.,]\d+)?)/)
-    const possible = pool.flatMap((mod) =>
-      mod.tiers
-        .filter((t) => {
-          if (
-            (tier != null && tier !== t.tier) ||
-            (value != null && ((t.min != null && t.min > value) || (t.max != null && t.max < value)))
-          )
-            return false
-          return (
-            normalize(mod.name) === plain ||
-            (t.text && normalize(t.text) === plain) ||
-            translated[plain] === mod.group
-          )
-        })
-        .map((t) => ({ mod, t })),
-    )
-    const match = possible.length === 1 ? possible[0] : undefined
-    if (match)
-      item.affixes.push({
-        id: match.mod.id,
-        tier: match.t.tier ?? undefined,
-        tierId: match.t.id,
-        value,
-        fractured: fractured || /\(fractured\)|\(fraturad[oa]\)/.test(f),
-      })
-    else if (afterLevel || possible.length > 1 || tier != null) unresolved.push(line)
-    tier = undefined
-    fractured = false
+    const result = read(block)
+    item.affixes.push(...result.affixes)
+    unresolved.push(...result.unresolved)
+    if (result.unknown) item.unknownAffixes = (item.unknownAffixes ?? 0) + result.unknown
   }
-  if (lines.some((l) => /^(unidentified|nao identificad[oa])$/.test(fold(l)))) {
-    item.identification = 'unidentified'
+  if (item.identification === 'unidentified') {
     warnings.push(
       'O item ainda não foi identificado. Planeje a identificação ou importe a peça depois de identificar.',
     )
   } else if (item.rarity === 'rare' || item.rarity === 'magic') item.identification = 'identified'
   if (unresolved.length)
     warnings.push('Há linhas ambíguas ou sem correspondência. Revise-as antes de usar o item.')
-  if (!item.ilvl && !gem) warnings.push('O texto não informa o nível do item.')
-  return { item, choices: choices.slice(0, 10), warnings, unresolved, className: cls }
-}
-function numFrom(s: string, re: RegExp) {
-  const v = s.match(re)?.[1]
-  return v ? Number(v.replace(',', '.')) : undefined
+  if (!item.ilvl && !base.classId.includes('Gem')) warnings.push('O texto não informa o nível do item.')
+  return { item, choices, warnings, unresolved, className: cls }
 }
