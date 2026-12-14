@@ -5,6 +5,10 @@ Objetivo do produto — descobrir em código políticas de craft para o patch at
 ## Execução
 Use Node 24, pnpm da raiz, Python 3 para o pipeline. Rode pnpm install --frozen-lockfile, pnpm dev, pnpm data:validate, pnpm data:weights, pnpm data:natural, pnpm data:coverage, pnpm typecheck, pnpm test, pnpm benchmark, pnpm build e pnpm test:e2e conforme a alteração. apps/web é Next App Router na porta 3000. apps/api é Fastify na 3001. apps/worker faz processamento pesado, packages/database contém migrations. Veja README.md e docs/DEPLOYMENT.md para infraestrutura. Não publique, envie credenciais ou contrate serviços sem autorização.
 
+## Entrega no GitHub
+
+Ao concluir cada atualização do POE2Calc, execute as verificações aplicáveis, revise as alterações e faça commit apenas dos arquivos da tarefa. Envie os commits ao GitHub com `git push` para a branch de trabalho em `origin`, salvo orientação diferente do usuário. Confirme que o commit chegou à branch remota e informe o link na resposta final. Se o envio falhar, preserve os commits locais, evite sobrescrever o histórico remoto e informe o impedimento.
+
 ## Responsabilidades
 - Arquitetura coordena contratos, integração, decisões e continuidade. Dados e pesquisa conciliam duas trilhas independentes, inventário por origem e por resultado.
 - Implementação do domínio em packages/domain e crafting-engine. O motor calcula opções legais sem importar UI, mercado ou persistência. Otimização e matemática mantêm os três motores numéricos. recipe-generator traduz o mesmo plano. O cliente nunca inventa resultados ou estratégias.
