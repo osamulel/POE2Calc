@@ -1,3 +1,4 @@
+import { essenceTiers } from '../domain/index.js'
 import type { Catalog, Item, Modifier, Base } from '../domain/index.js'
 import { baseName, classMatches, headerLabels, label, magicNames } from './language.js'
 import { isFractured, matcher, matchesImplicit } from './modifiers.js'
@@ -46,6 +47,9 @@ const mirrored = /^(?:espelhad[oa]|mirrored)$/
 const sanctified = /^(?:sanctified|santificad[oa])$/
 const unidentified = /^(?:unidentified|nao identificad[ao])$/
 const fractured = /^(?:fractured(?: item)?|(?:item )?fraturad[oa])$/
+const enchantTag = /\b(?:enchant(?:ment)?|encantamento)\b/
+const hidden =
+  /^(?:(?:hidden )?desecrated(?: modifier| prefix| suffix)?|(?:modificador |prefixo |sufixo )?profanad[oa])(?: \(?(?:hidden|ocult[oa])\)?)?$/
 const implicitTag = /\bimplicit[oa]?\b/
 const socketedTag = /\b(?:rune|runa|augment|soul core|nucleo de alma|idol|idolo)\b/
 const properties =
@@ -64,6 +68,21 @@ function sections(lines: string[], item: Item, unresolved: string[]) {
     const f = label(line)
     if (separator.test(f)) {
       flush()
+      continue
+    }
+    if (
+      hidden.test(f) ||
+      (f.startsWith('{') &&
+        /\b(?:hidden|ocult[oa])\b/.test(f) &&
+        hidden.test(f.replace(/^\{\s*|\s*\}$/g, '')))
+    ) {
+      const side = f + ' ' + headerLabels(current.header ?? '')
+      if (/\bprefixo?\b/.test(side)) item.desecrationSide = 'prefix'
+      if (/\bsu(?:ffix|fixo)\b/.test(side)) item.desecrationSide = 'suffix'
+      if (!current.lines.length) current.header = undefined
+      flush()
+      item.desecration = 'hidden'
+      item.unknownAffixes = (item.unknownAffixes ?? 0) + 1
       continue
     }
     if (f.startsWith('{')) {
@@ -87,6 +106,10 @@ function sections(lines: string[], item: Item, unresolved: string[]) {
       current.header = undefined
       continue
     }
+    if (enchantTag.test(info) || /\((?:enchant(?:ment)?|encantamento)\)/.test(f)) {
+      ;(item.enchantments ??= []).push(line)
+      continue
+    }
     if (implicitTag.test(info) || /\(implicit[oa]?\)/.test(f) || skill.test(f)) {
       item.implicits!.push(line)
       continue
@@ -98,6 +121,7 @@ function sections(lines: string[], item: Item, unresolved: string[]) {
       item.socketed!.push(line)
       continue
     }
+    if (properties.test(f)) (item.displayedProperties ??= []).push(line)
     if (ilvl.test(f) || sockets.test(f) || quality.test(f) || properties.test(f) || instruction.test(f))
       continue
     if (f.startsWith('(') && f.endsWith(')') && !/\d/.test(f)) {
@@ -109,7 +133,7 @@ function sections(lines: string[], item: Item, unresolved: string[]) {
   flush()
   return blocks.filter((b) => {
     const info = headerLabels(b.header ?? '')
-    return !implicitTag.test(info) && !socketedTag.test(info)
+    return !enchantTag.test(info) && !implicitTag.test(info) && !socketedTag.test(info)
   })
 }
 
@@ -196,6 +220,7 @@ export function parseItem(text: string, catalog: Catalog): Parsed {
       'Base não reconhecida para esta classe. Confira o nome em inglês ou selecione a base manualmente.',
     )
   const item: Item = {
+    rawText: text,
     baseId: '',
     classId: choices[0].classId,
     name: names[0] ?? choices[0].name,
@@ -240,17 +265,12 @@ export function parseItem(text: string, catalog: Catalog): Parsed {
       if (item.sockets == null) unresolved.push(line)
     }
   }
-  if (body.some((l) => /\b(?:desecrated|profanad[oa])\b/.test(label(l)))) {
-    item.desecration = 'revealed'
-    warnings.push(
-      'Há uma referência a Desecrated. Confira se a linha está oculta, em escolha ou já foi revelada.',
-    )
-  }
   if (!fields.some((s) => separator.test(s)))
     warnings.push('Texto incompleto. Confira os detalhes e os afixos manualmente.')
   const read = matcher(
     catalog.modifiers.filter((m) => eligible(m, base)),
     item.ilvl,
+    essenceTiers(catalog, base.classId),
   )
   for (const block of blocks) {
     if (item.rarity === 'unique' || item.rarity === 'normal' || item.identification === 'unidentified') {
@@ -259,6 +279,11 @@ export function parseItem(text: string, catalog: Catalog): Parsed {
       continue
     }
     const result = read(block)
+    if (
+      result.affixes.some((a) => a.origin === 'desecration') ||
+      result.unresolved.some((l) => /\((?:desecrated|profanad[oa])\)/.test(label(l)))
+    )
+      item.desecration = 'revealed'
     item.affixes.push(...result.affixes)
     unresolved.push(...result.unresolved)
     if (result.unknown) item.unknownAffixes = (item.unknownAffixes ?? 0) + result.unknown
@@ -268,6 +293,7 @@ export function parseItem(text: string, catalog: Catalog): Parsed {
       'O item ainda não foi identificado. Planeje a identificação ou importe a peça depois de identificar.',
     )
   } else if (item.rarity === 'rare' || item.rarity === 'magic') item.identification = 'identified'
+  if (unresolved.length) item.unresolved = [...unresolved]
   if (unresolved.length)
     warnings.push('Há linhas ambíguas ou sem correspondência. Revise-as antes de usar o item.')
   if (!item.ilvl && !base.classId.includes('Gem')) warnings.push('O texto não informa o nível do item.')

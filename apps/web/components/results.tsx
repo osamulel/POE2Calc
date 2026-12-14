@@ -17,11 +17,14 @@ import {
   ChevronRight,
   Trash2,
 } from 'lucide-react'
-import { advance, type Step, type Branch, type Row } from '@core/recipe-generator'
+import { advance, attemptCost, type Step, type Branch, type Row } from '@core/recipe-generator'
 import { Button } from './ui/button'
+import { GoalState, Well } from './well'
+import { BaseQuote } from './base-quote'
+import { lineLabel, searchRows } from '@/lib/modifiers'
 import { Attempt, RollDetails } from './natural'
 import { Back, Heading, Notice, Empty, Art, SearchBox } from './common'
-import { className, ex, percent, time, fmt, valueLabels, describe, fold } from '@/lib/data'
+import { className, ex, percent, time, fmt, valueLabels, describe } from '@/lib/data'
 import type { Session, Sheet, View, Target, Recipe, Item, Inputs, Base, Coverage } from '@/lib/types'
 import { usePlans } from '@/lib/store'
 
@@ -33,6 +36,7 @@ export const decisions = {
   stop: 'Parar',
 }
 const statusText = {
+  observation: 'Observação necessária',
   evaluated: 'Avaliada',
   rule: 'Restrição',
   'missing-data': 'Dados pendentes',
@@ -57,7 +61,16 @@ type ResultProps = {
   begin: () => void
   record: (step: Step, b: Branch, cost: number) => void
 }
-function Instruction({ step, buttons }: { step: Step; buttons?: React.ReactNode }) {
+function Instruction({
+  step,
+  buttons,
+  quote,
+}: {
+  step: Step
+  buttons?: React.ReactNode
+  quote?: React.ReactNode
+}) {
+  const buying = step.actionId.startsWith('buy-')
   const source = step.source.split(/\s+•\s+/)
   return (
     <div className="instruction">
@@ -78,6 +91,7 @@ function Instruction({ step, buttons }: { step: Step; buttons?: React.ReactNode 
       <div className="row wrap-row">
         {step.resources.map((r) => (
           <span key={r.id} className="ingredient">
+            <Art id={buying ? artId(step.outcomes[0]?.after) : r.id} name={r.name} small />
             {r.quantity} × {r.name}
           </span>
         ))}
@@ -87,6 +101,7 @@ function Instruction({ step, buttons }: { step: Step; buttons?: React.ReactNode 
           <li key={i}>{v}</li>
         ))}
       </ol>
+      {quote}
       <RollDetails step={step} />
       {step.warnings.map((w, i) => (
         <Notice key={i}>{w}</Notice>
@@ -95,7 +110,16 @@ function Instruction({ step, buttons }: { step: Step; buttons?: React.ReactNode 
         step.outcomes.map((o) => (
           <div className="branch" key={o.id}>
             <span>
-              {percent(o.p)} · {o.label}
+              {buying
+                ? step.resources[0]?.owned
+                  ? 'Em estoque'
+                  : 'Compra pendente'
+                : o.after?.desecration === 'hidden'
+                  ? 'Confirmar linha oculta'
+                  : step.pause
+                    ? 'Chance desconhecida'
+                    : percent(o.p)}{' '}
+              · {buying ? step.resources[0]?.name : o.label}
               {o.additional ? ' · +' + ex(o.additional) : ''}
             </span>
             <span>
@@ -117,7 +141,62 @@ function Instruction({ step, buttons }: { step: Step; buttons?: React.ReactNode 
     </div>
   )
 }
+function artId(item?: Item | null) {
+  return item && item.rarity !== 'unique' ? item.baseId : ''
+}
+
+function AttemptSummary({ r }: { r: Recipe }) {
+  const cost = r.attempt ?? attemptCost(r.steps)
+  const amount = (v: number | null) => (v == null ? 'Em aberto' : ex(v))
+  return (
+    <details open className="flow">
+      <summary>
+        {r.guided === 'roll'
+          ? 'Até conferir a nova linha'
+          : r.guided
+            ? 'Até a revelação no Well'
+            : 'Uma execução até a primeira decisão ou resultado aleatório'}
+      </summary>
+      <div className="row">
+        Aquisição após estoque <strong className="ml-auto">{amount(cost.acquisition)}</strong>
+      </div>
+      <div className="row">
+        Materiais após estoque <strong className="ml-auto">{amount(cost.materials)}</strong>
+      </div>
+      <div className="row">
+        Subtotal conhecido <strong className="ml-auto">{ex(cost.known)}</strong>
+      </div>
+      <div className="row">
+        Total antes do estoque <strong className="ml-auto">{amount(cost.gross)}</strong>
+      </div>
+      <div className="row">
+        Gasto adicional <strong className="ml-auto">{amount(cost.additional)}</strong>
+      </div>
+      {cost.known > r.budget && (
+        <Notice danger>O subtotal conhecido supera o saldo de {ex(r.budget)}.</Notice>
+      )}
+    </details>
+  )
+}
+function canBegin(r: Recipe) {
+  if (r.objective === 'cost') return true
+  return r.priced && (!r.guided || r.knownMinimum <= r.budget)
+}
 function Metrics({ r, s }: { r: Recipe; s: Session }) {
+  if (r.guided === 'roll')
+    return (
+      <Notice>
+        Chance desconhecida. Faltam pesos para comparar o sorteio. Após aplicar a moeda, reimporte o item
+        para reavaliar as metas e o saldo.
+      </Notice>
+    )
+  if (r.guided)
+    return (
+      <Notice>
+        Alternativa guiada com chance desconhecida. O Omen direciona o lado. A distribuição das três
+        ofertas e o custo de confirmação ainda são desconhecidos. Esta alternativa fica fora do ranking.
+      </Notice>
+    )
   const m = r.metrics
   if (!m && r.objective === 'chance' && r.knownMinimum > r.budget)
     return (
@@ -312,6 +391,12 @@ function shoppingUse(row: Row, steps: Step[]) {
   const use = row.conditional ? 'Uso condicional' : 'Para iniciar · ' + row.initial
   return use + (ids.length > 1 ? ' · Etapas ' : ' · Etapa ') + range
 }
+function resourceArt(r: Recipe, row: Row) {
+  const step = r.steps.find(
+    (s) => s.actionId.startsWith('buy-') && s.resources.some((v) => v.id === row.id),
+  )
+  return step ? artId(step.outcomes[0]?.after) : row.id
+}
 function Shopping({ s, update, go, begin, show, run }: ResultProps) {
   const r = s.plan!.recipes[s.index]!
   return (
@@ -345,6 +430,7 @@ function Shopping({ s, update, go, begin, show, run }: ResultProps) {
                   })
                 }
               />
+              <Art id={resourceArt(r, row)} small name={row.name} />
               <span>
                 {row.name}
                 <small>
@@ -361,7 +447,10 @@ function Shopping({ s, update, go, begin, show, run }: ResultProps) {
           </div>
         ))}
         <div className="row">
-          Gasto adicional médio<strong className="ml-auto">{ex(r.metrics?.expectedCost)}</strong>
+          {r.guided ? 'Gasto até a pausa' : 'Gasto adicional médio'}
+          <strong className="ml-auto">
+            {ex(r.guided ? r.attempt?.additional : r.metrics?.expectedCost)}
+          </strong>
         </div>
         <p className="muted">
           A lista serve para conferir as compras. Registre o gasto na etapa em que usar cada material. O
@@ -369,7 +458,7 @@ function Shopping({ s, update, go, begin, show, run }: ResultProps) {
         </p>
         <Missing recipe={r} {...{ s, run, show }} />
         <div className="row wrap-row">
-          <Button onClick={begin} disabled={!r.priced && r.objective === 'chance'}>
+          <Button onClick={begin} disabled={!canBegin(r)}>
             <Play />
             Iniciar tutorial
           </Button>
@@ -381,7 +470,15 @@ function Shopping({ s, update, go, begin, show, run }: ResultProps) {
     </>
   )
 }
-function Current({ item, bases, targets }: { item?: Item | null; bases: Base[]; targets: Target[] }) {
+export function Current({
+  item,
+  bases,
+  targets,
+}: {
+  item?: Item | null
+  bases: Base[]
+  targets: Target[]
+}) {
   if (!item) return <p>Sem item em mãos</p>
   if (item.reshaped)
     return (
@@ -400,7 +497,7 @@ function Current({ item, bases, targets }: { item?: Item | null; bases: Base[]; 
   return (
     <div className="current">
       <div className="row">
-        <Art id={item.classId} small />
+        <Art id={artId(item)} name={bases.find((b) => b.id === item.baseId)?.name} small />
         <b>{bases.find((b) => b.id === item.baseId)?.name ?? item.name ?? className(item.classId)}</b>
       </div>
       <p>
@@ -411,6 +508,9 @@ function Current({ item, bases, targets }: { item?: Item | null; bases: Base[]; 
           item.quality != null && item.quality + '% de qualidade',
           item.qualityType && 'Catalyst ' + item.qualityType,
           item.desecration && valueLabels[item.desecration],
+          !!item.unknownAffixes &&
+            item.desecration !== 'hidden' &&
+            item.unknownAffixes + ' afixo(s) a identificar',
           item.identification === 'inspect'
             ? 'Identificado · conferir afixos'
             : item.identification === 'unidentified' && 'Não identificado',
@@ -424,10 +524,24 @@ function Current({ item, bases, targets }: { item?: Item | null; bases: Base[]; 
           .filter(Boolean)
           .join(' · ')}
       </p>
+      {item.implicits?.map((v, i) => (
+        <p key={'implicit' + i}>Implícito · {v}</p>
+      ))}
+      {item.enchantments?.map((v, i) => (
+        <p key={'enchant' + i}>Encantamento · {v}</p>
+      ))}
+      {item.socketed?.map((v, i) => (
+        <p key={'socket' + i}>Encaixe · {v}</p>
+      ))}
+      {item.unresolved?.map((v, i) => (
+        <p key={'unknown' + i}>Não identificado · {v}</p>
+      ))}
       {item.affixes.map((v, i) => {
         const t = targets.find((t) => t.id === v.id)
         return (
           <p key={i}>
+            <small>{lineLabel(v, t?.mod?.side)}</small>
+            {!!v.values?.length && <small>Valores observados · {v.values.join(' / ')}</small>}
             {v.value != null
               ? (t?.mod?.name ?? v.id).replace('#', String(v.value))
               : v.rolls
@@ -483,8 +597,7 @@ function Observe({
   const [cost, set] = useState(step.cost?.toString() ?? '')
   const [confirmed, confirm] = useState(false)
   const [filter, search] = useState('')
-  const query = fold(filter.trim())
-  const outcomes = step.outcomes.filter((o) => fold(o.label).includes(query))
+  const outcomes = searchRows(step.outcomes, filter, (o) => [o.label])
   const multiple = step.outcomes.length > 1
   return (
     <Instruction
@@ -538,7 +651,14 @@ function Observe({
             >
               {multiple ? <ChevronRight /> : <Check />}
               <span>
-                {o.label} · {percent(o.p)}
+                {o.label} ·{' '}
+                {step.actionId.startsWith('buy-')
+                  ? 'Confirmar posse'
+                  : o.after?.desecration === 'hidden'
+                    ? 'Ir ao Well of Souls'
+                    : step.pause
+                      ? 'Confirmar aplicação'
+                      : percent(o.p)}
                 {o.additional ? ' + ' + ex(o.additional) : ''}
                 {multiple && <small>{nextAction(recipe, step, o, remaining, cost)}</small>}
               </span>
@@ -553,9 +673,9 @@ function Observe({
     />
   )
 }
-function Assistant({ s, go, show, record, targets }: ResultProps) {
-  const r = s.plan!.recipes[s.index]!
-  const step = r.steps.find((t) => t.id === s.step)
+function Assistant({ s, go, show, record, targets, update }: ResultProps) {
+  const r = s.plan!.recipes[s.index]
+  const step = r?.steps.find((t) => t.id === s.step)
   const state = useRef<HTMLHeadingElement>(null)
   return (
     <>
@@ -587,7 +707,9 @@ function Assistant({ s, go, show, record, targets }: ResultProps) {
               <p>Gasto registrado de {ex(total(s))}. Nenhuma compra adicional é necessária.</p>
               <Button onClick={() => go('planner')}>Voltar ao planejador</Button>
             </>
-          ) : step ? (
+          ) : s.current?.desecration === 'hidden' || s.current?.desecration === 'offered' ? (
+            <Well {...{ s, targets, update }} />
+          ) : step && r ? (
             <Observe
               key={s.logs.length + step.id}
               recipe={r}
@@ -597,8 +719,11 @@ function Assistant({ s, go, show, record, targets }: ResultProps) {
           ) : (
             <>
               <Notice>
-                O plano terminou sem outra ação disponível neste estado. Confira o saldo e o item antes
-                de continuar.
+                {r?.guided === 'roll'
+                  ? 'Importe a peça com a nova linha para conferir as metas. O gasto já foi registrado.'
+                  : s.current?.desecration === 'revealed'
+                    ? 'A escolha foi registrada. Algumas metas continuam pendentes. Replaneje com a peça revelada e o saldo atual.'
+                    : 'O plano terminou sem outra ação disponível neste estado. Confira o saldo e o item antes de continuar.'}
               </Notice>
               <Button onClick={() => show('replan')}>Replanejar</Button>
             </>
@@ -609,11 +734,13 @@ function Assistant({ s, go, show, record, targets }: ResultProps) {
             Estado atual
           </h2>
           <Current item={s.current} bases={s.plan!.bases} targets={targets} />
+          {s.logs.length > 0 && <p>Última ação · {s.logs.at(-1)?.observed}</p>}
+          <GoalState s={s} targets={targets} matches={s.matches} />
           <div className="row">
             Já gasto <b className="ml-auto">{ex(total(s))}</b>
           </div>
           <div className="row">
-            {r.objective === 'chance' ? 'Saldo disponível' : 'Referência restante'}
+            {s.form.objective === 'chance' ? 'Saldo disponível' : 'Referência restante'}
             <b className="ml-auto">{ex(s.remaining)}</b>
           </div>
           {!s.completed && (
@@ -640,6 +767,10 @@ export function Results(props: ResultProps) {
   const { s, show, save, begin, update, go, run, targets } = props
   const p = s.plan!
   const r = p.recipes[s.index]
+  const wellPending =
+    !r &&
+    !p.errors.length &&
+    (s.current?.desecration === 'hidden' || s.current?.desecration === 'offered')
   const disabledRolls =
     !r &&
     s.form.naturalRolls === false &&
@@ -648,6 +779,26 @@ export function Results(props: ResultProps) {
     )
   const selectedItem = r?.steps[0]?.outcomes[0]?.after ?? r?.initial
   const selectedBase = p.bases.find((b) => b.id === selectedItem?.baseId)
+  function quote(step: Step) {
+    if (
+      s.step !== undefined ||
+      !step.actionId.startsWith('buy-') ||
+      step.actionId.startsWith('buy-offer-')
+    )
+      return null
+    return (
+      <BaseQuote
+        key={r?.id + ':' + step.id}
+        step={step}
+        onQuote={(id, price, count) => {
+          const prices = { ...s.manual }
+          if (price === undefined) delete prices[id]
+          else prices[id] = price
+          run({ prices, owned: { ...s.owned, [id]: count ? Math.max(count, s.owned[id] ?? 0) : 0 } })
+        }}
+      />
+    )
+  }
   const incomplete = p.audit.filter((a) => a.status === 'missing-data' || a.status === 'limit')
   return (
     <>
@@ -676,7 +827,21 @@ export function Results(props: ResultProps) {
       <div className="layout">
         <div className="flow">
           {!!p.errors.length && <Notice danger>{p.errors.join(' ')}</Notice>}
-          {!r && (
+          {wellPending && (
+            <div className="panel padded flow">
+              <h2>Decisão pendente no Well of Souls</h2>
+              <p>A linha já ocupa uma vaga. Confira as opções antes de prosseguir.</p>
+              <Button
+                onClick={() => {
+                  update({ ...s, step: null })
+                  go('assistant')
+                }}
+              >
+                Continuar no Well of Souls
+              </Button>
+            </div>
+          )}
+          {!r && !wellPending && (
             <div className="panel padded flow">
               <h2>Nenhuma estratégia calculada</h2>
               {p.warnings.map((w, i) => (
@@ -734,7 +899,11 @@ export function Results(props: ResultProps) {
                       className={'option strategy ' + (s.index === i ? 'selected' : '')}
                     >
                       <span>
-                        {titleFor(v)}
+                        {v.guided === 'roll'
+                          ? 'Rolagem natural · Chance desconhecida'
+                          : v.guided
+                            ? 'Well of Souls · Chance desconhecida'
+                            : titleFor(v)}
                         <small>
                           {[
                             ...new Set(
@@ -746,15 +915,20 @@ export function Results(props: ResultProps) {
                         </small>
                         <small>
                           {v.shopping.length} insumos ·{' '}
-                          {v.steps.some((s) => s.roll?.recovery)
-                            ? 'com recuperação'
-                            : v.steps.some((s) => s.outcomes.length > 1)
-                              ? 'com risco de reinício'
-                              : 'sem bifurcações'}
+                          {v.guided
+                            ? 'pausa para observação'
+                            : v.steps.some((s) => s.roll?.recovery)
+                              ? 'com recuperação'
+                              : v.steps.some((s) => s.outcomes.length > 1)
+                                ? 'com risco de reinício'
+                                : 'sem bifurcações'}
                         </small>
                       </span>
                       <b className="ml-auto">
-                        {ex(v.metrics?.expectedCost)}
+                        {v.guided
+                          ? ex(v.attempt?.additional) +
+                            (v.guided === 'roll' ? ' até conferir' : ' até revelar')
+                          : ex(v.metrics?.expectedCost)}
                         {v.metrics && (
                           <small>
                             {percent(v.metrics.probability)} com {ex(v.metrics.effectiveBudget)}
@@ -775,7 +949,16 @@ export function Results(props: ResultProps) {
                 </p>
               )}
               <div className="panel padded flow">
-                <h2>{r.priced ? 'Custos e probabilidade' : 'Completar cotações'}</h2>
+                <h2>
+                  {r.guided === 'roll'
+                    ? 'Rolagem natural'
+                    : r.guided
+                      ? 'Well of Souls'
+                      : r.priced
+                        ? 'Custos e probabilidade'
+                        : 'Completar cotações'}
+                </h2>
+                <AttemptSummary r={r} />
                 <Attempt recipe={r} />
                 <Metrics r={r} s={s} />
                 <Missing recipe={r} {...{ s, run, show }} />
@@ -786,7 +969,7 @@ export function Results(props: ResultProps) {
         <aside className="flow">
           <div className="panel padded flow">
             <div className="row">
-              <Art small id={s.form.classId} />
+              <Art small id={artId(selectedItem)} name={selectedBase?.name} />
               <h2>{selectedBase?.name ?? s.title}</h2>
             </div>
             {s.form.goals.map((g, i) => {
@@ -818,7 +1001,7 @@ export function Results(props: ResultProps) {
                   <ShoppingBag />
                   Lista de compras · {r.shopping.length}
                 </Button>
-                <Button onClick={begin} disabled={!r.priced && r.objective === 'chance'}>
+                <Button onClick={begin} disabled={!canBegin(r)}>
                   <Play />
                   {s.completed
                     ? 'Ver conclusão'
@@ -845,9 +1028,13 @@ export function Results(props: ResultProps) {
           {r && r.steps.length > 0 && (
             <>
               <Notice>
-                {r.priced
-                  ? 'Comparação limitada às ações validadas com preço ou estoque.'
-                  : 'Faltam preços para comparar custos e orçamento.'}{' '}
+                {r.guided === 'roll'
+                  ? 'Chance desconhecida. Confira a peça após a aplicação.'
+                  : r.guided
+                    ? 'Chance desconhecida. A decisão depende das ofertas reais.'
+                    : r.priced
+                      ? 'Comparação limitada às ações validadas com preço ou estoque.'
+                      : 'Faltam preços para comparar custos e orçamento.'}{' '}
                 {p.warnings
                   .filter((w) => /peso|estima|limita/i.test(w))
                   .slice(0, 3)
@@ -876,10 +1063,10 @@ export function Results(props: ResultProps) {
                     <summary>
                       Etapa {step.id} · {step.name} · {ex(step.cost)}
                     </summary>
-                    <Instruction step={step} />
+                    <Instruction step={step} quote={quote(step)} />
                   </details>
                 ) : (
-                  <Instruction key={step.id} step={step} />
+                  <Instruction key={step.id} step={step} quote={quote(step)} />
                 ),
               )}
             </div>
@@ -954,7 +1141,7 @@ export function HistoryView({ open, go }: { open: (s: Session) => void; go: (v: 
         {visible.map((s) => (
           <div key={s.id} className="row">
             <button className="option flex-1" onClick={() => open(s)}>
-              <Art id={s.form.classId} small />
+              <Art id={s.current ? artId(s.current) : (s.form.baseId ?? '')} small name={s.title} />
               <span>
                 {s.title}
                 <small>

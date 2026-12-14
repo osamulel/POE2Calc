@@ -52,7 +52,14 @@ export type Tier = {
 }
 /** Intervalos ainda indistinguíveis depois de observar o resultado da etapa. */
 export type RollRange = { tierId: string; min: number | null; max: number | null }
+export function essenceTiers(catalog: Catalog, classId: string) {
+  return new Set(catalog.essences?.map((e) => e.mods[classId]).filter(Boolean))
+}
+export type Origin = 'natural' | 'essence' | 'desecration' | 'unknown'
 export type Affix = {
+  origin?: Origin
+  rawText?: string
+  values?: number[]
   id: string
   tierId?: string
   tier?: number
@@ -78,11 +85,17 @@ export type Item = {
   mirrored?: boolean
   allocation?: string
   unknownAffixes?: number
+  rawText?: string
+  unresolved?: string[]
+  displayedProperties?: string[]
+  enchantments?: string[]
   implicits?: string[]
   socketed?: string[]
   twiceCorrupted?: boolean
   fractured?: boolean
   desecration?: 'none' | 'hidden' | 'offered' | 'revealed'
+  desecrationSide?: 'prefix' | 'suffix'
+  desecrationMinLevel?: number
   wellOptions?: Affix[]
   wellFee?: number
   sanctified?: boolean
@@ -92,6 +105,8 @@ export type Item = {
   name?: string
 }
 export type Goal = {
+  origin?: Origin
+  fractured?: boolean
   id: string
   mode: 'required' | 'optional' | 'forbidden'
   min?: number
@@ -102,6 +117,7 @@ export type Goal = {
   group?: string
 }
 export type PlanRequest = {
+  maxStates?: number
   classId: string
   baseId?: string
   baseLevel?: number
@@ -143,6 +159,7 @@ export const numericProperties = new Set([
 export const categoricalProperties = new Set([
   'allocation',
   'identity',
+  'enchantment',
   'implicit',
   'socketed',
   'rarity',
@@ -158,6 +175,11 @@ export const categoricalProperties = new Set([
   'reshaped',
 ])
 export function validGoalFields(g: Goal) {
+  if (
+    (g.origin != null || g.fractured != null) &&
+    (numericProperties.has(g.id) || categoricalProperties.has(g.id))
+  )
+    return false
   if (numericProperties.has(g.id))
     return (
       g.tier == null &&

@@ -50,13 +50,13 @@
       "unknown": 666,
       "conditional": 189,
       "excluded": 10,
-      "verified": 148
+      "verified": 149
     },
     "Bow": {
       "unknown": 657,
       "conditional": 198,
       "excluded": 10,
-      "verified": 152
+      "verified": 153
     },
     "Breachstone": {
       "unknown": 855,
@@ -208,7 +208,7 @@
       "unknown": 717,
       "conditional": 138,
       "excluded": 10,
-      "verified": 92
+      "verified": 93
     },
     "SoulCore": {
       "unknown": 824,
@@ -490,7 +490,7 @@
     "omens": {
       "unknown": 1130,
       "conditional": 606,
-      "verified": 149,
+      "verified": 152,
       "excluded": 280
     },
     "sagas": {
@@ -500,17 +500,17 @@
     }
   },
   "pairsByStage": {
-    "engine": 3584,
-    "planner": 3584,
-    "tutorial": 3584,
-    "verified": 3549
+    "engine": 3587,
+    "planner": 3587,
+    "tutorial": 3587,
+    "verified": 3552
   },
   "families": 41,
   "actionsByStage": {
-    "engine": 488,
-    "planner": 488,
-    "tutorial": 488,
-    "verified": 486
+    "engine": 490,
+    "planner": 490,
+    "tutorial": 490,
+    "verified": 488
   },
   "availability": {
     "unknown": 245,
@@ -731,8 +731,6 @@
     "use.Currency/EndgameDistilledEmotionTimeLost3",
     "use.Currency/Expedition/ExpeditionPinnacleKeyShard",
     "use.Currency/OmenGambleNoGoldCost",
-    "use.Currency/OmenOnAbyssAddPrefixes",
-    "use.Currency/OmenOnAbyssAddSuffixes",
     "use.Currency/OmenOnAbyssGuarenteeLichTypeMod1",
     "use.Currency/OmenOnAbyssGuarenteeLichTypeMod2",
     "use.Currency/OmenOnAbyssGuarenteeLichTypeMod3",

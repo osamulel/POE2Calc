@@ -27,7 +27,10 @@ import {
 import { useTranslations } from 'next-intl'
 import { className, describe, fold, modeLabels } from '@/lib/data'
 import type { Base, Form, ItemClass, Target, View, Coverage } from '@/lib/types'
+import { Art } from './item-art'
 import { Button } from './ui/button'
+
+export { Art }
 
 export function Modal({
   title,
@@ -134,43 +137,6 @@ export function Notice({ children, danger = false }: { children: ReactNode; dang
       {danger ? <AlertTriangle /> : <Info />}
       <div>{children}</div>
     </div>
-  )
-}
-export function Art({ id, small = false }: { id: string; small?: boolean }) {
-  const atlas: Record<string, number> = {
-    Amulet: 0,
-    'Active Skill Gem': 1,
-    'Meta Skill Gem': 1,
-    'Support Skill Gem': 1,
-    Ring: 2,
-    Helmet: 3,
-    'Body Armour': 4,
-    Gloves: 5,
-    Sceptre: 6,
-    Staff: 6,
-    Wand: 6,
-    LifeFlask: 7,
-    ManaFlask: 7,
-    UtilityFlask: 7,
-    Belt: 8,
-  }
-  const p = atlas[id]
-  return (
-    <span
-      className={
-        (small ? 'thumb' : 'art') +
-        (id === 'Boots' ? ' boots' : p != null ? ' sprite' : ' placeholder-art')
-      }
-      aria-hidden="true"
-    >
-      {id === 'Boots' ? (
-        <span />
-      ) : p != null ? (
-        <span style={{ backgroundPosition: (p % 3) * 50 + '% ' + Math.floor(p / 3) * 50 + '%' }} />
-      ) : (
-        <Gem />
-      )}
-    </span>
   )
 }
 export function GoalIcon({ target }: { target?: Target }) {
@@ -383,7 +349,7 @@ export function SelectItem({
               onClick={() => choose(row.id)}
               className={'option ' + (active ? 'selected' : '')}
             >
-              <Art id={category ? row.id : form.classId} small />
+              <Art id={category ? '' : row.id} name={!category && row.id ? row.name : undefined} small />
               <span>
                 {category ? className(row.id) : row.name}
                 <small>{desc}</small>
@@ -398,7 +364,7 @@ export function SelectItem({
   )
 }
 export function Preview({
-  base,
+  base: candidate,
   form,
   targets,
   loading,
@@ -409,6 +375,7 @@ export function Preview({
   loading: boolean
 }) {
   const t = useTranslations('create')
+  const base = candidate?.id === form.baseId ? candidate : undefined
   const attrs = base?.requirements
   const selected = !!form.baseId
   return (
@@ -422,7 +389,7 @@ export function Preview({
         {t('preview')}
         <span />
       </div>
-      <Art id={form.classId} />
+      <Art id={form.baseId ?? ''} name={base?.name} />
       <h2>{!selected ? 'Base a definir' : (base?.name ?? 'Carregando…')}</h2>
       <div className="subline">
         {className(form.classId)}

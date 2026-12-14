@@ -1,7 +1,8 @@
+import { searchRows, targetFields } from '@/lib/modifiers'
 import { useState } from 'react'
 import type { Step } from '@core/recipe-generator'
 import type { Form, Target, Recipe } from '@/lib/types'
-import { ex, fmt, fold, percent } from '@/lib/data'
+import { ex, fmt, percent } from '@/lib/data'
 import { Notice } from './common'
 
 export function WeightControls({
@@ -21,7 +22,9 @@ export function WeightControls({
     )
   )
     return null
-  const options = targets.flatMap(({ mod }) => (mod?.source === 'natural' ? mod.tiers : []))
+  const options = targets.flatMap((target) =>
+    target.mod?.source === 'natural' ? target.mod.tiers.map((t) => ({ ...t, target })) : [],
+  )
   const known = options.filter((t) => t.estimatedWeight != null)
   const overrides = form.weightOverrides ?? {}
   const n = Object.keys(overrides).length
@@ -41,8 +44,8 @@ export function WeightControls({
           Incluir chances estimadas de adicionar um afixo
         </label>
         <p className="muted">
-          O cálculo usa os pesos da comunidade para cada base. Um sorteio só entra na busca se todos os
-          tiers que podem sair tiverem peso.
+          O cálculo usa os pesos da comunidade para cada base. Só comparamos chances quando todos os
+          tiers elegíveis têm peso. Se faltar algum, a alternativa guiada pausa para conferir o item.
         </p>
         <label className="inline-field">
           <span>
@@ -58,6 +61,22 @@ export function WeightControls({
             value={form.baseLevel ?? ''}
             onChange={(e) =>
               set({ ...form, baseLevel: e.target.value === '' ? undefined : +e.target.value })
+            }
+          />
+        </label>
+        <label className="inline-field">
+          <span>
+            Limite de estados<small>De 2 a 440. Um limite baixo pode omitir estratégias.</small>
+          </span>
+          <input
+            type="number"
+            min={2}
+            max={440}
+            step={1}
+            placeholder="440"
+            value={form.maxStates ?? ''}
+            onChange={(e) =>
+              set({ ...form, maxStates: e.target.value === '' ? undefined : +e.target.value })
             }
           />
         </label>
@@ -116,42 +135,40 @@ export function WeightControls({
                   <p>Todos os tiers naturais desta base têm estimativa.</p>
                 )}
                 <div className="weight-list">
-                  {options
-                    .filter(
-                      (t) =>
-                        (all || t.estimatedWeight == null || overrides[t.id] != null) &&
-                        fold(t.id + ' ' + t.text).includes(fold(search)),
-                    )
-                    .map((t) => (
-                      <label key={t.id} className="inline-field">
-                        <span>
-                          {t.text ?? t.id}
-                          <small>
-                            {t.tier ? 'T' + t.tier + ' · ' : ''}iLvl {t.level} ·{' '}
-                            {t.estimatedWeight == null
-                              ? 'sem peso'
-                              : 'estimativa ' + fmt(t.estimatedWeight)}
-                          </small>
-                        </span>
-                        <input
-                          type="number"
-                          step="any"
-                          min={0.000001}
-                          max={1e9}
-                          placeholder="Peso"
-                          value={overrides[t.id] ?? ''}
-                          onChange={(e) => {
-                            const next = { ...overrides }
-                            if (e.target.value === '') delete next[t.id]
-                            else next[t.id] = +e.target.value
-                            set({
-                              ...form,
-                              weightOverrides: Object.keys(next).length ? next : undefined,
-                            })
-                          }}
-                        />
-                      </label>
-                    ))}
+                  {searchRows(
+                    options.filter((t) => all || t.estimatedWeight == null || overrides[t.id] != null),
+                    search,
+                    (t) => [t.id, t.text, ...targetFields(t.target)],
+                  ).map((t) => (
+                    <label key={t.id} className="inline-field">
+                      <span>
+                        {t.text ?? t.id}
+                        <small>
+                          {t.tier ? 'T' + t.tier + ' · ' : ''}iLvl {t.level} ·{' '}
+                          {t.estimatedWeight == null
+                            ? 'sem peso'
+                            : 'estimativa ' + fmt(t.estimatedWeight)}
+                        </small>
+                      </span>
+                      <input
+                        type="number"
+                        step="any"
+                        min={0.000001}
+                        max={1e9}
+                        placeholder="Peso"
+                        value={overrides[t.id] ?? ''}
+                        onChange={(e) => {
+                          const next = { ...overrides }
+                          if (e.target.value === '') delete next[t.id]
+                          else next[t.id] = +e.target.value
+                          set({
+                            ...form,
+                            weightOverrides: Object.keys(next).length ? next : undefined,
+                          })
+                        }}
+                      />
+                    </label>
+                  ))}
                 </div>
               </div>
             </details>
@@ -256,6 +273,31 @@ export function RollDetails({ step }: { step: Step }) {
           Peso favorável de {fmt(roll.acceptedWeight)} em {fmt(roll.totalWeight)}. A chance vale para
           adicionar uma das linhas acima nesta etapa.
         </p>
+        {!!roll.competitors?.length && (
+          <details>
+            <summary>Todos os tiers concorrentes ({roll.competitors.length})</summary>
+            {roll.threshold > 0 && (
+              <p>
+                Nível mínimo de modificador {roll.threshold}. Se a família não atingir esse nível,
+                permanece o melhor tier permitido pelo iLvl da peça.
+              </p>
+            )}
+            <p>O peso é multiplicado pela fração dos valores que atendem à meta.</p>
+            {roll.competitors.map((t) => (
+              <div className="tier" key={t.tierId}>
+                <span>
+                  {t.modifier}
+                  <small>
+                    {t.tierId} · iLvl mínimo {t.level}
+                  </small>
+                </span>
+                <span>
+                  Peso {fmt(t.weight)} · {percent(t.fraction)} aceitos
+                </span>
+              </div>
+            ))}
+          </details>
+        )}
         {step.rollOptions && step.rollOptions.length > 1 && (
           <div>
             <b>Alternativas para o mesmo item</b>

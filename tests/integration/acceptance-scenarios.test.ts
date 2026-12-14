@@ -209,7 +209,10 @@ describe('§4 e §21.4. Resistência, velocidade, aquisição e prioridade das a
       if (objective === 'cost') {
         const cheap = priced({ ...q, objective, prices: { ...q.prices, 'blazing-flux': 1 } })
         expect(cheap.metrics?.expectedCost).toBe(5)
-        expect(cheap.shopping.map((s) => s.id)).toEqual(['offer-0-ornate-greaves', 'blazing-flux'])
+        expect(cheap.shopping.map((s) => s.id)).toEqual([
+          expect.stringMatching(/^offer-ornate-greaves-[a-f0-9]{64}$/),
+          'blazing-flux',
+        ])
         expect(cheap.steps[1].instructions.join(' ')).toMatch(
           /Cold Resistance.*Blazing Flux.*Fire Resistance/,
         )
@@ -455,7 +458,7 @@ describe('§4. Cetro de lacaios, Spirit e dano de aliados na presença', () => {
     expect(r.metrics?.probability).toBeCloseTo(1 / 70, 12)
     expect(r.metrics?.expectedCost).toBeCloseTo(6, 12)
     expect(r.shopping.map((row) => row.id)).toEqual([
-      'offer-1-stoic-sceptre',
+      expect.stringMatching(/^offer-stoic-sceptre-[a-f0-9]{64}$/),
       'omen-of-sinistral-exaltation',
       'exalted-orb',
     ])

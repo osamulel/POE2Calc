@@ -17,3 +17,7 @@
 - ADR 12. Tratar a peça que falhou como reservada, sem valor de revenda, salvo destruição expressa. A recuperação opcional após Regal observa o grupo sorteado e compara novas adições com a reposição. A chance da primeira peça encerra no primeiro abandono ou sucesso.
 - ADR 13. Separar preço, estoque e filtros de compra por iLvl em alvos naturais. As ofertas observadas mantêm os atributos declarados. O avanço HTTP em modo de chance exige saldo atual inclusive em uma recompra.
 - ADR 14. Registrar cenários estimados separadamente dos efeitos verificados. O relatório de aceite distingue uma tentativa em uma base, uma receita que cobre um par de ação e classe e a cobertura integral de todas as variantes.
+
+- ADR 15. Separar caminhos até uma observação do grafo numérico. A reserva de vaga e o custo da aplicação são conhecidos. A geração de ofertas do Well e os sorteios sem pesos completos não recebem chances artificiais. A confirmação usa o servidor e o estado recebido do jogador.
+- ADR 16. Preservar origem confirmada, categoria, lado, valores e fratura como dimensões independentes. Uma linha antiga sem origem é desconhecida. Diferenciar estoque de preço e vincular uma oferta específica à peça e ao mercado. Exigir nova conferência para chaves por posição.
+- ADR 17. Relacionar arte por ID e variante, com manifesto e hash de arquivo autorizado. Usar identificação neutra até obter a imagem correta com permissão verificável.

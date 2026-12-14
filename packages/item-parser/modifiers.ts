@@ -1,4 +1,4 @@
-import type { Affix, Modifier, Tier } from '../domain/index.js'
+import type { Affix, Modifier, Tier, Origin } from '../domain/index.js'
 import { headerLabels, label, phrase } from './language.js'
 
 type Span = { low: number; high: number }
@@ -36,7 +36,31 @@ function pattern(text: string): Pattern {
 
 const fractureMark = /\((?:fractured|fraturad[oa])\)/g
 const implicitMark = /\((?:implicit[oa]?)\)/g
-const marked = /\((?:desecrated|profanad[oa])\)/g
+const marked = /\((?:desecrated|profanad[oa]|essence|essencia|natural)\)/g
+function evidence(lines: string[], info = ''): Origin | null {
+  const markers = [info, ...lines.flatMap((l) => label(l).match(marked) ?? [])].join(' ')
+  const found: Origin[] = []
+  if (/\b(?:desecrated|desecration|profanad[oa]|profanacao)\b/.test(markers)) found.push('desecration')
+  if (/\b(?:essence|essencia)\b/.test(markers)) found.push('essence')
+  if (/\bnatural\b/.test(markers)) found.push('natural')
+  return found.length > 1 ? null : (found[0] ?? 'unknown')
+}
+function compatible(p: Candidate, origin: Origin | null, essences: Set<string>) {
+  return (
+    origin !== null &&
+    (origin === 'unknown' ||
+      (origin === 'essence' && essences.has(p.tier.id)) ||
+      p.mod.source === (origin === 'desecration' ? 'natural' : origin))
+  )
+}
+export function validValues(tier: Tier, values: number[]) {
+  if (!tier.text) return false
+  const ranges = pattern(tier.text).numbers
+  return (
+    ranges.length === values.length &&
+    ranges.every(({ low, high }, i) => values[i] >= low && values[i] <= high)
+  )
+}
 function observe(text: string, implicitOnly = false): Observed {
   const numbers: Observed['numbers'] = []
   const clean = words(text)
@@ -95,9 +119,25 @@ function accepts(observed: Observed, candidate: Candidate, line: number) {
   return Math.abs(index - Math.round(index)) < 1e-8
 }
 
-function asAffix(candidate: Candidate, first: Observed, fractured: boolean): Affix {
+function asAffix(
+  candidate: Candidate,
+  observations: Observed[],
+  fractured: boolean,
+  origin: Origin,
+  rawText: string,
+): Affix {
   const { mod, tier } = candidate
-  const result: Affix = { id: mod.id, tierId: tier.id, tier: tier.tier ?? undefined, fractured }
+  const [first] = observations
+  const values = observations.flatMap((o) => o.numbers.map((n) => n.value))
+  const result: Affix = {
+    origin,
+    rawText,
+    ...(values.length > 1 ? { values } : {}),
+    id: mod.id,
+    tierId: tier.id,
+    tier: tier.tier ?? undefined,
+    fractured,
+  }
   // O modelo compartilhado só representa um valor escalar. Um intervalo de
   // dano ou um híbrido retém seu tier sem promover o primeiro número a valor.
   if (tier.min != null && tier.max != null && first.numbers.length === 1)
@@ -105,7 +145,7 @@ function asAffix(candidate: Candidate, first: Observed, fractured: boolean): Aff
   return result
 }
 
-export function matcher(pool: Modifier[], ilvl?: number) {
+export function matcher(pool: Modifier[], ilvl?: number, essences = new Set<string>()) {
   const patterns: Candidate[] = []
   for (const mod of pool) {
     for (const tier of mod.tiers) {
@@ -136,8 +176,20 @@ export function matcher(pool: Modifier[], ilvl?: number) {
         /\b(?:enchant\w*|encantamento|crafted|fabricad[oa]|corrupted|corrompid[oa]|unique|unic[oa])\b/.test(
           info,
         )
+      const origin = evidence(lines, info)
+      const id = /\b(?:id|tierid)\s*:\s*([^\s,;}]+)/.exec(info)?.[1]
       const options = patterns.filter((p) => {
-        if (special || (!prefix && !suffix && !tier) || p.lines.length !== lines.length) return false
+        if (
+          !compatible(p, origin, essences) ||
+          (id && label(p.tier.id) !== id && label(p.mod.id) !== id)
+        )
+          return false
+        if (
+          special ||
+          (!prefix && !suffix && !tier && !id && origin === 'unknown') ||
+          p.lines.length !== lines.length
+        )
+          return false
         if ((prefix && p.mod.side !== 'prefix') || (suffix && p.mod.side !== 'suffix')) return false
         if (tier && p.tier.tier !== Number(tier[1] ?? tier[2])) return false
         if (
@@ -148,12 +200,11 @@ export function matcher(pool: Modifier[], ilvl?: number) {
           label(p.tier.affix) !== name
         )
           return false
-        if (/\b(?:essence|essencia)\b/.test(info) && p.mod.source !== 'essence') return false
         return observations.every((o, i) => accepts(o, p, i))
       })
       if (options.length !== 1) return { affixes, unresolved: [header, ...lines], unknown }
       const fractured = /\b(?:fractured|fraturad[oa])\b/.test(info) || lines.some(isFractured)
-      affixes.push(asAffix(options[0], observations[0], fractured))
+      affixes.push(asAffix(options[0], observations, fractured, origin!, [header, ...lines].join('\n')))
     } else {
       // Sem cabeçalhos, duas linhas podem representar um só afixo híbrido.
       // A ordem visual das estatísticas pode ser diferente da ordem no catálogo.
@@ -166,9 +217,12 @@ export function matcher(pool: Modifier[], ilvl?: number) {
           for (const i of matches.flat()) ambiguous.add(i)
       }
       for (const [i, observed] of observations.entries()) {
-        const options = patterns.filter((p) => p.lines.length === 1 && accepts(observed, p, 0))
+        const origin = evidence([lines[i]])
+        const options = patterns.filter(
+          (p) => compatible(p, origin, essences) && p.lines.length === 1 && accepts(observed, p, 0),
+        )
         if (ambiguous.has(i) || options.length !== 1) unresolved.push(lines[i])
-        else affixes.push(asAffix(options[0], observed, isFractured(lines[i])))
+        else affixes.push(asAffix(options[0], [observed], isFractured(lines[i]), origin!, lines[i]))
       }
     }
     return { affixes, unresolved, unknown: 0 }

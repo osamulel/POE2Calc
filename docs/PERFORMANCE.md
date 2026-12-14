@@ -89,3 +89,17 @@ A contagem mede entradas na normalização de pesos, ensaios na simulação e av
 - A cadeia determinística mantém as duas últimas ações em 500 estados e saldo de 1.500 ex.
 
 Os limites de cálculo estão em [OPTIMIZATION.md](OPTIMIZATION.md). Para investigar uso de CPU, rode `node --cpu-prof --cpu-prof-dir=/tmp --import tsx scripts/benchmarks/optimizer.ts`. Antes de decidir sobre Rust ou WebAssembly, compare o tempo de construção do grafo, solução, transferência e serialização em condições de carga controlada.
+
+## Comparação da integração de craft em 14/12/2026
+
+Duas execuções de `pnpm benchmark` no mesmo ambiente Linux de quatro CPUs, com Node 24.22.3, usando o código de `8cc61b6` e a integração de craft. A carga concorrente variou. Os valores não demonstram ganho ou perda de velocidade em produção. O [teste independente](agents/CRAFT_REVIEW.md) alterna as duas versões para a regressão específica de três condições.
+
+| Caso | n | P50 anterior → atual em ms | P95 anterior → atual em ms | JSON anterior → atual em bytes |
+|---|---:|---:|---:|---:|
+| Prévia dos cetros com duas metas | 20 | 102,224 → 71,940 | 141,728 → 106,290 | 60.444 → 78.944 |
+| Cetro iLvl 55 com recuperação e saldo | 20 | 103,299 → 67,472 | 163,912 → 97,651 | 420.338 → 563.455 |
+| Ice Nova | 20 | 2,285 → 1,652 | 2,948 → 5,835 | 4.207 → 4.301 |
+| Botas com seis afixos por quantidade | 20 | 4,135 → 3,484 | 6,922 → 9,011 | 18.921 → 19.585 |
+| Botas com seis metas de afixo | 5 | 3.079,827 → 1.833,289 | 3.272,929 → 2.534,764 | 1.522.896 → 3.234.338 |
+
+O último caso manteve 74 estados no grafo reduzido, 1.219.552 avaliações, três estratégias e a indicação de busca parcial. A resposta aumentou para 3,23 MB sem compressão. Entre os campos adicionais estão os concorrentes de Exalted, os estados das condições e as origens. O pico do processo de benchmark passou de 666,3 para 753,4 MiB. A thread fria das botas passou de 3.154,876 para 3.357,340 ms. O armazenamento de receitas extensas e o tráfego para celular merecem medição antes de uma implantação pública.

@@ -11,7 +11,13 @@ const key = z
 const count = z.number().int().nonnegative().max(1e7)
 const price = z.number().nonnegative().max(1e9)
 const level = z.number().int().min(1).max(100)
+const origin = z.enum(['natural', 'essence', 'desecration', 'unknown']).optional()
+const rawText = z.string().max(65536).optional()
+const lines = z.array(z.string().min(1).max(1024)).max(400).optional()
 const affix = z.strictObject({
+  origin,
+  rawText,
+  values: z.array(z.number()).min(1).max(128).optional(),
   id: key,
   tier: level.optional(),
   tierId: key.optional(),
@@ -46,6 +52,12 @@ export const itemSchema = z.strictObject({
   twiceCorrupted: z.boolean().optional(),
   fractured: z.boolean().optional(),
   desecration: z.enum(['none', 'hidden', 'offered', 'revealed']).optional(),
+  rawText,
+  unresolved: lines,
+  displayedProperties: lines,
+  enchantments: lines,
+  desecrationSide: z.enum(['prefix', 'suffix']).optional(),
+  desecrationMinLevel: count.max(100).optional(),
   wellOptions: z.array(affix).length(3).optional(),
   wellFee: price.optional(),
   sanctified: z.boolean().optional(),
@@ -61,6 +73,8 @@ export const itemSchema = z.strictObject({
 const goal = z
   .strictObject({
     id: key,
+    origin,
+    fractured: z.boolean().optional(),
     mode: z.enum(['required', 'optional', 'forbidden']),
     min: z.number().optional(),
     max: z.number().optional(),
@@ -79,6 +93,7 @@ export const planSchema = z
   .strictObject({
     classId: key,
     baseId: key.optional(),
+    maxStates: count.min(2).max(440).optional(),
     baseLevel: level.optional(),
     naturalRolls: z.boolean().optional(),
     recoverRegal: z.boolean().optional(),

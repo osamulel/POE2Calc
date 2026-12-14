@@ -1,0 +1,90 @@
+[
+  {
+    "actionId": "use.Currency/AbyssalBenchTicketWeaponLow",
+    "classId": "Sceptre",
+    "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+    "patch": "1.0.0 Hotfix 9",
+    "engine": true,
+    "planner": true,
+    "tutorial": true,
+    "verified": true,
+    "test": "tests/integration/craft-matrix.test.ts"
+  },
+  {
+    "actionId": "use.Currency/AbyssalBenchTicketWeapon",
+    "classId": "Sceptre",
+    "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+    "patch": "1.0.0 Hotfix 9",
+    "engine": true,
+    "planner": true,
+    "tutorial": true,
+    "verified": true,
+    "test": "tests/integration/craft-matrix.test.ts"
+  },
+  {
+    "actionId": "use.Currency/AbyssalBenchTicketWeaponHigh",
+    "classId": "Sceptre",
+    "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+    "patch": "1.0.0 Hotfix 9",
+    "engine": true,
+    "planner": true,
+    "tutorial": true,
+    "verified": true,
+    "test": "tests/integration/craft-matrix.test.ts"
+  },
+  {
+    "actionId": "use.Currency/OmenOnAbyssAddPrefixes",
+    "classId": "Sceptre",
+    "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+    "patch": "1.0.0 Hotfix 9",
+    "engine": true,
+    "planner": true,
+    "tutorial": true,
+    "verified": true,
+    "test": "tests/integration/craft-matrix.test.ts"
+  },
+  {
+    "actionId": "use.Currency/AbyssalBenchTicketWeapon",
+    "classId": "Bow",
+    "baseId": "Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow1",
+    "patch": "1.0.0 Hotfix 9",
+    "engine": true,
+    "planner": true,
+    "tutorial": true,
+    "verified": true,
+    "test": "tests/integration/craft-matrix.test.ts"
+  },
+  {
+    "actionId": "use.Currency/OmenOnAbyssAddSuffixes",
+    "classId": "Bow",
+    "baseId": "Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow1",
+    "patch": "1.0.0 Hotfix 9",
+    "engine": true,
+    "planner": true,
+    "tutorial": true,
+    "verified": true,
+    "test": "tests/integration/craft-matrix.test.ts"
+  },
+  {
+    "actionId": "use.Currency/AbyssalBenchTicketArmour",
+    "classId": "Boots",
+    "baseId": "Metadata/Items/Armours/Boots/FourBootsStr1",
+    "patch": "1.0.0 Hotfix 9",
+    "engine": true,
+    "planner": true,
+    "tutorial": true,
+    "verified": true,
+    "test": "tests/integration/craft-matrix.test.ts"
+  },
+  {
+    "actionId": "use.Currency/OmenOnAbyssAddSuffixes",
+    "classId": "Boots",
+    "baseId": "Metadata/Items/Armours/Boots/FourBootsStr1",
+    "patch": "1.0.0 Hotfix 9",
+    "engine": true,
+    "planner": true,
+    "tutorial": true,
+    "verified": true,
+    "test": "tests/integration/craft-matrix.test.ts"
+  }
+]

@@ -1,3 +1,4 @@
+import { searchTargets, targetLabel, origins } from '@/lib/modifiers'
 import { useState } from 'react'
 import {
   ChevronDown,
@@ -21,7 +22,7 @@ import { useTranslations } from 'next-intl'
 import { Button } from './ui/button'
 import { WeightControls } from './natural'
 import { Pick, Art, CategoryIcon, Heading, Preview, GoalIcon, SearchBox, Empty, Notice } from './common'
-import { className, describe, fold, modeLabels, valueLabels, type useCatalog } from '@/lib/data'
+import { className, describe, modeLabels, valueLabels, type useCatalog } from '@/lib/data'
 import type { Form, Sheet, Target, Goal } from '@/lib/types'
 
 export function updateGoals(form: Form, goals: Goal[]): Form {
@@ -114,7 +115,7 @@ export function Configure({
               />
               <Pick
                 title="Base"
-                icon={<Art id={form.classId} small />}
+                icon={<Art id={form.baseId ?? ''} name={base?.name} small />}
                 value={!form.baseId ? 'Comparar bases' : (base?.name ?? 'Carregando…')}
                 onClick={() => show('base')}
               />
@@ -330,15 +331,7 @@ export function GoalDialog({
           <GoalIcon target={target} />
           <div>
             {target.name}
-            <small>
-              {mod
-                ? mod.name +
-                  ' · ' +
-                  (mod.side === 'prefix' ? 'Prefixo' : mod.side === 'suffix' ? 'Sufixo' : 'Especial') +
-                  ' · ' +
-                  (mod.source === 'natural' ? 'Natural' : 'Essence')
-                : 'Propriedade da classe'}
-            </small>
+            <small>{mod ? mod.name + ' · ' + targetLabel(target) : 'Propriedade da classe'}</small>
           </div>
         </div>
         <div className="tabs">
@@ -348,6 +341,54 @@ export function GoalDialog({
             </button>
           ))}
         </div>
+        {mod && (
+          <>
+            <p className="muted">
+              Uma única linha explícita deve cumprir a meta. Implícitos, encantamentos e encaixes não se
+              somam a ela.
+            </p>
+            <div className="fields">
+              <label className="field">
+                Origem exigida
+                <select
+                  value={goal.origin ?? ''}
+                  onChange={(e) =>
+                    set({ ...goal, origin: (e.target.value || undefined) as Goal['origin'] })
+                  }
+                >
+                  <option value="">Qualquer origem</option>
+                  {Object.entries(origins).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                Fratura
+                <select
+                  value={String(goal.fractured ?? '')}
+                  onChange={(e) =>
+                    set({
+                      ...goal,
+                      fractured: e.target.value === '' ? undefined : e.target.value === 'true',
+                    })
+                  }
+                >
+                  <option value="">Indiferente</option>
+                  <option value="true">Fraturado</option>
+                  <option value="false">Sem fratura</option>
+                </select>
+              </label>
+            </div>
+          </>
+        )}
+        {['physicalMinimum', 'physicalMaximum'].includes(goal.id) && (
+          <p className="muted">
+            A meta compara o dano físico total da arma, incluindo a base e os modificadores locais, sem
+            exigir uma linha específica.
+          </p>
+        )}
         {cap?.options ? (
           <label className="field">
             Valor
@@ -467,22 +508,12 @@ export function GoalDialog({
       </div>
     )
   }
-  const list = targets
-    .filter(
-      (t) =>
-        (!filter || filter === (t.mod?.side ?? 'cap')) &&
-        fold(
-          [
-            t.name,
-            t.mod?.name,
-            t.mod?.group,
-            t.mod?.source,
-            ...(t.mod?.tags ?? []),
-            ...(t.id === 'identity' ? (t.cap?.options ?? []) : []),
-          ].join(' '),
-        ).includes(fold(q)),
-    )
-    .sort((a, b) => Number(!!a.mod?.name.includes(' · ')) - Number(!!b.mod?.name.includes(' · ')))
+  const list = searchTargets(
+    targets
+      .filter((t) => !filter || filter === (t.mod?.side ?? 'cap'))
+      .sort((a, b) => Number(!!a.mod?.name.includes(' · ')) - Number(!!b.mod?.name.includes(' · '))),
+    q,
+  )
   return (
     <div className="flow">
       <SearchBox value={q} onChange={search} placeholder="Buscar nome, grupo ou tag" />
@@ -517,15 +548,9 @@ export function GoalDialog({
               {t.name}
               <small>
                 {t.mod
-                  ? [
-                      t.mod.side === 'prefix'
-                        ? 'Prefixo'
-                        : t.mod.side === 'suffix'
-                          ? 'Sufixo'
-                          : 'Especial',
-                      t.mod.source === 'natural' ? 'Natural' : 'Essence',
-                      t.mod.name !== t.name ? t.mod.name : t.mod.tags.join(', '),
-                    ].join(' · ')
+                  ? [targetLabel(t), t.mod.name !== t.name ? t.mod.name : t.mod.tags.join(', ')].join(
+                      ' · ',
+                    )
                   : t.cap?.options
                     ? t.cap.options.length + ' opções'
                     : t.cap?.max == null

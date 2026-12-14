@@ -334,7 +334,11 @@ function essences(item: Item, ctx: Context, report: Report): Transition[] {
       report('Essências', 'rule', 'Grupo de modificador ocupado.', name)
       continue
     }
-    const updated: Item = { ...item, affixes: [...item.affixes, tierAffix(mod, tier)], rarity: 'rare' }
+    const updated: Item = {
+      ...item,
+      affixes: [...item.affixes, { ...tierAffix(mod, tier), origin: 'essence' }],
+      rarity: 'rare',
+    }
     if (checkItem(updated, ctx).length) continue
     const line = tier.text ?? mod.name
     result.push({

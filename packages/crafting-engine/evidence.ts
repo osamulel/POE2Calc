@@ -105,6 +105,11 @@ export function logCoverage(classId: string, report: Report) {
     'Vaal Orb',
     "Architect's Orb",
     'Crystallised Corruption',
+    'Omen of Sinistral Necromancy',
+    'Omen of Dextral Necromancy',
+    ...rows
+      .filter((r) => r.family === 'desecration' && /^(Ancient|Gnawed) /.test(r.name))
+      .map((r) => r.name),
     'Preserved Rib',
     'Preserved Collarbone',
     'Preserved Cranium',

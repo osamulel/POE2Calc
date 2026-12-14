@@ -9693,7 +9693,7 @@ use.Currency/AbyssalBenchTicketArmour,desecration,AssassinCoin,available,unknown
 use.Currency/AbyssalBenchTicketArmour,desecration,AtlasCurrency,available,unknown,actions.json#use.Currency/AbyssalBenchTicketArmour,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketArmour,desecration,Belt,available,unknown,actions.json#use.Currency/AbyssalBenchTicketArmour,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketArmour,desecration,Body Armour,available,conditional,actions.json#use.Currency/AbyssalBenchTicketArmour,tests/crafting/coverage.test.ts,yes,yes,yes,yes
-use.Currency/AbyssalBenchTicketArmour,desecration,Boots,available,conditional,actions.json#use.Currency/AbyssalBenchTicketArmour,tests/crafting/coverage.test.ts,yes,yes,yes,yes
+use.Currency/AbyssalBenchTicketArmour,desecration,Boots,available,conditional,actions.json#use.Currency/AbyssalBenchTicketArmour,"tests/crafting/coverage.test.ts,tests/integration/craft-matrix.test.ts",yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketArmour,desecration,Bow,available,unknown,actions.json#use.Currency/AbyssalBenchTicketArmour,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketArmour,desecration,Breachstone,available,unknown,actions.json#use.Currency/AbyssalBenchTicketArmour,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketArmour,desecration,BrequelFruit,available,unknown,actions.json#use.Currency/AbyssalBenchTicketArmour,,pending,pending,pending,pending
@@ -10198,7 +10198,7 @@ use.Currency/AbyssalBenchTicketWeapon,desecration,AtlasCurrency,available,unknow
 use.Currency/AbyssalBenchTicketWeapon,desecration,Belt,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeapon,desecration,Body Armour,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeapon,desecration,Boots,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
-use.Currency/AbyssalBenchTicketWeapon,desecration,Bow,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeapon,tests/crafting/coverage.test.ts,yes,yes,yes,yes
+use.Currency/AbyssalBenchTicketWeapon,desecration,Bow,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeapon,"tests/crafting/coverage.test.ts,tests/integration/craft-matrix.test.ts",yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeapon,desecration,Breachstone,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeapon,desecration,BrequelFruit,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeapon,desecration,Buckler,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
@@ -10226,7 +10226,7 @@ use.Currency/AbyssalBenchTicketWeapon,desecration,PinnacleKeyStackable,available
 use.Currency/AbyssalBenchTicketWeapon,desecration,Quiver,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeapon,tests/crafting/coverage.test.ts,yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeapon,desecration,Relic,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeapon,desecration,Ring,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
-use.Currency/AbyssalBenchTicketWeapon,desecration,Sceptre,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeapon,tests/crafting/coverage.test.ts,yes,yes,yes,yes
+use.Currency/AbyssalBenchTicketWeapon,desecration,Sceptre,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeapon,"tests/crafting/coverage.test.ts,tests/integration/craft-matrix.test.ts",yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeapon,desecration,SoulCore,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeapon,desecration,Spear,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeapon,tests/crafting/coverage.test.ts,yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeapon,desecration,StackableCurrency,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeapon,,pending,pending,pending,pending
@@ -10282,7 +10282,7 @@ use.Currency/AbyssalBenchTicketWeaponHigh,desecration,PinnacleKeyStackable,avail
 use.Currency/AbyssalBenchTicketWeaponHigh,desecration,Quiver,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeaponHigh,tests/crafting/services.test.ts,yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeaponHigh,desecration,Relic,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeaponHigh,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeaponHigh,desecration,Ring,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeaponHigh,,pending,pending,pending,pending
-use.Currency/AbyssalBenchTicketWeaponHigh,desecration,Sceptre,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeaponHigh,tests/crafting/services.test.ts,yes,yes,yes,yes
+use.Currency/AbyssalBenchTicketWeaponHigh,desecration,Sceptre,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeaponHigh,"tests/integration/craft-matrix.test.ts,tests/crafting/services.test.ts",yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeaponHigh,desecration,SoulCore,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeaponHigh,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeaponHigh,desecration,Spear,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeaponHigh,tests/crafting/services.test.ts,yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeaponHigh,desecration,StackableCurrency,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeaponHigh,,pending,pending,pending,pending
@@ -10338,7 +10338,7 @@ use.Currency/AbyssalBenchTicketWeaponLow,desecration,PinnacleKeyStackable,availa
 use.Currency/AbyssalBenchTicketWeaponLow,desecration,Quiver,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeaponLow,tests/crafting/services.test.ts,yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeaponLow,desecration,Relic,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeaponLow,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeaponLow,desecration,Ring,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeaponLow,,pending,pending,pending,pending
-use.Currency/AbyssalBenchTicketWeaponLow,desecration,Sceptre,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeaponLow,tests/crafting/services.test.ts,yes,yes,yes,yes
+use.Currency/AbyssalBenchTicketWeaponLow,desecration,Sceptre,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeaponLow,"tests/integration/craft-matrix.test.ts,tests/crafting/services.test.ts",yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeaponLow,desecration,SoulCore,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeaponLow,,pending,pending,pending,pending
 use.Currency/AbyssalBenchTicketWeaponLow,desecration,Spear,available,conditional,actions.json#use.Currency/AbyssalBenchTicketWeaponLow,tests/crafting/services.test.ts,yes,yes,yes,yes
 use.Currency/AbyssalBenchTicketWeaponLow,desecration,StackableCurrency,available,unknown,actions.json#use.Currency/AbyssalBenchTicketWeaponLow,,pending,pending,pending,pending
@@ -25234,7 +25234,7 @@ use.Currency/OmenOnAbyssAddPrefixes,omens,PinnacleKeyStackable,available,unknown
 use.Currency/OmenOnAbyssAddPrefixes,omens,Quiver,available,conditional,actions.json#use.Currency/OmenOnAbyssAddPrefixes,,pending,pending,pending,pending
 use.Currency/OmenOnAbyssAddPrefixes,omens,Relic,available,unknown,actions.json#use.Currency/OmenOnAbyssAddPrefixes,,pending,pending,pending,pending
 use.Currency/OmenOnAbyssAddPrefixes,omens,Ring,available,conditional,actions.json#use.Currency/OmenOnAbyssAddPrefixes,,pending,pending,pending,pending
-use.Currency/OmenOnAbyssAddPrefixes,omens,Sceptre,available,conditional,actions.json#use.Currency/OmenOnAbyssAddPrefixes,,pending,pending,pending,pending
+use.Currency/OmenOnAbyssAddPrefixes,omens,Sceptre,available,conditional,actions.json#use.Currency/OmenOnAbyssAddPrefixes,tests/integration/craft-matrix.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnAbyssAddPrefixes,omens,SoulCore,available,unknown,actions.json#use.Currency/OmenOnAbyssAddPrefixes,,pending,pending,pending,pending
 use.Currency/OmenOnAbyssAddPrefixes,omens,Spear,available,conditional,actions.json#use.Currency/OmenOnAbyssAddPrefixes,,pending,pending,pending,pending
 use.Currency/OmenOnAbyssAddPrefixes,omens,StackableCurrency,available,unknown,actions.json#use.Currency/OmenOnAbyssAddPrefixes,,pending,pending,pending,pending
@@ -25261,8 +25261,8 @@ use.Currency/OmenOnAbyssAddSuffixes,omens,AssassinCoin,available,unknown,actions
 use.Currency/OmenOnAbyssAddSuffixes,omens,AtlasCurrency,available,unknown,actions.json#use.Currency/OmenOnAbyssAddSuffixes,,pending,pending,pending,pending
 use.Currency/OmenOnAbyssAddSuffixes,omens,Belt,available,conditional,actions.json#use.Currency/OmenOnAbyssAddSuffixes,,pending,pending,pending,pending
 use.Currency/OmenOnAbyssAddSuffixes,omens,Body Armour,available,conditional,actions.json#use.Currency/OmenOnAbyssAddSuffixes,,pending,pending,pending,pending
-use.Currency/OmenOnAbyssAddSuffixes,omens,Boots,available,conditional,actions.json#use.Currency/OmenOnAbyssAddSuffixes,,pending,pending,pending,pending
-use.Currency/OmenOnAbyssAddSuffixes,omens,Bow,available,conditional,actions.json#use.Currency/OmenOnAbyssAddSuffixes,,pending,pending,pending,pending
+use.Currency/OmenOnAbyssAddSuffixes,omens,Boots,available,conditional,actions.json#use.Currency/OmenOnAbyssAddSuffixes,tests/integration/craft-matrix.test.ts,yes,yes,yes,yes
+use.Currency/OmenOnAbyssAddSuffixes,omens,Bow,available,conditional,actions.json#use.Currency/OmenOnAbyssAddSuffixes,tests/integration/craft-matrix.test.ts,yes,yes,yes,yes
 use.Currency/OmenOnAbyssAddSuffixes,omens,Breachstone,available,unknown,actions.json#use.Currency/OmenOnAbyssAddSuffixes,,pending,pending,pending,pending
 use.Currency/OmenOnAbyssAddSuffixes,omens,BrequelFruit,available,unknown,actions.json#use.Currency/OmenOnAbyssAddSuffixes,,pending,pending,pending,pending
 use.Currency/OmenOnAbyssAddSuffixes,omens,Buckler,available,conditional,actions.json#use.Currency/OmenOnAbyssAddSuffixes,,pending,pending,pending,pending

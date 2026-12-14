@@ -78,7 +78,7 @@ actions = read(REF/'actions.json')
 cases = REF/'validated-cases.json'
 evidence = read(cases) + read(REF/'validated-research.json')
 for extra in ('tests/crafting/validated-engine.json','tests/integration/qa-cases.json',
-              'tests/crafting/validated-affix-extension.json',
+              'tests/crafting/validated-affix-extension.json','tests/integration/validated-necromancy.json',
               'tests/crafting/validated-services.json','tests/crafting/validated-well.json','tests/crafting/validated-catalysts.json'):
     if (ROOT/extra).exists():
         evidence.extend(read(ROOT/extra))
@@ -157,7 +157,7 @@ f'Foram cruzados {len(actions)} registros de ação e {len(classes)} classes, to
 '',
 'Cada linha de `data/normalized/matrix.csv` remete ao ID em `data/reference/actions.json`, com variante, fontes, acesso, recursos, efeito, distribuição e motivo. “Condicional” significa que há indício de uso nessa classe e que a base e o estado ainda precisam passar pelas regras. Uma classe omitida não implica proibição.',
 '',
-'As colunas de validação contabilizam apenas evidências cadastradas em `data/reference/validated-cases.json`, `data/reference/validated-research.json` e, quando presentes, `tests/crafting/validated-engine.json`, `tests/crafting/validated-affix-extension.json`, `tests/crafting/validated-services.json`, `tests/crafting/validated-well.json`, `tests/crafting/validated-catalysts.json` e `tests/integration/qa-cases.json`. Um teste avulso não prova cobertura de toda a classe. Sem caso registrado, uma integração existente continua pendente de auditoria. `data/normalized/coverage.json` lista os IDs sem caso vinculado.',
+'As colunas de validação contabilizam apenas evidências cadastradas em `data/reference/validated-cases.json`, `data/reference/validated-research.json` e, quando presentes, `tests/crafting/validated-engine.json`, `tests/crafting/validated-affix-extension.json`, `tests/crafting/validated-services.json`, `tests/crafting/validated-well.json`, `tests/crafting/validated-catalysts.json`, `tests/integration/qa-cases.json` e `tests/integration/validated-necromancy.json`. Para Necromancy, os casos verificam a aplicação com o material e a reserva do lado até a observação. A distribuição das ofertas permanece desconhecida. Um teste avulso não prova cobertura de toda a classe. Sem caso registrado, uma integração existente continua pendente de auditoria. `data/normalized/coverage.json` lista os IDs sem caso vinculado.',
 '',
 '| Etapa com evidência | Ações com caso | Fração do inventário de ações | Pares com caso |',
 '|---|---:|---:|---:|']

@@ -17,6 +17,7 @@ export type RollEstimate = {
   eligible: number
   threshold: number
   side?: 'prefix' | 'suffix'
+  competitors?: { tierId: string; modifier: string; level: number; weight: number; fraction: number }[]
   totalWeight: number
   acceptedWeight: number
   accepted: (RollRange & {
@@ -39,15 +40,17 @@ export interface ActionDetail {
   labels: string[]
   destroyed?: number[]
   source: string
+  pause?: 'roll'
   roll?: RollEstimate
 }
 export type Audit = {
   family: string
-  status: 'evaluated' | 'rule' | 'missing-data' | 'missing-price' | 'limit' | 'access'
+  status: 'observation' | 'evaluated' | 'rule' | 'missing-data' | 'missing-price' | 'limit' | 'access'
   reason: string
   action?: string
 }
 export type GraphResult = {
+  guided?: import('./guided.js').GuidedStep[][]
   graph: Graph
   /** Unidade abstrata de uma etapa por ação. Nunca interpretar como preço. */
   unpricedGraph: Graph
@@ -79,6 +82,7 @@ export type Transition = {
   warnings?: string[]
   source: string
   outcomes: Outcome[]
+  pause?: 'roll'
   roll?: RollEstimate
 }
 export interface Context {

@@ -1,3 +1,4 @@
+import type { GuidedStep } from '../crafting-engine/guided.js'
 import type { Item, PlanRequest } from '../domain/index.js'
 import type { GraphResult, ActionDetail, Resource } from '../crafting-engine/types.js'
 import { choose, remainingAfter, type Strategy } from '../optimization-engine/index.js'
@@ -11,6 +12,7 @@ export type Row = Resource & {
   additional: number | null
 }
 export type Branch = {
+  matches?: (boolean | null)[]
   id: string
   label: string
   p: number
@@ -32,6 +34,9 @@ export type Step = Omit<ActionDetail, 'id' | 'labels'> & {
   rollOptions?: { name: string; chance: number; cost: number | null; selected: boolean }[]
 }
 export type Recipe = {
+  /** A execução para na observação. Não representa sucesso do objetivo. */
+  guided?: 'well' | 'roll'
+  attempt?: ReturnType<typeof attemptCost>
   id: string
   patch: string
   objective: PlanRequest['objective']
@@ -112,6 +117,11 @@ function attemptMetrics(recipe: Recipe) {
 export function advance(recipe: Recipe, stepId: string, outcomeId: string, budget = recipe.budget) {
   if (!recipe.priced && recipe.objective === 'chance')
     throw new Error('Preencha os preços antes de executar um plano com orçamento limitado.')
+  if (recipe.guided && recipe.objective === 'chance') {
+    const step = recipe.steps.find((s) => s.id === stepId)
+    if (!step || step.cost == null || step.cost > budget + 1e-10)
+      throw new Error('O saldo não cobre esta etapa do roteiro guiado.')
+  }
   return project(recipe, stepId, outcomeId, budget)
 }
 function project(recipe: Recipe, stepId: string, outcomeId: string, budget = recipe.budget) {
@@ -247,31 +257,7 @@ export function recipeFrom(
       recipe.steps.push(step)
       const visits = plan.usageByAction[state]?.[actionId] ?? 0
       if (actionId.startsWith('buy-')) purchases += visits
-      for (const r of detail.resources) {
-        const row = entries.get(r.id) ?? {
-          ...r,
-          quantity: 0,
-          owned: 0,
-          expected: 0,
-          extra: 0,
-          initial: 0,
-          conditional: !certain,
-          additional: 0,
-          stepIds: [],
-        }
-        row.quantity += r.quantity
-        row.owned += r.owned
-        row.expected += visits * r.quantity
-        if (certain) row.initial += Math.max(0, r.quantity - r.owned)
-        row.stepIds.push(id)
-        const missing = Math.max(0, r.quantity - r.owned)
-        row.extra += visits * missing
-        if (visits > 0 && r.price === null) recipe.economicCost = null
-        else if (recipe.economicCost !== null) recipe.economicCost += visits * r.owned * (r.price ?? 0)
-        if (row.additional !== null && visits * missing > 0)
-          row.additional = r.price === null ? null : row.additional + visits * missing * r.price
-        entries.set(r.id, row)
-      }
+      collectResources(recipe, entries, step, visits, certain)
       if (action.outcomes.length > 1) certain = false
       action.outcomes.forEach((edge, j) => {
         if (!edge.p) return
@@ -328,5 +314,129 @@ export function recipeFrom(
       recipe.expectedAttempts =
         purchases + (recipe.initial && !recipe.steps[0]?.actionId.startsWith('buy-') ? 1 : 0)
   }
+  recipe.attempt = attemptCost(recipe.steps)
+  return recipe
+}
+
+function collectResources(
+  recipe: Recipe,
+  entries: Map<string, Row>,
+  step: Step,
+  visits: number,
+  certain: boolean,
+) {
+  for (const r of step.resources) {
+    const row = entries.get(r.id) ?? {
+      ...r,
+      quantity: 0,
+      owned: 0,
+      expected: 0,
+      extra: 0,
+      initial: 0,
+      conditional: !certain,
+      additional: 0,
+      stepIds: [],
+    }
+    row.quantity += r.quantity
+    row.owned += r.owned
+    row.expected += visits * r.quantity
+    if (certain) row.initial += Math.max(0, r.quantity - r.owned)
+    row.stepIds.push(step.id)
+    const missing = Math.max(0, r.quantity - r.owned)
+    row.extra += visits * missing
+    if (visits > 0 && r.price === null) recipe.economicCost = null
+    else if (recipe.economicCost !== null) recipe.economicCost += visits * r.owned * (r.price ?? 0)
+    if (row.additional !== null && visits * missing > 0)
+      row.additional = r.price === null ? null : row.additional + visits * missing * r.price
+    entries.set(r.id, row)
+  }
+}
+
+/** Desembolso até a primeira bifurcação, sem recompras ou médias de políticas. */
+export function attemptCost(steps: Step[]) {
+  let acquisition: number | null = 0
+  let materials: number | null = 0
+  let gross: number | null = 0
+  let known = 0
+  for (const step of steps) {
+    for (const r of step.resources) {
+      const quantity = r.quantity - r.owned
+      if (r.price == null) gross = null
+      else if (gross != null) gross += r.price * r.quantity
+      if (!quantity) continue
+      const price = r.price == null ? null : quantity * r.price
+      known += price ?? 0
+      if (step.actionId.startsWith('buy-')) {
+        acquisition = acquisition == null || price == null ? null : acquisition + price
+      } else materials = materials == null || price == null ? null : materials + price
+    }
+    if (step.outcomes.length > 1) break
+  }
+  return {
+    acquisition,
+    materials,
+    gross,
+    known,
+    additional: acquisition == null || materials == null ? null : known,
+  }
+}
+
+/** Transições determinísticas verificadas, até a observação sem distribuição conhecida. */
+export function guidedRecipe(path: GuidedStep[], request: PlanRequest, patch: string): Recipe {
+  const steps: Step[] = path.map(({ detail, before, after, stateId, cost }, i) => {
+    const { id: actionId, labels, ...fields } = detail
+    const next = path[i + 1]
+    return {
+      ...fields,
+      id: String(i + 1),
+      actionId,
+      stateId,
+      before,
+      cost,
+      outcomes: [
+        {
+          id: '0',
+          label: labels[0]!,
+          p: 1,
+          additional: 0,
+          to: next?.stateId ?? 'observation',
+          after,
+          complete: false,
+          nextStepId: next ? String(i + 2) : null,
+          decision: next ? 'continue' : 'stop',
+        },
+      ],
+    }
+  })
+  const attempt = attemptCost(steps)
+  const recipe: Recipe = {
+    guided: path.at(-1)!.detail.pause ?? 'well',
+    id: crypto.randomUUID(),
+    patch,
+    objective: request.objective,
+    priced: attempt.additional !== null,
+    steps,
+    shopping: [],
+    optionalHits: 0,
+    optionalTotal: 0,
+    knownMinimum: attempt.known,
+    attempt,
+    initial: path[0]!.before,
+    start: path[0]!.stateId,
+    budget: request.budget,
+    economicCost: null,
+    conditionalCost: null,
+    metrics: null,
+    policy: {
+      objective: 'cost',
+      policy: Object.fromEntries(steps.map((s) => [s.stateId, s.actionId])),
+      budgetPolicy: {},
+      budgetScale: 1,
+      effectiveBudget: request.budget,
+    },
+  }
+  const entries = new Map<string, Row>()
+  for (const step of steps) collectResources(recipe, entries, step, 1, true)
+  recipe.shopping = [...entries.values()].map((r) => ({ ...r, extra: 0 }))
   return recipe
 }

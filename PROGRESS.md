@@ -4,6 +4,12 @@
 
 ## Última rodada
 
+A [integração de craft](docs/CRAFT_VALIDATION.md) acrescentou rotas guiadas antes da poda, observações no Well, cotação por peça, pesquisa por fragmentos, origem e fratura, migração de ofertas e um manifesto de arte. A [revisão independente](docs/agents/CRAFT_REVIEW.md) confirmou o Rattling Sceptre iLvl 60 com três metas e cenários de arco, botas, luvas e anel. Permanecem abertas as distribuições de ofertas, a consulta automática de bases e a autorização das imagens.
+
+Os 381 testes Vitest em 32 arquivos passaram com PostgreSQL 17 e Redis 7 isolados. Os 15 fluxos do Chromium passaram no build de produção local. A suíte do catálogo, a matriz regenerada, o importador de arte, o lint, o TypeScript, o build e a verificação local passaram. Veja a [comparação de desempenho](docs/PERFORMANCE.md#comparação-da-integração-de-craft-em-14122026).
+
+## Referência anterior de 0.2.0
+
 A auditoria retomou as 27 seções dos [requisitos originais](docs/REQUIREMENTS.md). O planejador passou a considerar adições naturais com estimativas por base, intervalos, promoções, alternativas de nível, reinícios e recuperação opcional após Regal. Uma nova extensão trata trocas por essências e Omens. A interface distingue chance na primeira peça e chance no orçamento, preserva a cotação por nível e orienta o jogador em ramos diferentes.
 
 O [teste do cetro](README.md#reproduzir-o-cetro) considera as 15 bases. O resultado com Perfect Regal sobre um cetro mágico com +3 já presente é de 2,89855% de chance estimada no iLvl 59 para obter pelo menos 40% na linha simples de Espírito. Não há pesos válidos dos quatro tiers para gerar o próprio +3. A [comparação independente](docs/research/WEIGHTS_COMPARISON.md) explica por que os pesos históricos de outro grupo continuam excluídos.
@@ -13,9 +19,9 @@ O [teste do cetro](README.md#reproduzir-o-cetro) considera as 15 bases. O result
 - Em 14/12/2026, a referência confirmada pela [verificação oficial](docs/GAME_VERSION.md) era **1.0.0 Hotfix 9**, liga **Conquerors of Wraeclast**, build de dados **1.0.0.2.8**. A consulta de [mercado](docs/MARKET.md) das 14h01 de Brasília obteve 407 estimativas e a unidade ex.
 - Há 56 classes, 2.829 bases e recursos, 1.100 conjuntos de afixos e 2.382 IDs distintos de modificador. A [pesquisa de pesos](docs/research/WEIGHTS_DATA.md) conciliou 6.762 valores nas 51 tabelas, com 1.125 de 2.354 IDs naturais representados em ao menos uma base. Há 517 registros de únicos e 197 relações de essência ainda em revisão no inventário.
 - Em 1.316 bases com afixos naturais, o [ensaio por base](docs/research/NATURAL_COVERAGE.md) encontrou 440 entradas normais e 578 mágicas com um sorteio calculável. Restaram 285 sem estimativas suficientes nos estados testados e 13 bloqueadas. A matriz isolada de variantes marca 291 de 552 casos com estimativa. Os controles sintéticos jamais entram nas contagens de dados reais.
-- Das 865 ações em 41 famílias, há 610 com evidência de acesso, 245 pendentes e 10 indisponíveis. A [matriz](docs/ITEMS_MATRIX.md) cruza 48.440 pares, dos quais 4.844 condicionais. São 3.584 pares com tutorial em 488 ações e **3.549 pares verificados em 486 ações, 41 classes e 20 famílias**. Os [369 IDs pendentes](data/normalized/coverage.json) seguem no [backlog](TASKS.md). Os 35 pares com tutorial sem verificação plena são 30 de dupla corrupção e cinco relacionados a Hysteria.
+- Das 865 ações em 41 famílias, há 610 com evidência de acesso, 245 pendentes e 10 indisponíveis. A [matriz](docs/ITEMS_MATRIX.md) cruza 48.440 pares, dos quais 4.844 condicionais. São 3.587 pares com tutorial em 490 ações e **3.552 pares verificados em 488 ações, 41 classes e 20 famílias**. Os [367 IDs pendentes](data/normalized/coverage.json) seguem no [backlog](TASKS.md). Os 35 pares com tutorial sem verificação plena são 30 de dupla corrupção e cinco relacionados a Hysteria.
 
-## Verificações concluídas
+## Verificações anteriores de 0.2.0
 
 | Procedimento | Evidência da versão 0.2.0 |
 |---|---|

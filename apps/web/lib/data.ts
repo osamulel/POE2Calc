@@ -1,3 +1,4 @@
+import { goalRestriction } from './modifiers'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import type {
@@ -87,15 +88,12 @@ export function useMarket() {
     refetchInterval: 900000,
   })
 }
-/** As opções de únicos vêm de peças observadas nesta sessão. */
+/** As opções de encantamentos e únicos vêm de peças observadas nesta sessão. */
 export function observedTargets(form: Form, targets: Target[]): Target[] {
-  const unique = [form.item, ...(form.starts ?? []).map((s) => s.item)].filter(
-    (item) =>
-      item?.rarity === 'unique' &&
-      item.classId === form.classId &&
-      (!form.baseId || item.baseId === form.baseId),
+  const observed = [form.item, ...(form.starts ?? []).map((s) => s.item)].filter(
+    (i) => i?.classId === form.classId && (!form.baseId || i.baseId === form.baseId),
   )
-  if (!unique.length) return targets
+  const unique = observed.filter((item) => item?.rarity === 'unique')
   const names = unique.flatMap((i) => (i?.name ? [i.name] : []))
   const merged = [...targets]
   function extend(id: string, name: string, values: string[]) {
@@ -103,6 +101,9 @@ export function observedTargets(form: Form, targets: Target[]): Target[] {
     const options = [...new Set([...values, ...(merged[index]?.cap?.options ?? [])])]
     merged[index < 0 ? merged.length : index] = { id, name, cap: { id, name, options } }
   }
+  const enchantments = observed.flatMap((i) => i?.enchantments ?? [])
+  if (enchantments.length) extend('enchantment', 'Encantamento', enchantments)
+  if (!unique.length) return merged
   extend('rarity', 'Raridade', ['unique'])
   if (names.length) extend('identity', 'Nome do item observado', names)
   return merged
@@ -208,5 +209,5 @@ export function describe(g: Goal, t?: Target) {
           : g.max != null
             ? '≤ ' + num(g.max)
             : ''
-  return [val, tier].filter(Boolean).join(' · ') || 'Qualquer'
+  return [val, tier, goalRestriction(g)].filter(Boolean).join(' · ') || 'Qualquer'
 }

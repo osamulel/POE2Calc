@@ -1,4 +1,5 @@
 import type { Item } from '../domain/index.js'
+import { atLevel } from './acquisition.js'
 import { capacity } from './capabilities.js'
 import { orbVariants } from './evidence.js'
 import { naturalActions } from './natural.js'
@@ -80,8 +81,7 @@ export function levelSearch() {
     const result: Transition[] = [{ ...start, levels }]
     for (const ilvl of candidates) {
       if (ilvl === item.ilvl) continue
-      const suffix = '-ilvl-' + ilvl
-      const levelId = (s: string) => s.replace(/-ilvl-\d+$/, '') + suffix
+      const levelId = (s: string) => atLevel(s, ilvl)
       const replace = (s: string) =>
         s
           .replace('Item Level ' + item.ilvl, 'Item Level ' + ilvl)

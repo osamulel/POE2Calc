@@ -3,7 +3,7 @@ import { sum, weighted } from '../probability-engine/index.js'
 import { partitionRoll } from '../probability-engine/ranges.js'
 import { naturalPools, type NaturalPool } from './natural-pool.js'
 import { apply, REFER } from './properties.js'
-import { matches, overlaps, sideCount, tierMeets } from './targets.js'
+import { achieved, matches, overlaps, sideCount, tierMeets } from './targets.js'
 import { capacity } from './capabilities.js'
 import {
   resourceId,
@@ -60,12 +60,12 @@ function observed(mod: Modifier, rolls: RollRange[]): { affix: Affix; label: str
   const [only] = rolls
   if (only && rolls.length === 1) {
     const tier = mod.tiers.find((t) => t.id === only.tierId)!
-    const affix: Affix = { id: mod.id, tierId: tier.id, tier: tier.tier ?? undefined }
+    const affix: Affix = { id: mod.id, origin: 'natural', tierId: tier.id, tier: tier.tier ?? undefined }
     if (only.min !== null && only.min === only.max) affix.value = only.min
     else if (tier.min !== only.min || tier.max !== only.max) affix.rolls = rolls
     return { affix, label }
   }
-  return { affix: { id: mod.id, rolls }, label }
+  return { affix: { id: mod.id, origin: 'natural', rolls }, label }
 }
 
 /** Na busca restrita, as ações seguintes só observam grupos, vagas e
@@ -78,6 +78,10 @@ export function naturalProjection(item: Item, ctx: Context) {
     const goals = ctx.request.goals.filter((g) => g.id === affix.id && g.mode !== 'optional')
     if (
       affix.fractured ||
+      (affix.origin != null && affix.origin !== 'natural') ||
+      goals.some((g) => g.origin !== undefined || g.fractured !== undefined) ||
+      affix.rawText !== undefined ||
+      affix.values !== undefined ||
       !mod ||
       mod.source !== 'natural' ||
       !goals.some((g) => g.mode === 'required') ||
@@ -88,7 +92,7 @@ export function naturalProjection(item: Item, ctx: Context) {
       .filter((t) => t.level <= item.ilvl!)
       .flatMap((tier) => hit(tier, goals).map(({ min, max }) => ({ tierId: tier.id, min, max })))
     if (!ranges.length) return affix
-    return observed(mod, ranges).affix
+    return { ...observed(mod, ranges).affix, origin: affix.origin }
   })
   return { ...item, affixes }
 }
@@ -99,6 +103,7 @@ function draw(
   pool: NaturalPool,
   targets: Map<string, Goal[]>,
   report: Report,
+  guide: boolean,
 ): Transition | undefined {
   const { base, request } = ctx
   const source = weightsFor(base.id, ctx.catalog.estimates)
@@ -124,6 +129,44 @@ function draw(
   })
   if (!parts.size) return
   const name = pool.omen ? pool.omen + ' + ' + pool.name : pool.name
+  const resources = pool.omen ? [pool.omen, pool.name] : [pool.name]
+  const sources = [
+    ...resources.map((r) => REFER + r.replaceAll(' ', '_')),
+    ...(source ? [source.url] : []),
+    ...(pool.threshold ? [minimumLevelSource] : []),
+  ]
+  const setup = {
+    name,
+    family: 'Rolagem natural',
+    source: sources.join(' • '),
+    ingredients: resources.map((name) => ({ name })),
+    requires: [
+      base.name +
+        ' · ' +
+        item.rarity +
+        ' · iLvl ' +
+        item.ilvl +
+        '. Confira os afixos da etapa anterior.',
+      ...(pool.threshold
+        ? [
+            'Nível mínimo de modificador ' +
+              pool.threshold +
+              '. Se o corte eliminar um tipo inteiro, permanece o melhor tier disponível para esse tipo.',
+          ]
+        : []),
+    ],
+    instructions: [
+      pool.omen
+        ? 'Desative os demais Omens. Clique com o botão direito em ' +
+          pool.omen +
+          ' e confirme o efeito ativo.'
+        : 'Desative todos os Omens.',
+      apply(pool.name, base.name),
+      'Confira o novo afixo e o valor no item ' +
+        (pool.rarity === 'rare' ? 'raro' : 'mágico') +
+        '. Escolha o resultado correspondente.',
+    ],
+  }
   if (missing.size) {
     report(
       'Rolagem natural',
@@ -135,10 +178,38 @@ function draw(
         ' tiers elegíveis (' +
         [...missingGroups].slice(0, 2).join(', ') +
         (missingGroups.size > 2 ? ' e outros' : '') +
-        '). Sorteio excluído. Uma base com o grupo já ocupado pode liberar outro cálculo.',
+        '). Sorteio excluído da comparação. Uma base com o grupo já ocupado pode liberar outro cálculo.',
       name,
     )
-    return
+    // Um peso desconhecido não invalida o uso da moeda. Confira se há pelo
+    // menos uma saída compatível antes de recomendar o gasto até a pausa.
+    if (
+      !guide ||
+      !pool.candidates.some(({ mod, tier }) =>
+        parts.get(tier.id)?.some(({ min, max }) => {
+          const { affix } = observed(mod, [{ tierId: tier.id, min, max }])
+          return achieved({ ...item, rarity: pool.rarity, affixes: [...item.affixes, affix] }, ctx)
+        }),
+      )
+    )
+      return
+    return {
+      ...setup,
+      id: 'observe-' + resourceId(name),
+      pause: 'roll',
+      instructions: [
+        ...setup.instructions.slice(0, -1),
+        'Pare e reimporte a peça com o novo afixo antes de continuar.',
+      ],
+      warnings: ['A distribuição é desconhecida. O novo afixo pode não atender à meta.'],
+      outcomes: [
+        {
+          p: 1,
+          item: { ...item, rarity: pool.rarity, unknownAffixes: 1 },
+          label: 'Novo afixo a identificar',
+        },
+      ],
+    }
   }
   const complete = entries.map((e) => ({ value: e.value, weight: e.weight! }))
   const grouped = new Map<string, { mod: Modifier; rolls: RollRange[]; masses: number[] }>()
@@ -206,7 +277,11 @@ function draw(
   }
   for (const [mod, masses] of salvage) {
     outcomes.push({
-      item: { ...item, rarity: 'rare', affixes: [...item.affixes, { id: mod.id }] },
+      item: {
+        ...item,
+        rarity: 'rare',
+        affixes: [...item.affixes, { id: mod.id, origin: 'natural' as const }],
+      },
       p: sum(masses),
       label: (mod.side === 'prefix' ? 'Prefixo · ' : 'Sufixo · ') + mod.name,
     })
@@ -228,47 +303,23 @@ function draw(
     totalWeight: sum(complete.map((e) => e.weight)),
     acceptedWeight: sum(accepted.map((e) => e.weight * e.fraction)),
     accepted,
+    ...(pool.name.endsWith('Exalted Orb')
+      ? {
+          competitors: complete.map(({ value: { mod, tier }, weight }) => ({
+            tierId: tier.id,
+            modifier: mod.name,
+            level: tier.level,
+            weight,
+            fraction: sum((parts.get(tier.id) ?? []).map((r) => r.fraction)),
+          })),
+        }
+      : {}),
     overrides: manual,
     ...(salvage.size ? { recovery: true } : {}),
   }
-  const resources = pool.omen ? [pool.omen, pool.name] : [pool.name]
-  const sources = [
-    ...resources.map((r) => REFER + r.replaceAll(' ', '_')),
-    ...(source ? [source.url] : []),
-    ...(pool.threshold ? [minimumLevelSource] : []),
-  ]
   return {
+    ...setup,
     id: 'roll-' + resourceId(name),
-    name,
-    family: 'Rolagem natural',
-    source: sources.join(' • '),
-    ingredients: resources.map((name) => ({ name })),
-    requires: [
-      base.name +
-        ' · ' +
-        item.rarity +
-        ' · iLvl ' +
-        item.ilvl +
-        '. Confira os afixos da etapa anterior.',
-      ...(pool.threshold
-        ? [
-            'Nível mínimo de modificador ' +
-              pool.threshold +
-              '. Se o corte eliminar um tipo inteiro, permanece o melhor tier disponível para esse tipo.',
-          ]
-        : []),
-    ],
-    instructions: [
-      pool.omen
-        ? 'Desative os demais Omens. Clique com o botão direito em ' +
-          pool.omen +
-          ' e confirme o efeito ativo.'
-        : 'Desative todos os Omens.',
-      apply(pool.name, base.name),
-      'Confira o novo afixo e o valor no item ' +
-        (pool.rarity === 'rare' ? 'raro' : 'mágico') +
-        '. Escolha o resultado correspondente.',
-    ],
     warnings: [
       manual
         ? 'Cenário com pesos manuais. Use os resultados apenas para comparar hipóteses.'
@@ -288,24 +339,32 @@ function draw(
   }
 }
 
-export function naturalActions(item: Item, ctx: Context, report: Report): Transition[] {
+export function naturalActions(item: Item, ctx: Context, report: Report, guide = false): Transition[] {
   if (ctx.request.naturalRolls === false) return []
   const targets = new Map<string, Goal[]>()
   for (const g of ctx.request.goals) {
     if (
       g.mode !== 'required' ||
+      g.fractured ||
+      (g.origin != null && g.origin !== 'natural') ||
       ctx.modifiers.get(g.id)?.source !== 'natural' ||
       matches(item, g, ctx) === true
     )
       continue
     targets.set(
       g.id,
-      ctx.request.goals.filter((j) => j.id === g.id && j.mode !== 'optional'),
+      ctx.request.goals.filter(
+        (j) =>
+          j.id === g.id &&
+          j.mode !== 'optional' &&
+          !j.fractured &&
+          (j.origin == null || j.origin === 'natural'),
+      ),
     )
   }
   if (!targets.size) return []
   return naturalPools(item, ctx).flatMap((pool) => {
-    const action = draw(item, ctx, pool, targets, report)
+    const action = draw(item, ctx, pool, targets, report, guide)
     return action ? [action] : []
   })
 }

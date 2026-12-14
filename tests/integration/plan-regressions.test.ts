@@ -26,10 +26,16 @@ describe('Caso da captura e limites da estratégia', () => {
     expect(minimumLevel).toBe(55)
     expect(recommendedLevel).toBe(59)
     expect(warnings.join(' ')).not.toMatch(/Busca restrita/)
-    expect(recipes.map((r) => r.steps[1]!.actionId.replace(/^combine-/, ''))).toEqual([
+    const methods = recipes.map((r) => r.steps[1]!.actionId.replace(/^combine-/, ''))
+    expect(methods.slice(0, 3)).toEqual([
       'roll-perfect-regal-orb',
       'roll-greater-regal-orb',
       'roll-regal-orb',
+    ])
+    expect(methods.slice(3).sort()).toEqual([
+      'observe-greater-regal-orb',
+      'observe-perfect-regal-orb',
+      'observe-regal-orb',
     ])
     expect(recipes[0]!.firstAttempt).toBeCloseTo(400 / 13800, 12)
     expect(recipes[0]!.expectedAttempts).toBeCloseTo(34.5, 10)
@@ -37,6 +43,12 @@ describe('Caso da captura e limites da estratégia', () => {
     expect(recipes[0]!.destructionChance).toBe(0)
     expect(recipes.every((r) => !r.priced && r.metrics === null && r.economicCost === null)).toBe(true)
     for (const r of recipes) {
+      if (r.guided) {
+        expect(r.guided).toBe('roll')
+        expect(r.firstAttempt).toBeUndefined()
+        expect(r.steps.at(-1)?.outcomes).toMatchObject([{ decision: 'stop', complete: false }])
+        continue
+      }
       const accepted = r.steps.flatMap((s) => s.outcomes).filter((o) => o.complete)
       expect(accepted.length).toBeGreaterThan(0)
       for (const o of accepted) expect(satisfies(o.after!, request, cat)).toBe(true)

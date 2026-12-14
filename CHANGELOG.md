@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## Em desenvolvimento · 14/12/2026
+
+- Desecration direcionada em rotas de afixos, escolha no Well validada no servidor, retomada no navegador e replanejamento com saldo e estoque. Rolagens naturais sem pesos completos podem terminar em uma pausa para reimportação.
+- Cotação manual na etapa de compra, confirmação de posse, custo da tentativa e reconfirmação de chaves de oferta ambíguas.
+- Pesquisa por fragmentos, distinção entre origem e fratura, leitura e correção de linhas avançadas, manifesto por ID de arte e indicação de imagem indisponível.
+- [Regressões e evidências](docs/CRAFT_VALIDATION.md) do cetro e de outras classes. Distribuição do Well, ofertas automáticas e arquivos de arte permanecem pendentes.
+
 ## 0.2.0 · 14/12/2026
 
 - Sorteios naturais por grupo, raridade, vagas, iLvl, piso de moeda e faixas de valores. Estimativas de origem rastreável e cenários manuais por base. Desativação disponível.

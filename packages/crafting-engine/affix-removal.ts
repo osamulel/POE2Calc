@@ -103,9 +103,9 @@ export function replaceWithEssence(
     return []
   }
   const breach = tier.id === 'EssenceBreach'
-  const addition = disputed
-    ? { id: mod.id }
-    : { ...tierAffix(mod, tier), ...(breach ? { fractured: true } : {}) }
+  const addition: Affix = disputed
+    ? { id: mod.id, origin: 'essence' }
+    : { ...tierAffix(mod, tier), origin: 'essence', ...(breach ? { fractured: true } : {}) }
   const line = disputed ? mod.name : (tier.text ?? mod.name)
   const incoming = mod.side === 'prefix' ? 'prefixo' : 'sufixo'
   const output: Transition[] = []

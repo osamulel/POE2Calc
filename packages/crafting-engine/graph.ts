@@ -1,3 +1,4 @@
+import { guidedPaths, type GuidedStep } from './guided.js'
 import { observationActions } from './observations.js'
 import { catalystActions } from './catalysts.js'
 import { validGoalFields, type Catalog, type Item, type PlanRequest } from '../domain/index.js'
@@ -37,7 +38,17 @@ const MAX_EDGES = 4500
 
 function stateKey(item: Item | null, inventory: Record<string, number>) {
   const affixes = item?.affixes
-    .map((a) => [a.id, a.tier, a.tierId, a.value, a.fractured ?? false, a.rolls])
+    .map((a) => [
+      a.id,
+      a.tier,
+      a.tierId,
+      a.value,
+      a.fractured ?? false,
+      a.rolls,
+      a.origin,
+      a.values,
+      a.rawText,
+    ])
     .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
   return JSON.stringify([
     item?.classId,
@@ -56,6 +67,11 @@ function stateKey(item: Item | null, inventory: Record<string, number>) {
     item?.fractured ?? false,
     item?.sanctified ?? false,
     item?.desecration,
+    item?.desecrationSide,
+    item?.desecrationMinLevel,
+    item?.enchantments,
+    item?.unresolved,
+    item?.displayedProperties,
     item?.reshapeGold,
     item?.reshaped,
     item?.identification,
@@ -124,6 +140,7 @@ export function applyTransition(
       : {}),
     source: action.source,
     warnings: action.warnings ?? [],
+    ...(action.pause ? { pause: action.pause } : {}),
     ...(action.roll ? { roll: action.roll } : {}),
     ...(action.levels ? { levels: action.levels } : {}),
     resources: [...merged.values()],
@@ -250,9 +267,16 @@ function inputs(request: PlanRequest, catalog: Catalog, errors: string[], report
 }
 
 function itemActions(item: Item, ctx: Context, report: Report): Transition[] {
+  if (item.desecration === 'hidden') {
+    report(
+      'Well of Souls',
+      'observation',
+      'Registre as três ofertas do Well para continuar com esta peça.',
+    )
+    return []
+  }
   if (
     item.sanctified ||
-    item.desecration === 'hidden' ||
     item.desecration === 'revealed' ||
     (item.fractured && !item.affixes.some((a) => a.fractured))
   ) {
@@ -297,7 +321,7 @@ function itemActions(item: Item, ctx: Context, report: Report): Transition[] {
     ...perfectFlux(item, ctx),
     ...propertyActions(item, ctx, report),
     ...affixActions(item, ctx, report),
-    ...naturalActions(item, ctx, report),
+    ...naturalActions(item, ctx, report, true),
   ]
 }
 
@@ -322,6 +346,19 @@ function prune(graph: Graph) {
   return possible
 }
 
+// As filas podem ter identificado estados diferentes. Preserve o caminho
+// completo de cada variante, com preferência à preparação já cotada.
+function mergeGuides(primary: GraphResult, fallback: GraphResult) {
+  const paths = new Map<string, GuidedStep[]>()
+  for (const path of [...(primary.guided ?? []), ...(fallback.guided ?? [])]) {
+    const id = path.at(-1)!.detail.id
+    const old = paths.get(id)
+    if (!old || (old.some((s) => s.cost === null) && path.every((s) => s.cost !== null)))
+      paths.set(id, path)
+  }
+  primary.guided = [...paths.values()]
+}
+
 export function buildGraph(request: PlanRequest, catalog: Catalog): GraphResult {
   const result = explore(request, catalog, false)
   if (result.errors.length || !result.warnings.some((w) => w.startsWith('Busca limitada a')))
@@ -329,7 +366,11 @@ export function buildGraph(request: PlanRequest, catalog: Catalog): GraphResult 
   if (Object.keys(request.prices).length || Object.keys(request.owned).length) {
     const funded = explore(request, catalog, false, true)
     if (funded.graph.states[funded.graph.start]?.actions.length) {
-      funded.missingPrices = result.missingPrices
+      funded.missingPrices = [...new Set([...funded.missingPrices, ...result.missingPrices])].sort()
+      mergeGuides(funded, result)
+      funded.audit.push(
+        ...result.audit.filter((a) => a.status === 'observation' || a.status === 'limit'),
+      )
       funded.warnings = [
         ...new Set([
           ...funded.warnings,
@@ -352,7 +393,10 @@ export function buildGraph(request: PlanRequest, catalog: Catalog): GraphResult 
   // Uma fila larga pode atingir o teto antes da última adição. Neste caso,
   // tenta novamente observando apenas propriedades relevantes às adições.
   const reduced = explore(request, catalog, true)
-  return Object.values(reduced.graph.states).some((s) => s.goal) ? reduced : result
+  if (!Object.values(reduced.graph.states).some((s) => s.goal)) return result
+  mergeGuides(reduced, result)
+  reduced.audit.push(...result.audit.filter((a) => a.status === 'observation' || a.status === 'limit'))
+  return reduced
 }
 
 function explore(
@@ -362,6 +406,8 @@ function explore(
   fundedOnly = false,
 ): GraphResult {
   const start = 's0'
+  const maxStates = Math.min(MAX_STATES, request.maxStates ?? MAX_STATES)
+  const observations: GuidedStep[] = []
   const result: GraphResult = {
     graph: { start, states: {} },
     unpricedGraph: { start, states: {} },
@@ -464,7 +510,25 @@ function explore(
       ) ??
       options.find((a) => catalog.estimates?.basePools[a.outcomes[0]!.item!.baseId]) ??
       options[0]
-    starts = options.filter((a) => a.outcomes[0]?.item?.baseId === leader?.outcomes[0]?.item?.baseId)
+    // Uma oferta por origem evita multiplicar os estados pelas permutações
+    // de qual afixo veio da compra. A busca ampla conserva todas as ofertas.
+    const sameBase = options.filter(
+      (a) => a.outcomes[0]?.item?.baseId === leader?.outcomes[0]?.item?.baseId,
+    )
+    const magic = sameBase.filter(
+      (a) => a.outcomes[0]?.item?.rarity === 'magic' && !a.id.startsWith('buy-offer-'),
+    )
+    const preferred =
+      magic.find((a) =>
+        a.ingredients.every((r) => request.prices[r.id!] != null || request.owned[r.id!]),
+      ) ?? magic[0]
+    starts = sameBase.filter((a) => !magic.includes(a) || a === preferred)
+    if (magic.length > 1)
+      report(
+        'Busca',
+        'limit',
+        'Na busca reduzida, apenas uma compra mágica gerada foi explorada para preservar a origem dos afixos.',
+      )
   }
   const supplied = request.item
   const recoveries = new Set<string>()
@@ -487,7 +551,13 @@ function explore(
         outcomes: [{ p: 1, item: null, label: 'Peça reservada' }],
       })
     }
-    if (item && supplied && stateId === start && item.desecration !== 'offered') {
+    if (
+      item &&
+      supplied &&
+      stateId === start &&
+      item.desecration !== 'offered' &&
+      item.desecration !== 'hidden'
+    ) {
       baseActions.push(
         ...starts.map((a) => ({
           ...a,
@@ -505,20 +575,25 @@ function explore(
       .flatMap((a) => withShards(a, catalog))) {
       if (processed.has(action.id)) continue
       if (!permitted(action, request.classId, supplies, report)) continue
+      const next = action.outcomes[0]?.item
+      const pause =
+        action.pause ||
+        (action.family === 'Desecration' && next?.desecration === 'hidden' && next.desecrationSide)
       if (
         edges + action.outcomes.length > MAX_EDGES ||
-        keys.size + action.outcomes.length > MAX_STATES
+        (!pause && keys.size + action.outcomes.length > maxStates)
       ) {
         report(
           'Busca',
           'limit',
           'Busca limitada a ' +
-            MAX_STATES +
+            maxStates +
             ' estados e ' +
             MAX_EDGES +
             ' resultados. Alternativas podem ter sido omitidas.',
         )
-        break
+        if (edges >= MAX_EDGES) break
+        continue
       }
       const {
         detail,
@@ -531,6 +606,22 @@ function explore(
         action.outcomes.some((o) => o.item && checkItem(o.item, contexts.get(o.item.baseId)!).length)
       ) {
         report(action.family, 'rule', 'Estado de saída incompatível com a classe.', action.id)
+        continue
+      }
+      if (next && pause) {
+        observations.push({ stateId, before: item, after: next, detail, cost })
+        report(
+          action.pause ? action.family : 'Well of Souls',
+          'observation',
+          action.pause
+            ? 'Pesos incompletos. Reimporte a peça após adicionar o afixo.'
+            : 'A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.',
+          action.id,
+        )
+        if (pending.length)
+          report(action.family, 'missing-price', 'Sem preço para ' + pending.join(', ') + '.', action.id)
+        processed.add(action.id)
+        edges++
         continue
       }
       const outcomes = action.outcomes.map((o) => {
@@ -570,6 +661,7 @@ function explore(
       }
     }
   }
+  result.guided = guidedPaths(result, observations)
   const feasible = prune(result.unpricedGraph)
   prune(result.graph)
 
@@ -603,7 +695,7 @@ function explore(
     notices.add(
       'Alguns sorteios ficaram fora da comparação por falta de pesos. Veja os detalhes da busca.',
     )
-  if (!feasible.has(start)) {
+  if (!feasible.has(start) && !result.guided.length && supplied?.desecration !== 'hidden') {
     const causes = result.audit.filter(
       (a) =>
         (a.status === 'missing-data' &&

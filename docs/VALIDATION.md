@@ -1,5 +1,7 @@
 # Relatório de validação
 
+A [validação posterior de craft](CRAFT_VALIDATION.md) cobre o Well, a aquisição da base, observações, busca, histórico e arte. Abaixo está preservada a medição da versão 0.2.0.
+
 **14/12/2026 · Agente 11 · [1.0.0 Hotfix 9, Conquerors of Wraeclast](GAME_VERSION.md)**
 
 A versão **0.2.0** passou em **343 testes Vitest em 27 arquivos**, com PostgreSQL 17 e Redis 7 de teste. Os **11 fluxos de navegador** passaram com o build de produção local em 32,4 s e via Docker Compose com banco, Redis e worker em 35,2 s. Os sete testes Python de pesos e atualização também passaram. A [auditoria de ingredientes](../scripts/research/recipes.ts) concluiu 89 reforjas, 959 instilações, três saltos diretos de encaixes e um caso de qualidade de gema. Esses números usam unidades distintas e podem cobrir a mesma ação. [Como reproduzir](TESTING.md).

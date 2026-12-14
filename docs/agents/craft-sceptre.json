@@ -1,0 +1,3094 @@
+{
+  "patch": "1.0.0 Hotfix 9",
+  "beforeCommit": "8cc61b6",
+  "synthetic": true,
+  "samples": [
+    {
+      "initial": "buy",
+      "request": {
+        "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+        "classId": "Sceptre",
+        "objective": "chance",
+        "budget": 40,
+        "prices": {
+          "essence-of-command": 2.25,
+          "omen-of-sinistral-exaltation": 20,
+          "greater-exalted-orb": 6.2726,
+          "omen-of-sinistral-necromancy": 1,
+          "ancient-jawbone": 1,
+          "preserved-jawbone": 1
+        },
+        "owned": {},
+        "goals": [
+          {
+            "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+            "mode": "required",
+            "min": 3
+          },
+          {
+            "id": "AllDamage.natural.80efc54cfc7a",
+            "mode": "required",
+            "min": 75
+          },
+          {
+            "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+            "mode": "required",
+            "min": 40
+          }
+        ],
+        "baseLevel": 60
+      },
+      "before": {
+        "states": 13,
+        "statesEvaluated": 109,
+        "recipes": [
+          {
+            "priced": false,
+            "firstAttempt": 0.05263157894736842,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-globalminionspellskillgemlevelweaponprefix3-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "priced": false,
+            "firstAttempt": 0.05263157894736842,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-globalminionspellskillgemlevelweaponprefix3-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "greater-essence-of-command",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "priced": false,
+            "firstAttempt": 0.0010113519091847264,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-globalminionspellskillgemlevelweaponprefix3-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-perfect-regal-orb",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent6",
+                          "tier": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-perfect-exalted-orb",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent6",
+                          "tier": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "audit": []
+      },
+      "after": {
+        "states": 17,
+        "statesEvaluated": 125,
+        "recipes": [
+          {
+            "priced": false,
+            "firstAttempt": 0.05263157894736842,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-globalminionspellskillgemlevelweaponprefix3-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "origin": "natural",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "priced": false,
+            "firstAttempt": 0.05263157894736842,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-globalminionspellskillgemlevelweaponprefix3-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "greater-essence-of-command",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "origin": "natural",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "priced": false,
+            "firstAttempt": 0.0010113519091847264,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-globalminionspellskillgemlevelweaponprefix3-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-perfect-regal-orb",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "origin": "natural",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "origin": "natural",
+                          "tierId": "LocalIncreasedSpiritPercent6",
+                          "tier": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "origin": "natural",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "origin": "natural",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-perfect-exalted-orb",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "origin": "natural",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "origin": "natural",
+                          "tierId": "LocalIncreasedSpiritPercent6",
+                          "tier": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  },
+                  {
+                    "decision": "restart",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "well",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-globalminionspellskillgemlevelweaponprefix3-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "preserved-jawbone-omen-of-sinistral-necromancy",
+                "cost": 2,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": [],
+                      "desecration": "hidden",
+                      "unknownAffixes": 1,
+                      "desecrationSide": "prefix"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "well",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-globalminionspellskillgemlevelweaponprefix3-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "ancient-jawbone-omen-of-sinistral-necromancy",
+                "cost": 2,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": [],
+                      "desecration": "hidden",
+                      "unknownAffixes": 1,
+                      "desecrationSide": "prefix",
+                      "desecrationMinLevel": 40
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "roll",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-localincreasedspiritpercent5-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "observe-greater-exalted-orb",
+                "cost": 6.2726,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": [],
+                      "unknownAffixes": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "roll",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-localincreasedspiritpercent5-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "observe-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": [],
+                      "unknownAffixes": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "well",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-globalminionspellskillgemlevelweaponprefix3-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "gnawed-jawbone-omen-of-sinistral-necromancy",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "tier": 2,
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": [],
+                      "desecration": "hidden",
+                      "unknownAffixes": 1,
+                      "desecrationSide": "prefix"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "roll",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-localincreasedspiritpercent5-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "observe-exalted-orb",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": [],
+                      "unknownAffixes": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "roll",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-localincreasedspiritpercent5-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "observe-omen-of-sinistral-exaltation-exalted-orb",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": [],
+                      "unknownAffixes": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "roll",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-localincreasedspiritpercent5-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "observe-perfect-exalted-orb",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": [],
+                      "unknownAffixes": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "roll",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "buy-magic-rattling-sceptre-localincreasedspiritpercent5-ilvl-60",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "magic",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": []
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "observe-omen-of-sinistral-exaltation-perfect-exalted-orb",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "affixes": [
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "tierId": "LocalIncreasedSpiritPercent5",
+                          "tier": 4
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "ilvl": 60,
+                      "quality": 0,
+                      "sockets": 0,
+                      "socketed": [],
+                      "unknownAffixes": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "audit": [
+          {
+            "family": "Well of Souls",
+            "status": "observation",
+            "reason": "A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.",
+            "action": "preserved-jawbone-omen-of-sinistral-necromancy"
+          },
+          {
+            "family": "Well of Souls",
+            "status": "observation",
+            "reason": "A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.",
+            "action": "ancient-jawbone-omen-of-sinistral-necromancy"
+          },
+          {
+            "family": "Well of Souls",
+            "status": "observation",
+            "reason": "A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.",
+            "action": "gnawed-jawbone-omen-of-sinistral-necromancy"
+          },
+          {
+            "family": "Desecration",
+            "status": "missing-price",
+            "reason": "Sem preço para gnawed-jawbone.",
+            "action": "gnawed-jawbone-omen-of-sinistral-necromancy"
+          }
+        ]
+      }
+    },
+    {
+      "initial": "magic",
+      "request": {
+        "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+        "classId": "Sceptre",
+        "objective": "chance",
+        "budget": 40,
+        "prices": {
+          "essence-of-command": 2.25,
+          "omen-of-sinistral-exaltation": 20,
+          "greater-exalted-orb": 6.2726,
+          "omen-of-sinistral-necromancy": 1,
+          "ancient-jawbone": 1,
+          "preserved-jawbone": 1
+        },
+        "owned": {},
+        "goals": [
+          {
+            "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+            "mode": "required",
+            "min": 3
+          },
+          {
+            "id": "AllDamage.natural.80efc54cfc7a",
+            "mode": "required",
+            "min": 75
+          },
+          {
+            "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+            "mode": "required",
+            "min": 40
+          }
+        ],
+        "baseLevel": 60,
+        "item": {
+          "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+          "classId": "Sceptre",
+          "rarity": "magic",
+          "ilvl": 60,
+          "affixes": [
+            {
+              "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+              "value": 3,
+              "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3"
+            }
+          ]
+        }
+      },
+      "before": {
+        "states": 21,
+        "statesEvaluated": 40,
+        "recipes": [
+          {
+            "priced": true,
+            "firstAttempt": 0.05263157894736842,
+            "probabilityWithinBudget": 0.05263157894736842,
+            "steps": [
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "priced": true,
+            "firstAttempt": 0.01904761904761905,
+            "probabilityWithinBudget": 0.01904761904761905,
+            "steps": [
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-greater-exalted-orb",
+                "cost": 6.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "audit": []
+      },
+      "after": {
+        "states": 29,
+        "statesEvaluated": 40,
+        "recipes": [
+          {
+            "priced": true,
+            "firstAttempt": 0.05263157894736842,
+            "probabilityWithinBudget": 0.05263157894736842,
+            "steps": [
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "origin": "natural",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "priced": true,
+            "firstAttempt": 0.01904761904761905,
+            "probabilityWithinBudget": 0.01904761904761905,
+            "steps": [
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "roll-greater-exalted-orb",
+                "cost": 6.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "origin": "natural",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "well",
+            "priced": true,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "preserved-jawbone-omen-of-sinistral-necromancy",
+                "cost": 2,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "desecration": "hidden",
+                      "unknownAffixes": 1,
+                      "desecrationSide": "prefix"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "well",
+            "priced": true,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "ancient-jawbone-omen-of-sinistral-necromancy",
+                "cost": 2,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "desecration": "hidden",
+                      "unknownAffixes": 1,
+                      "desecrationSide": "prefix",
+                      "desecrationMinLevel": 40
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "well",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "forge-greater-essence-of-command-greater-essence-of-command",
+                "cost": 6.75,
+                "outcomes": [
+                  {
+                    "decision": "continue",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "actionId": "gnawed-jawbone-omen-of-sinistral-necromancy",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tierId": "NearbyAlliesAllDamage6",
+                          "tier": 3,
+                          "origin": "essence"
+                        }
+                      ],
+                      "desecration": "hidden",
+                      "unknownAffixes": 1,
+                      "desecrationSide": "prefix"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "audit": [
+          {
+            "family": "Well of Souls",
+            "status": "observation",
+            "reason": "A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.",
+            "action": "preserved-jawbone-omen-of-sinistral-necromancy"
+          },
+          {
+            "family": "Well of Souls",
+            "status": "observation",
+            "reason": "A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.",
+            "action": "ancient-jawbone-omen-of-sinistral-necromancy"
+          },
+          {
+            "family": "Well of Souls",
+            "status": "observation",
+            "reason": "A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.",
+            "action": "gnawed-jawbone-omen-of-sinistral-necromancy"
+          },
+          {
+            "family": "Desecration",
+            "status": "missing-price",
+            "reason": "Sem preço para gnawed-jawbone.",
+            "action": "gnawed-jawbone-omen-of-sinistral-necromancy"
+          }
+        ]
+      }
+    },
+    {
+      "initial": "rare",
+      "request": {
+        "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+        "classId": "Sceptre",
+        "objective": "chance",
+        "budget": 40,
+        "prices": {
+          "essence-of-command": 2.25,
+          "omen-of-sinistral-exaltation": 20,
+          "greater-exalted-orb": 6.2726,
+          "omen-of-sinistral-necromancy": 1,
+          "ancient-jawbone": 1,
+          "preserved-jawbone": 1
+        },
+        "owned": {},
+        "goals": [
+          {
+            "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+            "mode": "required",
+            "min": 3
+          },
+          {
+            "id": "AllDamage.natural.80efc54cfc7a",
+            "mode": "required",
+            "min": 75
+          },
+          {
+            "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+            "mode": "required",
+            "min": 40
+          }
+        ],
+        "baseLevel": 60,
+        "item": {
+          "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+          "classId": "Sceptre",
+          "rarity": "rare",
+          "ilvl": 60,
+          "affixes": [
+            {
+              "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+              "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+              "value": 3
+            },
+            {
+              "id": "AllDamage.natural.80efc54cfc7a",
+              "tierId": "NearbyAlliesAllDamage6",
+              "tier": 3
+            }
+          ]
+        }
+      },
+      "before": {
+        "states": 17,
+        "statesEvaluated": 15,
+        "recipes": [
+          {
+            "priced": true,
+            "firstAttempt": 0.05263157894736842,
+            "probabilityWithinBudget": 0.05263157894736842,
+            "steps": [
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tier": 3,
+                          "tierId": "NearbyAlliesAllDamage6"
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "priced": true,
+            "firstAttempt": 0.01904761904761905,
+            "probabilityWithinBudget": 0.01904761904761905,
+            "steps": [
+              {
+                "actionId": "roll-greater-exalted-orb",
+                "cost": 6.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tier": 3,
+                          "tierId": "NearbyAlliesAllDamage6"
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "audit": []
+      },
+      "after": {
+        "states": 21,
+        "statesEvaluated": 15,
+        "recipes": [
+          {
+            "priced": true,
+            "firstAttempt": 0.05263157894736842,
+            "probabilityWithinBudget": 0.05263157894736842,
+            "steps": [
+              {
+                "actionId": "roll-omen-of-sinistral-exaltation-greater-exalted-orb",
+                "cost": 26.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tier": 3,
+                          "tierId": "NearbyAlliesAllDamage6"
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "origin": "natural",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "priced": true,
+            "firstAttempt": 0.01904761904761905,
+            "probabilityWithinBudget": 0.01904761904761905,
+            "steps": [
+              {
+                "actionId": "roll-greater-exalted-orb",
+                "cost": 6.2726,
+                "outcomes": [
+                  {
+                    "decision": "success",
+                    "complete": true,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tier": 3,
+                          "tierId": "NearbyAlliesAllDamage6"
+                        },
+                        {
+                          "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+                          "origin": "natural",
+                          "rolls": [
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent6",
+                              "min": 51,
+                              "max": 55
+                            },
+                            {
+                              "tierId": "LocalIncreasedSpiritPercent5",
+                              "min": 45,
+                              "max": 50
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "well",
+            "priced": true,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "preserved-jawbone-omen-of-sinistral-necromancy",
+                "cost": 2,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tier": 3,
+                          "tierId": "NearbyAlliesAllDamage6"
+                        }
+                      ],
+                      "desecration": "hidden",
+                      "unknownAffixes": 1,
+                      "desecrationSide": "prefix"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "well",
+            "priced": true,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "ancient-jawbone-omen-of-sinistral-necromancy",
+                "cost": 2,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tier": 3,
+                          "tierId": "NearbyAlliesAllDamage6"
+                        }
+                      ],
+                      "desecration": "hidden",
+                      "unknownAffixes": 1,
+                      "desecrationSide": "prefix",
+                      "desecrationMinLevel": 40
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "guided": "well",
+            "priced": false,
+            "probabilityWithinBudget": null,
+            "steps": [
+              {
+                "actionId": "gnawed-jawbone-omen-of-sinistral-necromancy",
+                "cost": null,
+                "outcomes": [
+                  {
+                    "decision": "stop",
+                    "complete": false,
+                    "item": {
+                      "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+                      "classId": "Sceptre",
+                      "rarity": "rare",
+                      "ilvl": 60,
+                      "affixes": [
+                        {
+                          "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+                          "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+                          "value": 3
+                        },
+                        {
+                          "id": "AllDamage.natural.80efc54cfc7a",
+                          "tier": 3,
+                          "tierId": "NearbyAlliesAllDamage6"
+                        }
+                      ],
+                      "desecration": "hidden",
+                      "unknownAffixes": 1,
+                      "desecrationSide": "prefix"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "audit": [
+          {
+            "family": "Well of Souls",
+            "status": "observation",
+            "reason": "A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.",
+            "action": "preserved-jawbone-omen-of-sinistral-necromancy"
+          },
+          {
+            "family": "Well of Souls",
+            "status": "observation",
+            "reason": "A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.",
+            "action": "ancient-jawbone-omen-of-sinistral-necromancy"
+          },
+          {
+            "family": "Well of Souls",
+            "status": "observation",
+            "reason": "A linha oculta ocupa uma vaga. Registre as três ofertas reais. Distribuição desconhecida.",
+            "action": "gnawed-jawbone-omen-of-sinistral-necromancy"
+          },
+          {
+            "family": "Desecration",
+            "status": "missing-price",
+            "reason": "Sem preço para gnawed-jawbone.",
+            "action": "gnawed-jawbone-omen-of-sinistral-necromancy"
+          }
+        ]
+      }
+    }
+  ],
+  "well": {
+    "preview": {
+      "item": {
+        "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+        "classId": "Sceptre",
+        "rarity": "rare",
+        "ilvl": 60,
+        "affixes": [
+          {
+            "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+            "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+            "value": 3
+          },
+          {
+            "id": "AllDamage.natural.80efc54cfc7a",
+            "tier": 3,
+            "tierId": "NearbyAlliesAllDamage6"
+          }
+        ],
+        "desecration": "offered",
+        "desecrationSide": "prefix",
+        "wellOptions": [
+          {
+            "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+            "tierId": "LocalIncreasedSpiritPercent4",
+            "value": 40
+          },
+          {
+            "values": [
+              32,
+              40
+            ],
+            "id": "LocalIncreasedSpiritAndMana.natural.9a8bd58476da",
+            "tierId": "LocalIncreasedSpiritAndMana6"
+          },
+          {
+            "id": "IncreasedMana.natural.7a16a09aeb18",
+            "tierId": "IncreasedMana9",
+            "value": 110
+          }
+        ],
+        "wellFee": 1
+      },
+      "options": [
+        {
+          "label": "40% increased Spirit · Desecrated",
+          "matches": [
+            true,
+            true,
+            true
+          ],
+          "complete": true
+        },
+        {
+          "label": "(31-34)% increased Spirit\n+(38-41) to maximum Mana · 32 / 40 · Desecrated",
+          "matches": [
+            true,
+            true,
+            false
+          ],
+          "complete": false
+        },
+        {
+          "label": "+110 to maximum Mana · Desecrated",
+          "matches": [
+            true,
+            true,
+            false
+          ],
+          "complete": false
+        }
+      ]
+    },
+    "confirmations": [
+      {
+        "label": "40% increased Spirit · Desecrated",
+        "matches": [
+          true,
+          true,
+          true
+        ],
+        "complete": true,
+        "item": {
+          "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+          "classId": "Sceptre",
+          "rarity": "rare",
+          "ilvl": 60,
+          "affixes": [
+            {
+              "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+              "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+              "value": 3
+            },
+            {
+              "id": "AllDamage.natural.80efc54cfc7a",
+              "tier": 3,
+              "tierId": "NearbyAlliesAllDamage6"
+            },
+            {
+              "id": "LocalIncreasedSpiritPercent.natural.29684b3e9579",
+              "tierId": "LocalIncreasedSpiritPercent4",
+              "value": 40,
+              "origin": "desecration"
+            }
+          ],
+          "desecration": "revealed"
+        },
+        "remaining": 37,
+        "cost": 1
+      },
+      {
+        "label": "(31-34)% increased Spirit\n+(38-41) to maximum Mana · 32 / 40 · Desecrated",
+        "matches": [
+          true,
+          true,
+          false
+        ],
+        "complete": false,
+        "item": {
+          "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+          "classId": "Sceptre",
+          "rarity": "rare",
+          "ilvl": 60,
+          "affixes": [
+            {
+              "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+              "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+              "value": 3
+            },
+            {
+              "id": "AllDamage.natural.80efc54cfc7a",
+              "tier": 3,
+              "tierId": "NearbyAlliesAllDamage6"
+            },
+            {
+              "values": [
+                32,
+                40
+              ],
+              "id": "LocalIncreasedSpiritAndMana.natural.9a8bd58476da",
+              "tierId": "LocalIncreasedSpiritAndMana6",
+              "origin": "desecration"
+            }
+          ],
+          "desecration": "revealed"
+        },
+        "remaining": 37,
+        "cost": 1
+      },
+      {
+        "label": "+110 to maximum Mana · Desecrated",
+        "matches": [
+          true,
+          true,
+          false
+        ],
+        "complete": false,
+        "item": {
+          "baseId": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1",
+          "classId": "Sceptre",
+          "rarity": "rare",
+          "ilvl": 60,
+          "affixes": [
+            {
+              "id": "IncreaseSocketedGemLevel.natural.068310b5da7e",
+              "tierId": "GlobalMinionSpellSkillGemLevelWeaponPrefix3",
+              "value": 3
+            },
+            {
+              "id": "AllDamage.natural.80efc54cfc7a",
+              "tier": 3,
+              "tierId": "NearbyAlliesAllDamage6"
+            },
+            {
+              "id": "IncreasedMana.natural.7a16a09aeb18",
+              "tierId": "IncreasedMana9",
+              "value": 110,
+              "origin": "desecration"
+            }
+          ],
+          "desecration": "revealed"
+        },
+        "remaining": 37,
+        "cost": 1
+      }
+    ]
+  }
+}

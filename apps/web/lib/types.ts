@@ -27,7 +27,13 @@ export type Job = {
   error?: string
   cached: boolean
 }
-export type Log = { name: string; observed: string; cost: number | null; time: number }
+export type Log = {
+  item?: Item | null
+  name: string
+  observed: string
+  cost: number | null
+  time: number
+}
 export type Session = {
   id: string
   date: number
@@ -40,6 +46,7 @@ export type Session = {
   logs: Log[]
   remaining: number
   current?: Item | null
+  matches?: (boolean | null)[]
   completed?: boolean
   origin?: string
   manual: Record<string, number>

@@ -11,6 +11,12 @@ O gerador em [packages/recipe-generator](../packages/recipe-generator/index.ts) 
 5. O assistente exibe **continuar**, **recuperar**, **recomeçar**, **concluir** ou **parar**. A classificação de recuperação serve à navegação. A próxima ação vem do estado e do saldo. Uma perda pode levar à compra de outra peça. O estoque daquela tentativa já foi consumido.
 6. Se o custo efetivo mudar no modo de chance, a interface pede outro cálculo com o saldo observado. Para resultados que não aparecem na lista, use **Outro resultado ou item diferente**, revise o estoque, cole a peça ou reinicie sem ela. O histórico registra evento, custo, observação e horário. A correção de um gasto anterior exige informar o saldo restante atualizado.
 
+## Pausa por observação
+
+O [gerador guiado](../packages/recipe-generator/index.ts) inclui as compras e o uso do material até um estado parcial. O resultado único representa a aplicação da moeda. A última etapa tem `complete: false` e `decision: stop`. Para o Well, a origem da linha revelada só é aplicada após [confirmação do servidor](API.md#observações-metas-e-saldo). O assistente persiste a oferta antes dessa confirmação. Quando falta peso em uma adição natural elegível, o jogador precisa reimportar o afixo. A pausa não cria uma probabilidade de sucesso da peça.
+
+A cotação em **Cotar base** e a confirmação da posse são decisões distintas. A interface mostra o custo de uma execução até a primeira bifurcação, ou até a pausa. Uma base sem preço nem estoque deixa o total em aberto. O campo de gasto efetivo debita o valor confirmado uma vez. O log registra também o estado da peça e o replanejamento usa os materiais restantes.
+
 ## Tentativa, perda e saldo
 
 - `firstAttempt` mede a chance até o primeiro sucesso, abandono, destruição ou parada na peça inicial efetivamente usada. Inclui ramos de recuperação na mesma peça. Em uma prévia, usa a política estrutural da prévia.

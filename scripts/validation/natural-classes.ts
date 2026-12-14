@@ -152,9 +152,14 @@ export function verify(t: Trial, q = request(t)) {
   const result = optimize(planSchema.parse(q))
   const label = base.id + ' ' + name + ' ilvl ' + ilvl
   assert.deepEqual(result.errors, [], label)
-  const recipe = result.recipes.find((r) => r.priced)
+  const recipe = result.recipes.find((r) => r.priced && !r.guided)
   if (missing.length) {
     assert.equal(recipe, undefined, label)
+    for (const route of result.recipes.filter((r) => r.guided)) {
+      assert.equal(route.metrics, null, label)
+      assert.equal(route.firstAttempt, undefined, label)
+      assert.equal(route.steps.at(-1)?.outcomes[0]?.decision, 'stop', label)
+    }
     assert.ok(
       result.audit.some(
         (a) =>

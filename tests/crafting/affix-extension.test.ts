@@ -114,7 +114,9 @@ describe('Substituição com Perfect e Corrupted Essences', () => {
           expect(end, label).toMatchObject({ decision: 'success', cost: 5 })
           expect(end.item!.affixes, label).toEqual([
             kept,
-            disputed ? { id: target.id } : expect.objectContaining({ id: target.id, tierId }),
+            disputed
+              ? { id: target.id, origin: 'essence' }
+              : expect.objectContaining({ id: target.id, tierId, origin: 'essence' }),
           ])
           expect(satisfies(end.item!, request, catalog), label).toBe(true)
           if (disputed) {

@@ -1,4 +1,5 @@
 import type { Item, Modifier, Tier } from '../domain/index.js'
+import { atLevel, hasVariant, marketKey, offerKey } from './acquisition.js'
 import bench from '../../data/reference/bench.json' with { type: 'json' }
 import { physicalGoal } from './physical.js'
 import { combine, corruptionGoal } from './special.js'
@@ -69,26 +70,31 @@ function purchase(
   extra: string[] = [],
   price?: number,
 ): Transition {
-  const variant = ctx.catalog.bases.some(
-    (b) => b.classId === ctx.base.classId && b.name === ctx.base.name && b.id !== ctx.base.id,
-  )
+  const variant = hasVariant(ctx.catalog.bases, ctx.base.name)
   const distinction = variant ? ctx.base.implicits.join(' · ') || ctx.base.id.split('/').at(-1)! : ''
   if (variant) {
     description += ' · ' + distinction
-    id += '-' + resourceId(ctx.base.id.split('/').at(-1)!)
+    id += '-' + resourceId(ctx.base.id)
   }
   const exactLevel =
     price == null &&
     item.ilvl !== undefined &&
-    ctx.request.goals.some((g) => ctx.modifiers.get(g.id)?.source === 'natural')
-  if (exactLevel) id += '-ilvl-' + item.ilvl
+    (ctx.request.baseLevel !== undefined || ctx.request.goals.some((g) => ctx.modifiers.has(g.id)))
+  if (exactLevel) id = atLevel(id, item.ilvl!)
+  if (price == null) {
+    extra = [
+      ...extra,
+      'Sem Desecration, fratura, espelhamento ou santificação. Confira os implícitos da variante.',
+    ]
+  }
+  const key = price == null ? marketKey(id) : offerKey(ctx.base.name, item)
   const expected = [description, ...(item.ilvl ? ['Item Level ' + item.ilvl] : []), ...extra]
   const material = description + (exactLevel ? ' · iLvl ' + item.ilvl : '')
   return {
     id: 'buy-' + id,
     family: 'Aquisição',
     name: 'Obter ' + ctx.base.name,
-    ingredients: [{ id, name: material, price }],
+    ingredients: [{ id: key, name: material, price }],
     requires: expected,
     instructions: [
       'Confira seu inventário ou encontre ' + description + ' no Trade.',
@@ -96,7 +102,7 @@ function purchase(
       'Se a base divergir, importe o item e recalcule.',
     ],
     source: 'https://www.pathofexile.com/trade2',
-    outcomes: certain(item, material + ' disponível'),
+    outcomes: certain(item, material + ' após aquisição'),
   }
 }
 
@@ -150,7 +156,7 @@ function prepared(ctx: Context, baseItem: Item): Transition[] {
     result.push(
       purchase(ctx, item, id, base.name + ' (Magic, ' + (tier.text ?? m.name) + ')', [
         'Apenas esse afixo explícito, sem fratura, corrupção ou espelhamento',
-        'Confira o tier e o intervalo do valor no item',
+        'Confira a origem natural, o tier e o intervalo do valor no item',
         ...(item.quality !== undefined ? [item.quality + '% de qualidade'] : []),
         ...(item.sockets !== undefined ? [item.sockets + ' encaixe(s)'] : []),
       ]),

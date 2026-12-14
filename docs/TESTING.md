@@ -72,3 +72,18 @@ A [matriz de QA](../tests/integration/qa-matrix.ts) reexecuta os pares de ação
 ## Evidências de serviços
 
 Os arquivos de serviços, Catalyst e Well em [tests/crafting](../tests/crafting) conferem o consumo de estoque e a conclusão do tutorial. Após revisar dados e elegibilidade, use `pnpm exec tsx tests/crafting/services.ts --write` para regenerar apenas os casos de serviços. As opções observadas do Well e as variantes de Catalyst têm arquivos de evidência comparados pelos respectivos testes. Examine as diferenças de classe, base, estado e variante. Execute `pnpm test` e `pnpm data:coverage` antes de promover o relatório.
+
+
+## Regressão de crafts com observação
+
+A [matriz de revisão](agents/CRAFT_REVIEW.md) registra as entradas do cetro e as contas independentes. Reproduza os cenários HTTP, as restrições de origem, a busca e a migração do histórico com os comandos abaixo.
+
+```sh
+pnpm exec vitest run tests/integration/craft-matrix.test.ts tests/crafting/well-eligibility.test.ts tests/integration/origins.test.ts tests/market/acquisition.test.ts apps/web/lib/modifiers.test.ts
+pnpm test:e2e
+python3 scripts/icons/import_icons.py --check
+python3 scripts/icons/test_icons.py
+pnpm data:coverage
+```
+
+[validated-necromancy.json](../tests/integration/validated-necromancy.json) associa cada material e Omen às etapas observadas nas três classes. O teste compara os recursos e a saída oculta. Qualquer alteração do catálogo, de lado ou de instrução exige nova verificação. As distribuições das ofertas continuam fora da evidência. Consulte o [relatório integrado](CRAFT_VALIDATION.md).

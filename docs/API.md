@@ -48,6 +48,7 @@ Todos os caminhos da tabela têm prefixo `/api`. A notação `{id}` representa U
 | POST `/items/validate` | `{item}` | Erros de compatibilidade em `errors` |
 | POST `/crafting/validate` | `{request,actionId,stateId?,seed?}` | `valid`, `errors` e detalhes de ação válida |
 | POST `/crafting/simulate` | Mesmo formato | Um resultado de ação, estado, item, probabilidade e descrição |
+| POST `/crafting/well` | `{request,options?,fee?,choice?}` | Candidatos, prévia das três decisões ou confirmação de uma oferta observada |
 | POST `/planning/optimize` | `PlanRequest` | HTTP 202 e URL do processamento no cabeçalho `Location` |
 | POST `/planning/recalculate` | `PlanRequest` atualizado | Nova avaliação pelos mesmos motores |
 | GET `/planning/jobs/{id}` | ID do processamento | Estado atual |
@@ -60,6 +61,18 @@ Todos os caminhos da tabela têm prefixo `/api`. A notação `{id}` representa U
 | POST `/recipes/{id}/advance` | `{stepId,outcomeId,budget}` com saldo obrigatório no modo `chance` | Decisão e novo estado conforme a política e o orçamento informado |
 
 A paginação retorna `{items,total,offset,limit}` e recebe `q`, `classId`, `baseId`, `offset` e `limit` como parâmetros de consulta. O início padrão é zero e a página padrão tem 100 entradas, com limite de 1.000. Use identificadores do catálogo e codificação de URL para barras e espaços.
+
+## Observações, metas e saldo
+
+`maxStates` pode reduzir o limite da busca a um inteiro entre 2 e 440. Consulte `audit`, inclusive `limit`, `missing-price`, `rule`, `missing-data` e `observation`. Uma meta de afixo aceita filtros independentes `origin` e `fractured`. Sem origem comprovada, um item legado não satisfaz uma exigência de origem específica. O histórico mantém o texto da linha e permite corrigir o item.
+
+Receitas com `guided` igual a `well` ou `roll` aparecem após as estratégias avaliadas. Têm `metrics: null`, sem chance de acerto inferida. A flag `priced` abrange apenas os gastos até a pausa. `attempt` separa aquisição, materiais, subtotal conhecido, valor bruto e desembolso após estoque. `matches` enumera os resultados das condições na ordem do pedido. Para uma proibição, `false` significa que a condição foi respeitada. Valores desconhecidos permanecem nulos. A simulação de uma ação que exige observação devolve `observation: true`, `p: null` e o estado parcial. Nenhuma linha é sorteada no Well.
+
+Para usar [o contrato do Well](../packages/contracts/well.ts), envie um pedido de planejamento atualizado com o item e o saldo após o gasto, sem o envelope de job.
+
+1. Com `request.item.desecration="hidden"`, envie só `request` para obter `candidates` filtrados pelo estado. Envie também `options` com três linhas do mesmo lado e `fee` em ex, inclusive zero, para receber o item `offered` e as três avaliações. Cada linha tem ID e tier. Para valores simples use `value`. Em híbridos use `values` na ordem dos atributos.
+2. Guarde o item retornado. Envie-o dentro de `request` para retomar a prévia. Nessa fase o servidor recusa substituir opções e preço. A prévia não debita nada.
+3. Acrescente `choice` de 0 a 2 para confirmar. O servidor confere novamente a peça, cobra o custo informado, devolve `item` revelado, `remaining`, `cost`, `matches` e `complete`. A posse do estado é do cliente. Ao prosseguir, envie a nova peça e o novo saldo. Uma peça revelada não aceita uma segunda confirmação. Veja os [casos HTTP](../tests/integration/craft-matrix.test.ts).
 
 ## Validação e andamento
 

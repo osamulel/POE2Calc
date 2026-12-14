@@ -9,7 +9,7 @@ import { Header, Modal, Empty, Art, SearchBox, Notice } from '@/components/commo
 import { Configure, GoalDialog, Groups, updateGoals } from '@/components/configure'
 import { SelectItem } from '@/components/common'
 import { ImportEditor, Prices, Offers, Trade, baseInput } from '@/components/inputs'
-import { CoverageInfo, HistoryView, Route } from '@/components/results'
+import { CoverageInfo, HistoryView, Route, Current } from '@/components/results'
 import {
   api,
   className,
@@ -36,7 +36,7 @@ function Browse({ bases, select }: { bases: Base[]; select: (b: Base) => void })
       <div className="catalog-grid">
         {visible.slice(0, view).map((b) => (
           <button key={b.id} className="option" onClick={() => select(b)}>
-            <Art id={b.classId} small />
+            <Art id={b.id} name={b.name} small />
             <span>
               {b.name}
               <small>
@@ -120,7 +120,7 @@ function Workspace() {
   }, [notice, notify])
   function change(f: Form) {
     setForm(f)
-    active(undefined)
+    if (session?.plan || f.classId !== form.classId || f.baseId !== form.baseId) active(undefined)
     report('')
   }
   function select(classId: string, baseId?: string) {
@@ -158,6 +158,13 @@ function Workspace() {
       requestAnimationFrame(() =>
         document.querySelector<HTMLElement>('main [role=alert]')?.scrollIntoView({ block: 'center' }),
       )
+    }
+    if (
+      f.maxStates != null &&
+      (!Number.isInteger(f.maxStates) || f.maxStates < 2 || f.maxStates > 440)
+    ) {
+      warn('Informe um limite de busca entre 2 e 440 estados.')
+      return
     }
     if (!Number.isFinite(f.budget) || f.budget < 0 || f.budget > 1e9) {
       warn('Informe um orçamento válido em Exalted Orbs.')
@@ -304,9 +311,10 @@ function Workspace() {
         remaining: changed ? Math.max(0, session.remaining - fee) : res.remaining,
         step: res.nextStepId,
         current: res.item,
+        matches: outcome.matches,
         logs: [
           ...session.logs,
-          { name: step.name, observed: outcome.label, cost: fee, time: Date.now() },
+          { name: step.name, observed: outcome.label, cost: fee, time: Date.now(), item: res.item },
         ],
         completed: res.decision === 'success',
       }
@@ -316,7 +324,7 @@ function Workspace() {
         window.scrollTo({ top: 0 })
         document.querySelector<HTMLElement>('[data-current-step]')?.focus({ preventScroll: true })
       })
-      if (changed && !next.completed && current.objective === 'chance')
+      if (changed && !next.completed && current.objective === 'chance' && !current.guided)
         void run(
           { prices: session.manual, owned },
           {
@@ -332,6 +340,45 @@ function Workspace() {
     }
   }
   function restore(s: Session) {
+    // Ofertas antigas vinculavam estoque ao índice na lista, que pode ter mudado.
+    if (
+      [
+        ...Object.keys(s.owned),
+        ...Object.keys(s.manual),
+        ...(s.plan?.recipes.flatMap((r) => r.shopping.map((v) => v.id)) ?? []),
+      ].some((id) => /^offer-\d+-/.test(id))
+    ) {
+      const keep = (rows: Record<string, number>) =>
+        Object.fromEntries(Object.entries(rows).filter(([id]) => !/^offer-\d+-/.test(id)))
+      const owned = keep(s.owned),
+        manual = keep(s.manual)
+      const item = s.current === undefined ? s.form.item : (s.current ?? undefined)
+      const form = {
+        ...s.form,
+        item,
+        baseId: item?.baseId ?? s.form.baseId,
+        starts: undefined,
+        budget: s.remaining,
+      }
+      setForm(form)
+      active({
+        ...s,
+        form,
+        owned,
+        manual,
+        plan: undefined,
+        step: undefined,
+        index: 0,
+        checked: [],
+        current: item,
+      })
+      void update({ prices: manual, owned })
+      go('planner')
+      report(
+        'Oferta de uma versão anterior. Reconfirme a peça, seu preço e o estoque antes de recalcular.',
+      )
+      return
+    }
     setForm(s.form)
     active(s)
     if (!s.plan) void update({ prices: s.manual, owned: s.owned })
@@ -390,7 +437,13 @@ function Workspace() {
               editing(i)
               show('goals')
             }}
-            run={() => void run()}
+            run={() =>
+              void run(
+                prefs,
+                form,
+                session && !session.plan && session.logs.length ? session : undefined,
+              )
+            }
             save={() => void persist(fresh())}
             busy={!!busy}
           />
@@ -577,6 +630,16 @@ function Workspace() {
                       {time(entry.time)} · {entry.observed}
                     </small>
                   </span>
+                  {entry.item && (
+                    <details>
+                      <summary>Item após a etapa</summary>
+                      <Current
+                        item={entry.item}
+                        bases={session.plan?.bases ?? cat.bases}
+                        targets={targets}
+                      />
+                    </details>
+                  )}
                   <b className="ml-auto">{ex(entry.cost)}</b>
                 </div>
               ))}

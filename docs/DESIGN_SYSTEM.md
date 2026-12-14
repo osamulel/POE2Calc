@@ -1,6 +1,6 @@
 # Sistema visual do Exile Forge
 
-A referência de implementação é [style.css](../apps/web/app/style.css). A interface combina tipografia editorial, campos compactos e uma ilustração de fantasia para cada grupo de equipamentos disponível. A imagem sugere a categoria. O nome e o texto das propriedades identificam a base e a meta. A marca usa uma bigorna sob uma estrela, dentro de um losango. As três seções numeradas repetem essa geometria.
+A referência de implementação é [style.css](../apps/web/app/style.css). A interface combina tipografia editorial, campos compactos e [arte por ID de item](ICONS.md). Sem arquivo autorizado, a interface exibe uma caixa neutra ao lado do nome. O nome e o texto das propriedades identificam a base e a meta. A marca usa uma bigorna sob uma estrela, dentro de um losango. As três seções numeradas repetem essa geometria.
 
 ## Paleta
 

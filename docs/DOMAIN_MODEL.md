@@ -20,6 +20,26 @@ O planejamento começa com a [versão ativa](../data/reference/version.json), a 
 
 Use o ID interno para localizar a base ou o tier e `resourceId` para o preço de um material. Uma oferta condicionada tem chave própria, como `magic-ornate-greaves-movementvelocity5-ilvl-70`. Sua cotação precisa descrever exatamente o item oferecido. Um preço para a base limpa não precifica a versão mágica. Um preço nulo deixa a ação fora da otimização monetária quando falta comprar unidades.
 
+## Categoria, origem e proteção de uma linha
+
+O [parser](../packages/item-parser/index.ts) guarda o tooltip em `Item.rawText`. Esse registro descreve a importação inicial. A edição manual e as operações seguintes usam os campos estruturados. A categoria vem da coleção em que a linha está armazenada.
+
+| Campo                       | Interpretação e meta                                                                                                                                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `affixes`                   | Cada explícito ocupa uma vaga no lado indicado pelo ID do catálogo. Uma meta pelo ID testa a linha individual, seu tier e seu valor escalar.                                            |
+| `implicits`                 | A meta `implicit` confere o padrão da base e, quando disponível, a linha observada.                                                                                                     |
+| `enchantments` e `socketed` | As metas `enchantment` e `socketed` comparam o texto de cada entrada com `value`. Nenhuma ocupa vaga de afixo.                                                                          |
+| `displayedProperties`       | Propriedades impressas, para conferência. Um total de Spirit exibido não é uma contribuição percentual de Spirit. As metas calculadas de dano físico seguem as regras abaixo.           |
+| `unresolved`                | Texto ambíguo que precisa de revisão em itens mágicos ou raros antes do cálculo. Ao corrigir, atualize também a quantidade de afixos desconhecidos se o cabeçalho já reservou uma vaga. |
+
+Um bloco explícito identificado conserva o trecho em `Affix.rawText`. Nos híbridos, `values` segue a ordem dos números no texto do tier e inclui números fixos. Um híbrido ocupa uma única vaga. A verificação usa as faixas publicadas, sem prever a distribuição conjunta dos valores.
+
+A meta de linha aceita `origin` e `fractured` independentemente. Uma origem omitida na meta aceita qualquer procedência. Na peça, a omissão em planos antigos equivale a `unknown`. A origem incerta não comprova nem exclui uma procedência específica. Uma fratura global sem linha identificada também deixa a proteção individual indeterminada. Corrupção e espelhamento pertencem à peça.
+
+Uma rolagem natural gera `natural`, uma aplicação de essência gera `essence` e a escolha observada no Well gera `desecration`. Uma essência pode conceder um tier também disponível no conjunto natural. O vínculo da essência com a classe e o tier determina essa possibilidade. A importação usa marcadores e cabeçalhos fora do nome entre aspas. Um ID compatível sozinho identifica a linha sem comprovar como foi obtida. Enquanto a linha estiver oculta ou em escolha, `desecrationSide` permite reservar uma vaga no lado conhecido. A reserva substitui a contagem da linha oculta em `unknownAffixes`.
+
+Os [testes de origem](../tests/integration/origins.test.ts) usam uma Shortsword de nível 82 com +237 de precisão e um Rattling Sceptre de nível 82 com um híbrido de Spirit e mana. O [teste de substituição](../tests/crafting/affix-extension.test.ts) verifica também os afixos mantidos e a origem da linha concedida.
+
 ## Estado observado e informações parciais
 
 Cada nó mantém um único item de trabalho e um inventário de recursos. A ausência da peça antes da aquisição e a perda após destruição são representadas por `null`. O saldo ainda disponível distingue reinícios. Uma cópia espelhada se torna o item de trabalho. O motor não vende o original nem credita seu preço. Combinações de vários insumos debitam suas quantidades na mesma transição. Isso cobre receitas de pilhas e bancadas, mas ainda não modela uma coleção arbitrária de peças modificáveis em paralelo.

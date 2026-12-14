@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { optimize, planSchema } from '../../packages/contracts/index.js'
+import { optimize, planSchema, service } from '../../packages/contracts/index.js'
 import { advance } from '../../packages/recipe-generator/index.js'
 import {
   audit,
@@ -202,4 +202,24 @@ describe('Compra de Rough Greaves e reinício com preços de teste', () => {
       }
     }
   })
+})
+
+it('Jade Amulet com pesos incompletos pausa na aplicação sem estimar o acerto', () => {
+  const q = request(fresh(base('Jade Amulet')))
+  const r = optimize(planSchema.parse(q)).recipes.find((r) => r.guided === 'roll' && r.priced)!
+  expect(r.metrics).toBeNull()
+  expect(r.firstAttempt).toBeUndefined()
+  expect(r.attempt?.additional).toBe(1)
+  const step = r.steps[0]
+  const observed = { rarity: 'magic', affixes: [], unknownAffixes: 1 }
+  expect(advance(r, step.id, step.outcomes[0].id, 1)).toMatchObject({
+    decision: 'stop',
+    cost: 1,
+    remaining: 0,
+    item: observed,
+  })
+  expect(() => advance(r, step.id, step.outcomes[0].id, 0)).toThrow(/saldo/)
+  const input = { request: q, actionId: step.actionId }
+  expect(service('validateAction', input)).toMatchObject({ valid: true, observation: true })
+  expect(service('simulate', input)).toMatchObject({ item: observed, observation: true })
 })

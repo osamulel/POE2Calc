@@ -33,6 +33,8 @@ export function physicalBounds(item: Item, ctx: Context, property: string): [num
     item.qualityType ||
     item.unknownAffixes ||
     item.socketed?.length ||
+    item.enchantments?.length ||
+    item.unresolved?.length ||
     item.corrupted ||
     item.implicits?.some((i) => /physical damage/i.test(i))
   )

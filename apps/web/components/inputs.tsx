@@ -1,11 +1,136 @@
+import { searchTargets, targetLabel, lineLabel, origins } from '@/lib/modifiers'
+import type { Affix } from '@core/domain'
 import { useState } from 'react'
 import { Check, ClipboardPaste, ExternalLink, Plus, RefreshCw, X } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from './ui/button'
-import { Notice, SearchBox, Empty } from './common'
+import { Art, Notice, SearchBox, Empty } from './common'
 import { api, ex, fold, time, valueLabels, slug, useCatalog, className } from '@/lib/data'
 import type { Form, Item, Parsed, MarketSnapshot, Inputs, PriceItem, Base, Target } from '@/lib/types'
+
+export function ModifierSelect({
+  label,
+  rows,
+  value,
+  change,
+  well = false,
+}: {
+  label: string
+  rows: Target[]
+  value: string
+  change: (id: string) => void
+  well?: boolean
+}) {
+  const [query, setQuery] = useState('')
+  const options = searchTargets(rows, query)
+  const current = rows.find((t) => t.id === value)
+  return (
+    <div className="flow">
+      <input
+        type="search"
+        aria-label={'Filtrar · ' + label}
+        placeholder="Buscar por fragmentos"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      <label className="field">
+        {label}
+        <select value={value} onChange={(e) => change(e.target.value)}>
+          <option value="">{options.length ? 'Selecione o modificador' : 'Nenhum resultado'}</option>
+          {current && !options.includes(current) && (
+            <option value={value}>Atual · {current.name}</option>
+          )}
+          {options.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.name} ·{' '}
+              {well ? lineLabel({ id: t.id, origin: 'desecration' }, t.mod?.side) : targetLabel(t)}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  )
+}
+
+export function ObservedLine({
+  index,
+  line,
+  rows,
+  change,
+}: {
+  index: number
+  line: Affix
+  rows: Target[]
+  change: (a: Affix) => void
+}) {
+  const mod = rows.find((t) => t.id === line.id)?.mod
+  const tier = mod?.tiers.find((t) => t.id === line.tierId)
+  const count = tier?.min == null ? (tier?.stats?.length ?? 0) : 0
+  return (
+    <fieldset className="flow">
+      <ModifierSelect
+        label={'Opção ' + index}
+        rows={rows}
+        well
+        value={line.id}
+        change={(id) => change({ id })}
+      />
+      {mod && (
+        <label className="field">
+          Tier da opção {index}
+          <select
+            required
+            value={line.tierId ?? ''}
+            onChange={(e) => change({ id: line.id, tierId: e.target.value })}
+          >
+            <option value="">Selecione o tier observado</option>
+            {mod.tiers.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.tier == null ? t.id : 'T' + t.tier} · {t.text ?? mod.name} · nível {t.level}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {tier && tier.min != null && (
+        <label className="field">
+          Valor da opção {index} ({tier.min}–{tier.max})
+          <input
+            type="number"
+            required
+            step="any"
+            min={tier.min}
+            max={tier.max ?? undefined}
+            value={line.value ?? ''}
+            onChange={(e) =>
+              change({ ...line, value: e.target.value === '' ? undefined : +e.target.value })
+            }
+          />
+        </label>
+      )}
+      {count > 0 &&
+        tier?.stats?.map((stat, i) => (
+          <label key={i} className="field">
+            Opção {index} · valor {i + 1} ({stat.min}–{stat.max})
+            <input
+              type="number"
+              step="any"
+              required
+              min={stat.min}
+              max={stat.max}
+              value={Number.isFinite(line.values?.[i]) ? line.values![i] : ''}
+              onChange={(e) => {
+                const values = [...(line.values ?? [])]
+                values[i] = e.target.valueAsNumber
+                change({ ...line, values })
+              }}
+            />
+          </label>
+        ))}
+    </fieldset>
+  )
+}
 
 type EditorProps = {
   form: Form
@@ -47,6 +172,9 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
       const cleaned = {
         ...item,
         name: item.name?.trim() || undefined,
+        implicits: item.implicits?.map((v) => v.trim()).filter(Boolean),
+        enchantments: item.enchantments?.map((v) => v.trim()).filter(Boolean),
+        unresolved: item.unresolved?.map((v) => v.trim()).filter(Boolean),
         socketed: item.socketed?.map((s) => s.trim()).filter(Boolean),
       }
       const { errors } = await api<{ errors: string[] }>('items/validate', { item: cleaned })
@@ -83,6 +211,8 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
   const emptyWell = {
     wellOptions: undefined,
     wellFee: undefined,
+    desecrationMinLevel: undefined,
+    desecrationSide: undefined,
     desecration: undefined,
     unknownAffixes: item?.desecration === 'hidden' ? undefined : item?.unknownAffixes,
   }
@@ -90,7 +220,15 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
   const incomplete =
     choosing &&
     (!item?.wellOptions ||
-      item.wellOptions.some((a) => !a.tierId || a.value == null) ||
+      item.wellOptions.some((a) => {
+        const tier = mods.find((t) => t.id === a.id)?.mod?.tiers.find((t) => t.id === a.tierId)
+        return (
+          !tier ||
+          (tier.min != null
+            ? a.value == null
+            : tier.stats?.some((_, i) => !Number.isFinite(a.values?.[i])))
+        )
+      }) ||
       item.wellFee == null ||
       item.wellFee < 0)
   return (
@@ -128,7 +266,7 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
       {parsed?.warnings.map((w) => (
         <Notice key={w}>{w}</Notice>
       ))}
-      {parsed?.unresolved.length ? (
+      {!item && parsed?.unresolved.length ? (
         <div className="muted">
           Linhas para revisão
           {parsed.unresolved.map((x, i) => (
@@ -138,6 +276,11 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
       ) : null}
       {item && (
         <>
+          <Art
+            small
+            id={item.rarity === 'unique' ? '' : item.baseId}
+            name={item.name || cat.bases.find((b) => b.id === item.baseId)?.name}
+          />
           <div className="fields">
             <label className="field">
               Base
@@ -352,67 +495,17 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
                     Insira apenas as opções que já estão na tela, na ordem exibida. A escolha ocupa a
                     vaga da linha oculta. Adicione os outros afixos do item separadamente.
                   </Notice>
-                  {item.wellOptions?.map((option, i) => {
-                    const target = mods.find((t) => t.id === option.id)
-                    const replace = (a: typeof option) =>
-                      update({ wellOptions: item.wellOptions?.map((old, j) => (j === i ? a : old)) })
-                    return (
-                      <div key={i} className="affix flow">
-                        <label className="field">
-                          Opção {i + 1}
-                          <select value={option.id} onChange={(e) => replace({ id: e.target.value })}>
-                            <option value="">Selecione o modificador</option>
-                            {mods
-                              .filter((t) => t.mod?.source === 'natural' && t.mod.side !== 'other')
-                              .map((t) => (
-                                <option key={t.id} value={t.id}>
-                                  {t.name} · {t.mod?.side === 'prefix' ? 'Prefixo' : 'Sufixo'}
-                                </option>
-                              ))}
-                          </select>
-                        </label>
-                        <div className="fields">
-                          <label className="field">
-                            Tier da opção {i + 1}
-                            <select
-                              value={option.tierId ?? ''}
-                              onChange={(e) => {
-                                const tier = target?.mod?.tiers.find((v) => v.id === e.target.value)
-                                replace({
-                                  id: option.id,
-                                  tierId: tier?.id,
-                                  tier: tier?.tier ?? undefined,
-                                  value:
-                                    tier && tier.min === tier.max ? (tier.min ?? undefined) : undefined,
-                                })
-                              }}
-                            >
-                              <option value="">Selecione</option>
-                              {target?.mod?.tiers.map((m) => (
-                                <option key={m.id} value={m.id}>
-                                  {m.tier ? 'T' + m.tier : m.id} · {m.text}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                          <label className="field">
-                            Valor da opção {i + 1}
-                            <input
-                              type="number"
-                              step="any"
-                              value={option.value ?? ''}
-                              onChange={(e) =>
-                                replace({
-                                  ...option,
-                                  value: e.target.value === '' ? undefined : +e.target.value,
-                                })
-                              }
-                            />
-                          </label>
-                        </div>
-                      </div>
-                    )
-                  })}
+                  {item.wellOptions?.map((line, i) => (
+                    <ObservedLine
+                      key={i}
+                      index={i + 1}
+                      line={line}
+                      rows={mods.filter((t) => t.mod?.source === 'natural' && t.mod.side !== 'other')}
+                      change={(a) =>
+                        update({ wellOptions: item.wellOptions?.map((old, j) => (i === j ? a : old)) })
+                      }
+                    />
+                  ))}
                   <label className="field">
                     Custo adicional para confirmar (ex)
                     <input
@@ -430,9 +523,33 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
               )}
             </>
           )}
-          {item.implicits?.length ? (
-            <p className="muted">Implícitos · {item.implicits.join(', ')}</p>
+          {item.displayedProperties?.length ? (
+            <p className="muted">Propriedades exibidas · {item.displayedProperties.join(' · ')}</p>
           ) : null}
+          <details
+            open={!!item.unresolved?.length || !!item.enchantments?.length || !!item.implicits?.length}
+          >
+            <summary>Implícitos, encantamentos e linhas em revisão</summary>
+            <p className="muted">
+              Use uma linha por efeito. Para corrigir uma linha desconhecida, copie-a para a categoria
+              correspondente ou inclua o afixo abaixo. Remova-a da revisão e confira a contagem de afixos
+              desconhecidos.
+            </p>
+            {(['enchantments', 'implicits', 'unresolved'] as const).map((key) => (
+              <label key={key} className="field">
+                {key === 'enchantments'
+                  ? 'Encantamentos'
+                  : key === 'implicits'
+                    ? 'Implícitos'
+                    : 'Origem desconhecida · revise e classifique as linhas abaixo'}
+                <textarea
+                  value={item[key]?.join('\n') ?? ''}
+                  onChange={(e) => update({ [key]: e.target.value.split('\n') })}
+                />
+              </label>
+            ))}
+          </details>
+
           {item.unknownAffixes && (!item.desecration || item.desecration === 'none') ? (
             <label className="inline-field">
               <span>
@@ -463,7 +580,11 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
             return (
               <div key={i} className="affix">
                 <div className="row">
-                  {target?.name ?? a.id}
+                  <span>
+                    {target?.name ?? a.id}
+                    <small>{lineLabel(a, target?.mod?.side)}</small>
+                    {a.rawText && <small>{a.rawText}</small>}
+                  </span>
                   <Button
                     className="ml-auto"
                     variant="icon"
@@ -473,15 +594,51 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
                     <X />
                   </Button>
                 </div>
+                <label className="field">
+                  Origem do afixo
+                  <select
+                    value={a.origin ?? 'unknown'}
+                    onChange={(e) => modify({ origin: e.target.value as typeof a.origin })}
+                  >
+                    {Object.entries(origins).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                </label>
                 <div className="fields three">
-                  <label className="field">
-                    Valor
-                    <input
-                      type="number"
-                      value={a.value ?? ''}
-                      onChange={(e) => modify({ value: e.target.value ? +e.target.value : undefined })}
-                    />
-                  </label>
+                  {a.values?.length ? (
+                    a.values.map((value, index) => (
+                      <label className="field" key={index}>
+                        Valor {index + 1}
+                        <input
+                          type="number"
+                          step="any"
+                          value={value}
+                          onChange={(e) =>
+                            modify({
+                              values: a.values?.map((v, j) => (j === index ? +e.target.value : v)),
+                            })
+                          }
+                        />
+                      </label>
+                    ))
+                  ) : (
+                    <label className="field">
+                      Valor
+                      <input
+                        type="number"
+                        value={a.value ?? ''}
+                        onChange={(e) =>
+                          modify({
+                            value: e.target.value ? +e.target.value : undefined,
+                            values: undefined,
+                          })
+                        }
+                      />
+                    </label>
+                  )}{' '}
                   <label className="field">
                     Tier
                     <select
@@ -513,20 +670,9 @@ export function ImportEditor({ form, base, initial, offer, confirm }: EditorProp
           })}
           {!!mods.length && item.rarity !== 'normal' && item.rarity !== 'unique' && (
             <div className="row">
-              <select
-                value={selected}
-                aria-label="Adicionar afixo"
-                onChange={(e) => select(e.target.value)}
-              >
-                <option value="">Selecione um afixo</option>
-                {mods.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name} · {t.mod?.side}
-                  </option>
-                ))}
-              </select>
+              <ModifierSelect label="Adicionar afixo" rows={mods} value={selected} change={select} />
               <Button
-                disabled={!selected}
+                disabled={!mods.some((t) => t.id === selected)}
                 variant="outline"
                 onClick={() => {
                   update({ affixes: [...item.affixes, { id: selected }] })
@@ -665,6 +811,7 @@ export function Prices({
           return (
             <div key={k} className="price-row">
               <div>
+                <Art small id={k} name={name} />
                 <strong>{name}</strong>
                 <small>
                   {quote

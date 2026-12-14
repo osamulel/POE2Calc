@@ -1,3 +1,4 @@
+import { observeWell } from './well.js'
 import { contextFor, matches } from '../crafting-engine/targets.js'
 import { weightsFor } from '../crafting-engine/natural.js'
 import { validateWell } from '../crafting-engine/desecration.js'
@@ -9,7 +10,7 @@ import { capabilities, compatible } from '../crafting-engine/capabilities.js'
 import type { Capability } from '../crafting-engine/types.js'
 import { baseSearch, baseSearchSchema, manualPricesSchema } from '../market/index.js'
 import { solve, type Graph } from '../optimization-engine/index.js'
-import { recipeFrom, advance, type Recipe } from '../recipe-generator/index.js'
+import { guidedRecipe, recipeFrom, advance, type Recipe } from '../recipe-generator/index.js'
 import { parseItem, fold } from '../item-parser/index.js'
 import version from '../../data/reference/version.json' with { type: 'json' }
 import { itemSchema, planSchema, actionSchema, listSchema } from './schema.js'
@@ -254,6 +255,41 @@ export function optimize(request: PlanRequest) {
     names.add(signature)
     return true
   })
+  if (result.audit.some((a) => a.status === 'limit')) {
+    for (const recipe of distinct) if (recipe.metrics) recipe.metrics.optimal = false
+  }
+  if (result.guided?.length && !errors.length) {
+    if (result.guided.some((p) => !p.at(-1)!.detail.pause))
+      explanation.push(
+        'Well of Souls disponível como alternativa guiada. A distribuição das ofertas é desconhecida e fica fora da comparação econômica.',
+      )
+    if (result.guided.some((p) => p.at(-1)!.detail.pause))
+      explanation.push(
+        'Rolagens com pesos incompletos exigem observação e ficam fora da comparação econômica.',
+      )
+    for (const path of result.guided) {
+      const recipe = guidedRecipe(path, request, version.patch)
+      distinct.push(recipe)
+      for (const r of recipe.shopping) {
+        resources.set(r.id, { id: r.id, name: r.name })
+        if (r.additional == null && !missingPrices.includes(r.id)) missingPrices.push(r.id)
+      }
+    }
+  }
+  const contexts = new Map<string, ReturnType<typeof contextFor>>()
+  for (const r of distinct)
+    for (const step of r.steps)
+      for (const outcome of step.outcomes) {
+        const item = outcome.after
+        if (!item || item.recovered || item.reshaped) continue
+        let ctx = contexts.get(item.baseId)
+        if (!ctx) {
+          const base = catalog.bases.find((b) => b.id === item.baseId)!
+          ctx = contextFor(base, catalog, request)
+          contexts.set(item.baseId, ctx)
+        }
+        outcome.matches = request.goals.map((g) => matches(item, g, ctx))
+      }
   const baseIds = new Set([
     request.baseId,
     ...distinct.flatMap((r) => r.steps.flatMap((s) => s.outcomes.map((o) => o.after?.baseId))),
@@ -297,6 +333,8 @@ export function service(operation: string, input: unknown): unknown {
       const c = getCatalog()
       return { errors: [...validateItem(item, c), ...validateWell(item, c)] }
     }
+    case 'well':
+      return observeWell(input, getCatalog())
     case 'baseSearch':
       return baseSearch(baseSearchSchema.parse(input))
     case 'optimize':
@@ -323,6 +361,23 @@ export function service(operation: string, input: unknown): unknown {
         Object.hasOwn(result.details, id) && Object.hasOwn(result.details[id]!, actionId)
           ? result.details[id]![actionId]
           : null
+      if (!detail && !result.errors.length) {
+        for (const path of result.guided ?? []) {
+          const index = path.findIndex((s) => s.stateId === id && s.detail.id === actionId)
+          if (index < 0) continue
+          const step = path[index]!
+          const next = path[index + 1]
+          return operation === 'simulate'
+            ? {
+                item: step.after,
+                label: step.detail.labels[0],
+                p: next ? 1 : null,
+                observation: !next,
+                stateId: next?.stateId ?? 'observation',
+              }
+            : { valid: true, action: step.detail, errors: [], observation: !next }
+        }
+      }
       if (!detail || result.errors.length) {
         const errors = result.errors.length
           ? result.errors

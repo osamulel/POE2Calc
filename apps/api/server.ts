@@ -5,6 +5,7 @@ import swagger from '@fastify/swagger'
 import rateLimit from '@fastify/rate-limit'
 import { z } from 'zod'
 import { planSchema, itemSchema, actionSchema } from '../../packages/contracts/schema.js'
+import { wellSchema } from '../../packages/contracts/well.js'
 import { baseSearchSchema } from '../../packages/market/search.js'
 import type { Archive } from '../../packages/database/index.js'
 import { closeThreads } from '../worker/thread.js'
@@ -192,6 +193,12 @@ export async function buildApp({ service, prices, jobs, db, logger = false }: Op
       body({ text: { type: 'string', minLength: 1, maxLength: 65536 } }, 'text'),
     ],
     ['items/validate', 'validate', 'Verificar o item', body({ item: schemaOf(itemSchema) }, 'item')],
+    [
+      'crafting/well',
+      'well',
+      'Verificar opções e confirmar uma escolha no Well of Souls',
+      schemaOf(wellSchema),
+    ],
     ['crafting/validate', 'validateAction', 'Verificar a ação', action],
     ['crafting/simulate', 'simulate', 'Simular uma ação', action],
     ['market/base-search', 'baseSearch', 'Preparar busca no Trade', schemaOf(baseSearchSchema)],

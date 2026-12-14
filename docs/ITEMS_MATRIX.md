@@ -12,14 +12,14 @@ Foram cruzados 865 registros de ação e 56 classes, totalizando 48440 pares. 48
 
 Cada linha de `data/normalized/matrix.csv` remete ao ID em `data/reference/actions.json`, com variante, fontes, acesso, recursos, efeito, distribuição e motivo. “Condicional” significa que há indício de uso nessa classe e que a base e o estado ainda precisam passar pelas regras. Uma classe omitida não implica proibição.
 
-As colunas de validação contabilizam apenas evidências cadastradas em `data/reference/validated-cases.json`, `data/reference/validated-research.json` e, quando presentes, `tests/crafting/validated-engine.json`, `tests/crafting/validated-affix-extension.json`, `tests/crafting/validated-services.json`, `tests/crafting/validated-well.json`, `tests/crafting/validated-catalysts.json` e `tests/integration/qa-cases.json`. Um teste avulso não prova cobertura de toda a classe. Sem caso registrado, uma integração existente continua pendente de auditoria. `data/normalized/coverage.json` lista os IDs sem caso vinculado.
+As colunas de validação contabilizam apenas evidências cadastradas em `data/reference/validated-cases.json`, `data/reference/validated-research.json` e, quando presentes, `tests/crafting/validated-engine.json`, `tests/crafting/validated-affix-extension.json`, `tests/crafting/validated-services.json`, `tests/crafting/validated-well.json`, `tests/crafting/validated-catalysts.json`, `tests/integration/qa-cases.json` e `tests/integration/validated-necromancy.json`. Para Necromancy, os casos verificam a aplicação com o material e a reserva do lado até a observação. A distribuição das ofertas permanece desconhecida. Um teste avulso não prova cobertura de toda a classe. Sem caso registrado, uma integração existente continua pendente de auditoria. `data/normalized/coverage.json` lista os IDs sem caso vinculado.
 
 | Etapa com evidência | Ações com caso | Fração do inventário de ações | Pares com caso |
 |---|---:|---:|---:|
-| engine | 488 | 56.4% | 3584 |
-| planner | 488 | 56.4% | 3584 |
-| tutorial | 488 | 56.4% | 3584 |
-| verified | 486 | 56.2% | 3549 |
+| engine | 490 | 56.6% | 3587 |
+| planner | 490 | 56.6% | 3587 |
+| tutorial | 490 | 56.6% | 3587 |
+| verified | 488 | 56.4% | 3552 |
 
 ## Inventário por classe
 
@@ -31,8 +31,8 @@ As colunas de validação contabilizam apenas evidências cadastradas em `data/r
 | Map Fragments | `AtlasCurrency` | 2 | 0 | 0 | 855 | 10 | 0 |
 | Belts | `Belt` | 15 | 21 | 89 | 766 | 10 | 51 |
 | Body Armours | `Body Armour` | 233 | 47 | 183 | 672 | 10 | 141 |
-| Boots | `Boots` | 134 | 40 | 189 | 666 | 10 | 148 |
-| Bows | `Bow` | 30 | 31 | 198 | 657 | 10 | 152 |
+| Boots | `Boots` | 134 | 40 | 189 | 666 | 10 | 149 |
+| Bows | `Bow` | 30 | 31 | 198 | 657 | 10 | 153 |
 | Breachstones | `Breachstone` | 1 | 0 | 0 | 855 | 10 | 0 |
 | Wombgifts | `BrequelFruit` | 5 | 0 | 0 | 855 | 10 | 0 |
 | Bucklers | `Buckler` | 34 | 19 | 156 | 699 | 10 | 118 |
@@ -60,7 +60,7 @@ As colunas de validação contabilizam apenas evidências cadastradas em `data/r
 | Quivers | `Quiver` | 11 | 16 | 65 | 790 | 10 | 27 |
 | Relics | `Relic` | 7 | 39 | 14 | 841 | 10 | 11 |
 | Rings | `Ring` | 28 | 33 | 106 | 749 | 10 | 66 |
-| Sceptres | `Sceptre` | 15 | 23 | 138 | 717 | 10 | 92 |
+| Sceptres | `Sceptre` | 15 | 23 | 138 | 717 | 10 | 93 |
 | Augment | `SoulCore` | 245 | 0 | 31 | 824 | 10 | 29 |
 | Spears | `Spear` | 30 | 33 | 196 | 659 | 10 | 150 |
 | Stackable Currency | `StackableCurrency` | 271 | 0 | 55 | 800 | 10 | 53 |
@@ -112,7 +112,7 @@ As colunas de validação contabilizam apenas evidências cadastradas em `data/r
 | infusion | 24 | 200 | 0 | 0 |
 | instilling | 1 | 111 | 0 | 1 |
 | jewel-crafting | 26 | 1430 | 0 | 0 |
-| omens | 606 | 1130 | 280 | 149 |
+| omens | 606 | 1130 | 280 | 152 |
 | preview | 27 | 29 | 0 | 0 |
 | quality | 65 | 1671 | 0 | 65 |
 | recombination | 0 | 0 | 56 | 0 |

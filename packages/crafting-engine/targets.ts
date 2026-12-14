@@ -14,9 +14,14 @@ import {
 import { catalystCapabilities } from './catalysts.js'
 import { physicalBounds } from './physical.js'
 import type { Context } from './types.js'
-import { matchesImplicit } from '../item-parser/modifiers.js'
+import { matchesImplicit, validValues } from '../item-parser/modifiers.js'
 
-import { numericProperties, categoricalProperties, validGoalFields } from '../domain/index.js'
+import {
+  essenceTiers,
+  numericProperties,
+  categoricalProperties,
+  validGoalFields,
+} from '../domain/index.js'
 export const properties = new Set([...numericProperties, ...categoricalProperties])
 type Match = boolean | null
 export function groups(mod: Modifier): string[] {
@@ -25,11 +30,23 @@ export function groups(mod: Modifier): string[] {
 export function overlaps(a: Modifier, b: Modifier) {
   return groups(a).some((g) => groups(b).includes(g))
 }
+function reservedSide(item: Item) {
+  return item.desecration === 'hidden' || item.desecration === 'offered'
+    ? item.desecrationSide
+    : undefined
+}
+function uncertainSlots(item: Item) {
+  if (item.desecration === 'offered' || item.desecration === 'hidden') return reservedSide(item) ? 0 : 1
+  return item.unknownAffixes ?? 0
+}
 export function affixCount(item: Item) {
-  return item.affixes.length + (item.unknownAffixes ?? 0)
+  return item.affixes.length + uncertainSlots(item) + Number(!!reservedSide(item))
 }
 export function sideCount(item: Item, ctx: Context, side: Modifier['side']) {
-  return item.affixes.filter((a) => ctx.modifiers.get(a.id)?.side === side).length
+  return (
+    Number(reservedSide(item) === side) +
+    item.affixes.filter((a) => ctx.modifiers.get(a.id)?.side === side).length
+  )
 }
 export function span(goal: Goal, low?: number | null, high?: number | null): Match {
   if (goal.min == null && goal.max == null) return true
@@ -58,6 +75,13 @@ function validValue(t: Tier, value: number) {
 }
 function possibleTiers(mod: Modifier, affix: Affix) {
   return mod.tiers.filter((t) => {
+    if (
+      affix.values &&
+      (!validValues(t, affix.values) ||
+        affix.rolls ||
+        (affix.value != null && affix.values[0] !== affix.value))
+    )
+      return false
     if (affix.rolls && !affix.rolls.some((r) => r.tierId === t.id)) return false
     if (affix.tierId && t.id !== affix.tierId) return false
     if (affix.tier !== undefined && t.tier !== affix.tier) return false
@@ -70,6 +94,13 @@ function modMatch(item: Item, goal: Goal, ctx: Context): Match {
   if (!mod) return false
   const affix = item.affixes.find((a) => a.id === goal.id)
   if (!affix) return item.unknownAffixes ? null : false
+  const origin = affix.origin ?? 'unknown'
+  const uncertainOrigin = goal.origin !== undefined && goal.origin !== 'unknown' && origin === 'unknown'
+  if (goal.origin !== undefined && !uncertainOrigin && goal.origin !== origin) return false
+  const uncertainFracture =
+    goal.fractured !== undefined && !!item.fractured && !item.affixes.some((a) => a.fractured)
+  if (goal.fractured !== undefined && !uncertainFracture && goal.fractured !== !!affix.fractured)
+    return false
   const possibilities = possibleTiers(mod, affix).flatMap((t) =>
     affix.rolls
       ? affix.rolls
@@ -78,7 +109,7 @@ function modMatch(item: Item, goal: Goal, ctx: Context): Match {
       : [tierMeets(t, goal, affix.value)],
   )
   if (!possibilities.length) return null
-  if (possibilities.every((x) => x === true)) return true
+  if (possibilities.every((x) => x === true)) return uncertainOrigin || uncertainFracture ? null : true
   if (possibilities.every((x) => x === false)) return false
   return null
 }
@@ -119,6 +150,8 @@ export function matches(item: Item, goal: Goal, ctx: Context): Match {
       return exact(item.allocation)
     case 'identity':
       return exact(item.name ?? base.name)
+    case 'enchantment':
+      return (item.enchantments ?? []).some(exact)
     case 'socketed':
       return (item.socketed ?? []).some(exact)
     case 'implicit': {
@@ -146,7 +179,7 @@ export function matches(item: Item, goal: Goal, ctx: Context): Match {
     case 'freeSuffixes': {
       const side = goal.id === 'freePrefixes' ? 'prefix' : 'suffix'
       const free = capacity(base, item, side) - sideCount(item, ctx, side)
-      const unknown = item.unknownAffixes ?? 0
+      const unknown = uncertainSlots(item)
       const other = side === 'prefix' ? 'suffix' : 'prefix'
       const otherFree = capacity(base, item, other) - sideCount(item, ctx, other)
       return span(goal, Math.max(0, free - unknown), free - Math.max(0, unknown - otherFree))
@@ -185,9 +218,11 @@ export function satisfies(item: Item, request: PlanRequest, catalog: Catalog) {
 }
 export function checkItem(
   item: Item,
-  { base, modifiers }: Pick<Context, 'base' | 'modifiers'>,
+  { base, modifiers, catalog }: Pick<Context, 'base' | 'modifiers'> & { catalog?: Catalog },
 ): string[] {
   const errors: string[] = []
+  if (item.unresolved?.length && (item.rarity === 'magic' || item.rarity === 'rare'))
+    errors.push('Classifique ou remova da revisão as linhas desconhecidas antes de calcular as vagas.')
   if (item.baseId !== base.id || item.classId !== base.classId)
     errors.push('A base não pertence a esta classe.')
   if (
@@ -271,12 +306,25 @@ export function checkItem(
     errors.push('A quantidade de afixos supera os espaços desta raridade.')
   const occupied = new Set<string>()
   const sides = { prefix: 0, suffix: 0, other: 0 }
+  const reserved = reservedSide(item)
+  if (reserved) sides[reserved]++
+  const revealed = item.affixes.filter((a) => a.origin === 'desecration')
+  if (revealed.length > 1 || (revealed.length > 0 && item.desecration !== 'revealed'))
+    errors.push('Confira a linha revelada por Desecration.')
   for (const affix of item.affixes) {
     const mod = modifiers.get(affix.id)
     if (!mod) {
       errors.push('Afixo incompatível ou fora do catálogo: ' + affix.id)
       continue
     }
+    if (
+      (affix.origin === 'essence' &&
+        mod.source !== 'essence' &&
+        catalog &&
+        !possibleTiers(mod, affix).some((t) => essenceTiers(catalog, base.classId).has(t.id))) ||
+      ((affix.origin === 'natural' || affix.origin === 'desecration') && mod.source !== 'natural')
+    )
+      errors.push('Origem incompatível com ' + mod.name + '.')
     if (groups(mod).some((g) => occupied.has(g)))
       errors.push('Grupo de modificadores repetido: ' + mod.group)
     for (const g of groups(mod)) occupied.add(g)
@@ -319,7 +367,7 @@ export function checkItem(
 export function validateItem(item: Item, catalog: Catalog): string[] {
   const base = catalog.bases.find((b) => b.id === item.baseId)
   return base
-    ? checkItem(item, { base, modifiers: indexModifiers(base, catalog) })
+    ? checkItem(item, { base, catalog, modifiers: indexModifiers(base, catalog) })
     : ['Base desconhecida.']
 }
 export function eligibleModifiers(item: Item, catalog: Catalog): Modifier[] {

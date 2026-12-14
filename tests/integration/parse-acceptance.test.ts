@@ -231,7 +231,8 @@ describe('Agrupamento e preservação de evidência incompleta', () => {
     expect(parsed.item?.affixes).toEqual([])
     expect(parsed.item?.implicits).toHaveLength(2)
     expect(parsed.item?.socketed).toHaveLength(1)
-    expect(parsed.unresolved).toContain('45% increased Spirit')
+    expect(parsed.item?.enchantments).toEqual(['45% increased Spirit'])
+    expect(parsed.unresolved).toEqual([])
   })
   it('preserva linhas desconhecidas antes e depois do ilvl e mesmo em sua ausência', () => {
     const parsed = parse(

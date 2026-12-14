@@ -2,7 +2,7 @@
 
 Planejador de craft de **Path of Exile 2** em português brasileiro. Você define o resultado, traz um item ou compara bases e escolhe entre minimizar o custo adicional médio até o acerto e maximizar a chance de sucesso com um saldo em Exalted Orbs. O motor constrói um grafo de estados, compara políticas e deriva dele a lista de compras e o tutorial. A execução dispensa serviços de IA.
 
-**Versão 0.2.0, cobertura parcial.** A [verificação do patch](docs/GAME_VERSION.md) de 14/12/2026 identificou **1.0.0 Hotfix 9** e **Conquerors of Wraeclast**, liga de comércio. Há 56 categorias, 2.829 bases e recursos, 1.100 famílias de modificadores por conjunto de elegibilidade e 865 registros de ação. A [matriz](docs/ITEMS_MATRIX.md) registra cenários verificados de ponta a ponta em 486 ações. O total de mecânicas do jogo permanece em investigação. Confira os [limites de uso](docs/KNOWN_ISSUES.md) antes de gastar recursos.
+**Versão 0.2.0, cobertura parcial.** A [verificação do patch](docs/GAME_VERSION.md) de 14/12/2026 identificou **1.0.0 Hotfix 9** e **Conquerors of Wraeclast**, liga de comércio. Há 56 categorias, 2.829 bases e recursos, 1.100 famílias de modificadores por conjunto de elegibilidade e 865 registros de ação. A [matriz](docs/ITEMS_MATRIX.md) registra cenários verificados de ponta a ponta em 488 ações. O total de mecânicas do jogo permanece em investigação. Confira os [limites de uso](docs/KNOWN_ISSUES.md) antes de gastar recursos.
 
 [Auditoria dos 63 critérios](docs/ACCEPTANCE.md) · [Reproduzir o cetro](#reproduzir-o-cetro) · [Testar no navegador com GitHub Codespaces](#testar-no-navegador-com-github-codespaces) · [Rodar localmente](#rodar-localmente) · [Primeiro cálculo](#primeiro-cálculo)
 
@@ -56,6 +56,8 @@ Sockets: 2
 O projeto lê rótulos em inglês e parte dos rótulos em português. Prefira nomes de bases em inglês. Confira os campos e corrija linhas ambíguas manualmente. O programa não acessa a sua conta, não compra itens e não controla o cliente do jogo.
 
 ## Reproduzir o cetro
+
+Para o Rattling Sceptre iLvl 60 com +3, dano dos aliados e Spirit puro, consulte a [receita com três metas](docs/CRAFT_VALIDATION.md). Ela inclui o custo da base, a comparação com Exaltation e a decisão no Well of Souls. O exemplo abaixo mantém a regressão original de duas metas.
 
 1. Selecione **Cetros** e **Comparar bases**. Adicione a linha natural **to Level of all Minion Skills** com mínimo 3 e a linha simples **increased Spirit** com mínimo 40. A linha que inclui Mana é um híbrido diferente. Mantenha **Menor custo médio**, informe 200 ex e calcule.
 2. Sem preços, compare as prévias. O **Aromatic Sceptre** mágico de iLvl 59 com apenas +3 já presente permite usar **Perfect Regal Orb**. No modelo comunitário, o afixo de Espírito atende em 400 de 13.800 unidades de peso, cerca de **2,90% na primeira peça**. Em média, são 34,5 tentativas caso sempre seja possível recomprar nas mesmas condições.
