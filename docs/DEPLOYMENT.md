@@ -42,7 +42,9 @@ Ao atualizar o catálogo ou o código, drene o trabalho pendente e reconstrua AP
 | `POSTGRES_PASSWORD` | Exigida no Compose | Senha do usuário de banco criado no primeiro início. |
 | `DATABASE_URL` | Ausente | Conexão PostgreSQL para a persistência e as migrações. |
 | `REDIS_URL` | Ausente | Ativa o BullMQ e exige pelo menos um processo worker da mesma revisão. |
-| `MARKET_DISABLED` | 0 | Valor 1 impede consultas automáticas de mercado. |
+| `MARKET_DISABLED` | 0 | Valor 1 impede consultas automáticas de mercado. As importações locais permanecem disponíveis. |
+| `BASE_LISTINGS_URL` | vazio | Endereço HTTPS configurado na API para uma captura autorizada de [anúncios de PoE 2](MARKET.md#configuração-e-formato). |
+| `NEXT_PUBLIC_ITEM_ART` | on | Defina `off` no build da web e na API para desativar imagens externas e consultas de arte de gemas. Reconstrua a imagem web ao mudar a opção. |
 | `POE_CONCURRENCY` | 2 | Trabalhos simultâneos por worker. A API também limita a análise de textos, simulações e verificações simultâneas a esse número. Intervalo de 1 a 32. |
 | `POE_TIMEOUT_MS` | 60000 | Tempo máximo por cálculo em thread, entre 250 e 600000 ms. |
 | `POE_HEAP_MB` | 512 | Limite de geração antiga do V8 por thread, de 32 a 4096 MiB. Aplique também limites de memória ao contêiner em produção. |

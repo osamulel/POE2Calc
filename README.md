@@ -55,6 +55,12 @@ Sockets: 2
 
 O projeto lê rótulos em inglês e parte dos rótulos em português. Prefira nomes de bases em inglês. Confira os campos e corrija linhas ambíguas manualmente. O programa não acessa a sua conta, não compra itens e não controla o cliente do jogo.
 
+## Usar imagens e observações locais
+
+- Em **Configurar imagens dos itens**, habilite o PoE2DB para ver cetros e outras bases em uso pessoal. As imagens oficiais dos materiais vêm habilitadas. Veja a [cobertura](docs/ICONS.md).
+- Na compra gerada, abra **Cotar base → Importar anúncios**. Cole pelo menos três ofertas comparáveis de vendedores distintos ou cole um [JSON de anúncios](docs/MARKET.md#configuração-e-formato). Confira a mediana e aplique ao plano. A cotação automática durante a busca requer `BASE_LISTINGS_URL` com um feed HTTPS autorizado.
+- Em **Well of Souls**, registre as três opções da primeira revelação, inclusive em tentativas sem acerto. A coleta é opcional e fica no navegador. Com 30 trios comparáveis aparece a estimativa de completar a meta. **Amostra e arquivos do Well** permite baixar, avaliar um JSON ou apagar os registros locais daquela base, nível e ação. Veja as [restrições da amostra](docs/research/REVEAL.md#contrato-seleção-e-incerteza).
+
 ## Reproduzir o cetro
 
 Para o Rattling Sceptre iLvl 60 com +3, dano dos aliados e Spirit puro, consulte a [receita com três metas](docs/CRAFT_VALIDATION.md). Ela inclui o custo da base, a comparação com Exaltation e a decisão no Well of Souls. O exemplo abaixo mantém a regressão original de duas metas.

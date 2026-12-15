@@ -23,10 +23,10 @@ O [relatório integrado](CRAFT_VALIDATION.md) e a [matriz independente](agents/C
 
 | Área | Evidência e limite |
 |---|---|
-| Dados e regras | [Pesquisa do Well](research/REVEAL.md) confrontada com [regras e ofertas inválidas](../tests/crafting/well-eligibility.test.ts) e com os materiais de três classes. Falta a distribuição das ofertas. |
+| Dados e regras | [Pesquisa do Well](research/REVEAL.md) confrontada com [regras e ofertas inválidas](../tests/crafting/well-eligibility.test.ts) e com os materiais de três classes. [Estimativa observacional](../tests/crafting/well-estimate.test.ts) por trio comparável, sem distribuição geral comprovada. |
 | Matemática e busca | QA enumerou os pesos do Exalted e os custos das botas, verificou a única remoção legal nas luvas e repetiu doze entradas do cetro. Uma busca limitada não certifica ótimo. |
-| Mercado e orçamento | [Testes de aquisição](../tests/market/acquisition.test.ts) e [regressão no navegador](../tests/e2e/cetro.spec.ts) conferem preço, posse, iLvl, gastos e histórico. FIN-002 continua dependente de fonte autorizada. |
-| Interface e API | [Busca](../tests/e2e/busca.spec.ts), [origem](../tests/integration/origins.test.ts) e [API](../tests/integration/craft-matrix.test.ts) exercitam IDs, estado parcial e condições de sucesso. O [inventário de imagens](ICONS.md) ainda não contém imagens autorizadas. |
+| Mercado e orçamento | [Testes de aquisição](../tests/market/acquisition.test.ts) e [regressão no navegador](../tests/e2e/cetro.spec.ts) conferem preço, posse, iLvl, gastos e histórico. A [cotação por anúncios](../tests/api/base-quote.test.ts) tem importação local e feed configurável. FIN-002 segue aberta para um provedor contínuo. |
+| Interface e API | [Busca](../tests/e2e/busca.spec.ts), [origem](../tests/integration/origins.test.ts) e [API](../tests/integration/craft-matrix.test.ts) exercitam IDs, estado parcial e condições de sucesso. O [inventário](ICONS.md) cobre 2.059 IDs com URLs, incluindo os 11 itens prioritários. Para 770 gemas há verificação sob demanda, com duas páginas conferidas ao vivo. |
 | Receita final | Mecânicas e QA confirmaram a vaga do terceiro prefixo. A execução em Chromium verifica compra, essência, aplicação, pausa, escolhas e saldo. As rotas com resultado desconhecido ficam fora do ranking. |
 
 ## O teste do cetro e os outros exemplos da seção 4
@@ -206,6 +206,7 @@ Cada tabela segue a ordem do [checklist original](REQUIREMENTS.md#25-critérios-
 
 ## Verificações desta auditoria
 
+- Em 15/12/2026 UTC a [validação complementar](CRAFT_VALIDATION.md#nova-validação-em-15122026-utc) passou em 410 testes Vitest e 19 fluxos no Chromium. A cotação do cetro e a frequência de conclusão do Well foram verificadas com dados sintéticos. As imagens de controle foram conferidas nas fontes reais.
 - Na [integração de craft](CRAFT_VALIDATION.md), passaram 381 testes em 32 arquivos e 15 fluxos em Chromium, incluindo uma [compra com cotação](ux/well-cetro.png), a [retomada do Well](ux/well-escolhas.png) e o caso do valor insuficiente em uma sessão antiga.
 - Li as 27 seções, conferi a presença dos documentos da seção 19 e comparei os critérios com os arquivos, matrizes, testes e contratos em desenvolvimento. O [relatório de validação](VALIDATION.md) registra as verificações consolidadas de cada entrega.
 - Na [rodada integrada](VALIDATION.md), os 343 testes em 27 arquivos passaram com as duas dependências, sem omissões. O [teste conjunto de Redis e PostgreSQL](../tests/api/redis.test.ts) usou instâncias isoladas. Os 11 fluxos de navegador passaram tanto no build local como no Compose.

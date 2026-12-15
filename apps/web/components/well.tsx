@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { WellStats } from './well-stats'
+import { reveal, recordSample } from '@/lib/well-history'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Affix } from '@core/domain'
 import { api, describe, ex } from '@/lib/data'
 import type { Item, Modifier, Session, Target } from '@/lib/types'
@@ -49,6 +51,9 @@ export function Well({
   targets: Target[]
   update: (s: Session) => void
 }) {
+  const [record, setRecord] = useState(false)
+  const client = useQueryClient()
+  const scope = reveal(s)
   const current = s.current!
   const offered = current.desecration === 'offered'
   const request = {
@@ -82,6 +87,14 @@ export function Well({
     try {
       if (choice == null) {
         const preview = await api<Preview>('crafting/well', { request, options, fee: Number(fee) })
+        if (record && scope) {
+          try {
+            await recordSample(s, preview.item)
+            await client.invalidateQueries({ queryKey: ['well-history', scope.key] })
+          } catch {
+            report('As opções foram validadas, mas o navegador não conseguiu guardar a amostra.')
+          }
+        }
         update({ ...s, current: preview.item, step: null })
       } else {
         const result = await api<Confirmation>('crafting/well', { request, choice })
@@ -158,6 +171,13 @@ export function Well({
               onChange={(e) => setFee(e.target.value)}
             />
           </label>
+          {scope && (
+            <label className="check">
+              <input type="checkbox" checked={record} onChange={(e) => setRecord(e.target.checked)} />
+              Registrar esta primeira oferta sem renovação na amostra local, mesmo se nenhuma opção
+              atender à meta.
+            </label>
+          )}
           <Button type="submit" disabled={busy || options.some((a) => !a.tierId)}>
             Conferir as três opções
           </Button>
@@ -190,6 +210,7 @@ export function Well({
           ))}
         </>
       )}
+      <WellStats s={s} />
     </section>
   )
 }

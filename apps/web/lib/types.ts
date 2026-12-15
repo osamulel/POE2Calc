@@ -1,3 +1,4 @@
+import type { Estimates } from './estimates'
 import type { Base, Item, Modifier, PlanRequest, Goal, ItemClass } from '@core/domain'
 import type { PlanResult } from '@core/contracts'
 import type { Recipe } from '@core/recipe-generator'
@@ -49,6 +50,7 @@ export type Session = {
   matches?: (boolean | null)[]
   completed?: boolean
   origin?: string
+  estimates?: Estimates
   manual: Record<string, number>
   owned: Record<string, number>
   marketTime?: string | null
@@ -71,4 +73,5 @@ export type Sheet =
 export type Target = { id: string; name: string; mod?: Modifier; cap?: Capability }
 export type View = 'planner' | 'catalog' | 'history' | 'result' | 'assistant' | 'shopping'
 export type PriceItem = { id: string; name: string }
+export type RunInputs = Inputs & { estimates?: Estimates }
 export type Inputs = { prices: Record<string, number>; owned: Record<string, number> }

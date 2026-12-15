@@ -1,5 +1,6 @@
 import { it, expect } from 'vitest'
-import { getCatalog } from '../../packages/game-data/index.js'
+import { measureWell } from '../../packages/contracts/well.js'
+import { getCatalog, catalogVersion } from '../../packages/game-data/index.js'
 import type { Item, PlanRequest, Modifier } from '../../packages/domain/index.js'
 import { desecrate, wellCandidates, validateWell } from '../../packages/crafting-engine/desecration.js'
 import { contextFor, achieved, affixCount, sideCount } from '../../packages/crafting-engine/targets.js'
@@ -143,6 +144,22 @@ it.each([
     wellFee: 0,
     wellOptions: options.slice(0, 3),
   }
+  const actionId = actions.find((a) => a.name.includes('Preserved'))!.id
+  const { patch } = catalogVersion
+  const observations = Array.from({ length: 30 }, (_, i) => ({
+    id: String(i),
+    patch,
+    actionId,
+    firstReveal: true,
+    item: { ...offer, wellOptions: i < 9 ? offer.wellOptions : options.slice(1, 4) },
+  }))
+  expect(
+    measureWell(
+      { request: { ...local.request, baseId: base.id, item: h }, actionId, observations },
+      catalog,
+      patch,
+    ),
+  ).toMatchObject({ hits: 9, attempts: 30, probability: 0.3 })
   expect(desecrate(offer, local, () => {}).map((a) => achieved(a.outcomes[0]!.item!, local))).toEqual([
     true,
     false,

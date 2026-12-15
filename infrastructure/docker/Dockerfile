@@ -15,6 +15,7 @@ CMD ["node", "--import", "tsx", "apps/worker/index.ts"]
 
 FROM workspace AS web-build
 ARG API_ORIGIN=http://api:3001
+ARG NEXT_PUBLIC_ITEM_ART=on
 ENV API_ORIGIN=$API_ORIGIN NEXT_TELEMETRY_DISABLED=1 POE_STANDALONE=1
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store pnpm install --frozen-lockfile \
     && pnpm --filter @poe2/web build \

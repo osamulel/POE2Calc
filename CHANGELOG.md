@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## Em desenvolvimento · 15/12/2026 UTC
+
+- Imagens oficiais para 642 IDs e opção pessoal para mais 1.417. A prévia consulta e confere as 770 gemas restantes conforme a seleção. [Cobertura e capturas](docs/ICONS.md).
+- [Cotação de bases](docs/MARKET.md) por anúncios importados ou feed HTTPS configurável, com recálculo, origem, amostra, dispersão e validade.
+- [Estimativa observacional do Well](docs/research/REVEAL.md) com histórico local opcional de trios completos, arquivo JSON, reavaliação por meta, deduplicação e intervalo de Wilson.
+
 ## Em desenvolvimento · 14/12/2026
 
 - Desecration direcionada em rotas de afixos, escolha no Well validada no servidor, retomada no navegador e replanejamento com saldo e estoque. Rolagens naturais sem pesos completos podem terminar em uma pausa para reimportação.

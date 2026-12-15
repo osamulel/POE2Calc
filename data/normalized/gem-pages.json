@@ -1,0 +1,3086 @@
+{
+  "patch": "1.0.0 Hotfix 9",
+  "build": "1.0.0.2.8",
+  "gemPages": {
+    "Metadata/Items/Gems/SkillGemLeapSlam": {
+      "page": "Leap_Slam",
+      "art": "Art/2DItems/Gems/New/LeapSlamSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemShieldCharge": {
+      "page": "Shield_Charge",
+      "art": "Art/2DItems/Gems/New/SuperchargedShieldChargeSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemRaiseZombie": {
+      "page": "Raise_Zombie",
+      "art": "Art/2DItems/Gems/New/WitchRaiseZombieSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemDetonateDead": {
+      "page": "Detonate_Dead",
+      "art": "Art/2DItems/Gems/New/WitchDetonateDeadSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFlickerStrike": {
+      "page": "Flicker_Strike",
+      "art": "Art/2DItems/Gems/New/FlickerStrikeTeleportSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSpark": {
+      "page": "Spark",
+      "art": "Art/2DItems/Gems/New/SparkSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFrostWall": {
+      "page": "Frost_Wall",
+      "art": "Art/2DItems/Gems/New/FrostWallSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemTemporalChains": {
+      "page": "Temporal_Chains",
+      "art": "Art/2DItems/Gems/New/TemporalChainsSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEnfeeble": {
+      "page": "Enfeeble",
+      "art": "Art/2DItems/Gems/New/WitchEnfeebleSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSnipersMark": {
+      "page": "Snipers_Mark",
+      "art": "Art/2DItems/Gems/New/SnipersMarkSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemDespair": {
+      "page": "Despair",
+      "art": "Art/2DItems/Gems/New/WitchDespairSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemLightningWarp": {
+      "page": "Lightning_Warp",
+      "art": "Art/2DItems/Gems/New/LightningWarpSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSkeletalReaver": {
+      "page": "Skeletal_Reaver",
+      "art": "Art/2DItems/Gems/New/WitchReaverSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSkeletalBrute": {
+      "page": "Skeletal_Brute",
+      "art": "Art/2DItems/Gems/New/WitchBruteSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSkeletalSniper": {
+      "page": "Skeletal_Sniper",
+      "art": "Art/2DItems/Gems/New/WitchArcherSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSkeletalFrostMage": {
+      "page": "Skeletal_Frost_Mage",
+      "art": "Art/2DItems/Gems/New/WitchFrostSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSkeletalStormMage": {
+      "page": "Skeletal_Storm_Mage",
+      "art": "Art/2DItems/Gems/New/WitchStormSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSkeletalArsonist": {
+      "page": "Skeletal_Arsonist",
+      "art": "Art/2DItems/Gems/New/WitchArsonistSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSkeletalCleric": {
+      "page": "Skeletal_Cleric",
+      "art": "Art/2DItems/Gems/New/WitchClericSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemArmourBreaker": {
+      "page": "Armour_Breaker",
+      "art": "Art/2DItems/Gems/New/HeavyStrikeSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemRainOfArrows": {
+      "page": "Rain_of_Arrows",
+      "art": "Art/2DItems/Gems/New/RangerRainOfArrowsSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFirestorm": {
+      "page": "Firestorm",
+      "art": "Art/2DItems/Gems/New/WitchFirestormSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFallingThunder": {
+      "page": "Falling_Thunder",
+      "art": "Art/2DItems/Gems/New/LightningStrikeSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemLightningArrow": {
+      "page": "Lightning_Arrow",
+      "art": "Art/2DItems/Gems/New/LightningArrowSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemArc": {
+      "page": "Arc",
+      "art": "Art/2DItems/Gems/New/ArcSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemShockwaveTotem": {
+      "page": "Shockwave_Totem",
+      "art": "Art/2DItems/Gems/New/ShockwaveTotemSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemArcticArmour": {
+      "page": "Arctic_Armour",
+      "art": "Art/2DItems/Gems/New/ArcticArmourSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemIncinerate": {
+      "page": "Incinerate",
+      "art": "Art/2DItems/Gems/New/IncinerateSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSoulExtraction": {
+      "page": "Soul_Extraction",
+      "art": "Art/2DItems/Gems/New/WitchBlightSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFlameblast": {
+      "page": "Flameblast",
+      "art": "Art/2DItems/Gems/New/FlameblastSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBarrage": {
+      "page": "Barrage",
+      "art": "Art/2DItems/Gems/New/RangerBarrageSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBallLightning": {
+      "page": "Ball_Lightning",
+      "art": "Art/2DItems/Gems/New/BallLightningSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBoneOffering": {
+      "page": "Bone_Offering",
+      "art": "Art/2DItems/Gems/New/WitchBoneOfferingSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemHeraldOfAsh": {
+      "page": "Herald_of_Ash",
+      "art": "Art/2DItems/Gems/New/HeraldofAshSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemHeraldOfIce": {
+      "page": "Herald_of_Ice",
+      "art": "Art/2DItems/Gems/New/HeraldofIceSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemHeraldOfThunder": {
+      "page": "Herald_of_Thunder",
+      "art": "Art/2DItems/Gems/New/HeraldofThunderSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemInfernalCry": {
+      "page": "Infernal_Cry",
+      "art": "Art/2DItems/Gems/New/InfernalCrySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSeismicCry": {
+      "page": "Seismic_Cry",
+      "art": "Art/2DItems/Gems/New/SeismicCrySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemRollingMagma": {
+      "page": "Rolling_Magma",
+      "art": "Art/2DItems/Gems/New/DruidRollingMagmaSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFrostBomb": {
+      "page": "Frost_Bomb",
+      "art": "Art/2DItems/Gems/New/FrostBombSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemOrbOfStorms": {
+      "page": "Orb_of_Storms",
+      "art": "Art/2DItems/Gems/New/OrbOfStormsSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEarthquake": {
+      "page": "Earthquake",
+      "art": "Art/2DItems/Gems/New/EarthquakeSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemContagion": {
+      "page": "Contagion",
+      "art": "Art/2DItems/Gems/New/WitchContagionSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEssenceDrain": {
+      "page": "Essence_Drain",
+      "art": "Art/2DItems/Gems/New/WitchEssenceDrainSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSunder": {
+      "page": "Sunder",
+      "art": "Art/2DItems/Gems/New/SunderSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFrostbolt": {
+      "page": "Frostbolt",
+      "art": "Art/2DItems/Gems/New/FrostBoltSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemVulnerability": {
+      "page": "Vulnerability",
+      "art": "Art/2DItems/Gems/New/WitchVulnerabilitySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemPlagueBearer": {
+      "page": "Plague_Bearer",
+      "art": "Art/2DItems/Gems/New/PlagueBearerSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemArtilleryBallista": {
+      "page": "Siege_Ballista",
+      "art": "Art/2DItems/Gems/New/ArtilleryBallistaSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEarthshatter": {
+      "page": "Earthshatter",
+      "art": "Art/2DItems/Gems/New/EarthshatterSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFlameWall": {
+      "page": "Flame_Wall",
+      "art": "Art/2DItems/Gems/New/FlameWallSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemHexblast": {
+      "page": "Hexblast",
+      "art": "Art/2DItems/Gems/New/WitchHexblastSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBoneshatter": {
+      "page": "Boneshatter",
+      "art": "Art/2DItems/Gems/New/BoneshatterSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEyeOfWinter": {
+      "page": "Eye_of_Winter",
+      "art": "Art/2DItems/Gems/New/EyeOfWinterSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemTornado": {
+      "page": "Tornado",
+      "art": "Art/2DItems/Gems/New/TornadoSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemLightningConduit": {
+      "page": "Lightning_Conduit",
+      "art": "Art/2DItems/Gems/New/LightningConduitSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemVolcanicFissure": {
+      "page": "Volcanic_Fissure",
+      "art": "Art/2DItems/Gems/New/VolcanicFissureSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemRapidAssault": {
+      "page": "Rapid_Assault",
+      "art": "Art/2DItems/Gems/New/RapidAssaultSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemDisengage": {
+      "page": "Disengage",
+      "art": "Art/2DItems/Gems/New/ImpaleSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBloodHunt": {
+      "page": "Blood_Hunt",
+      "art": "Art/2DItems/Gems/New/HuntressBloodHuntSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWhirlingSlash": {
+      "page": "Whirling_Slash",
+      "art": "Art/2DItems/Gems/New/WhirlingSlashSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSpearfield": {
+      "page": "Spearfield",
+      "art": "Art/2DItems/Gems/New/SpearFieldSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemLightningSpear": {
+      "page": "Lightning_Spear",
+      "art": "Art/2DItems/Gems/New/StormSpearSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemGlacialLance": {
+      "page": "Glacial_Lance",
+      "art": "Art/2DItems/Gems/New/GlacialLanceSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWhirlingAssault": {
+      "page": "Whirling_Assault",
+      "art": "Art/2DItems/Gems/New/WhirlingAssaultSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemRollingSlam": {
+      "page": "Rolling_Slam",
+      "art": "Art/2DItems/Gems/New/DoubleSlamSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEscapeShot": {
+      "page": "Escape_Shot",
+      "art": "Art/2DItems/Gems/New/FrostEscapeSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSuperchargedSlam": {
+      "page": "Supercharged_Slam",
+      "art": "Art/2DItems/Gems/New/SuperchargedSlamSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWindBlast": {
+      "page": "Wind_Blast",
+      "art": "Art/2DItems/Gems/New/GaleStrikeSwingSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWaveOfFrost": {
+      "page": "Wave_of_Frost",
+      "art": "Art/2DItems/Gems/New/FreezingBackflipSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemIceStrike": {
+      "page": "Ice_Strike",
+      "art": "Art/2DItems/Gems/New/ComboAttackSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemGlacialCascade": {
+      "page": "Glacial_Cascade",
+      "art": "Art/2DItems/Gems/New/GlacialCascadeSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemComet": {
+      "page": "Comet",
+      "art": "Art/2DItems/Gems/New/CometSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemViperStrike": {
+      "page": "Viper_Strike",
+      "art": "Art/2DItems/Gems/New/ShadowVirulentStrikeSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemRipwireBallista": {
+      "page": "Artillery_Ballista",
+      "art": "Art/2DItems/Gems/New/RipwireBallistaSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemManaTempest": {
+      "page": "Mana_Tempest",
+      "art": "Art/2DItems/Gems/New/ManaTempestSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemKillingPalm": {
+      "page": "Killing_Palm",
+      "art": "Art/2DItems/Gems/New/KillingPalmSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemShatteringPalm": {
+      "page": "Shattering_Palm",
+      "art": "Art/2DItems/Gems/New/ShatteringPalmSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemVolcano": {
+      "page": "Volcano",
+      "art": "Art/2DItems/Gems/New/VolcanoSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWolfPack": {
+      "page": "Wolf_Pack",
+      "art": "Art/2DItems/Gems/New/SummonWolfSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSpiralVolley": {
+      "page": "Spiral_Volley",
+      "art": "Art/2DItems/Gems/New/RangerSpiralVolleySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEarthrend": {
+      "page": "Earthrend",
+      "art": "Art/2DItems/Gems/New/DuelistBuriedBladesGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBladePlunge": {
+      "page": "Blade_Plunge",
+      "art": "Art/2DItems/Gems/New/DuelistPlungingBladeGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWolfPounce": {
+      "page": "Pounce",
+      "art": "Art/2DItems/Gems/New/WolfLeapAttackSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBearRampage": {
+      "page": "Rampage",
+      "art": "Art/2DItems/Gems/New/BearRampagelSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemThunderstorm": {
+      "page": "Thunderstorm",
+      "art": "Art/2DItems/Gems/New/LightningStormSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEssenceHarvest": {
+      "page": "Essence_Harvest",
+      "art": "Art/2DItems/Gems/New/NewSupport/EssenceHarvestSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFuriousSlam": {
+      "page": "Furious_Slam",
+      "art": "Art/2DItems/Gems/New/BearSlamlSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFerociousRoar": {
+      "page": "Ferocious_Roar",
+      "art": "Art/2DItems/Gems/New/BearWarcryMetaSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemCastOnElementalAilment": {
+      "page": "Cast_on_Elemental_Ailment",
+      "art": "Art/2DItems/Gems/New/CastonFreezeShockIgniteMetaSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemCastOnCritical": {
+      "page": "Cast_on_Critical",
+      "art": "Art/2DItems/Gems/New/CastOnCritMetaSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBarrierInvocation": {
+      "page": "Barrier_Invocation",
+      "art": "Art/2DItems/Gems/New/BarrierInvocationSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemCastOnDodge": {
+      "page": "Cast_on_Dodge",
+      "art": "Art/2DItems/Gems/New/CastOnDodgeRollSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemLingeringIllusion": {
+      "page": "Lingering_Illusion",
+      "art": "Art/2DItems/Gems/New/LingeringIllusionSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemGhostDance": {
+      "page": "Ghost_Dance",
+      "art": "Art/2DItems/Gems/New/GhostDanceSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBindSpectre": {
+      "page": "Bind_Spectre",
+      "art": "Art/2DItems/Gems/New/WitchBindSpectreSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemAncestralWarriorTotem": {
+      "page": "Ancestral_Warrior_Totem",
+      "art": "Art/2DItems/Gems/New/AncestralWarriorTotemSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSpellTotem": {
+      "page": "Spell_Totem",
+      "art": "Art/2DItems/Gems/New/DruidSpellTotemSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemPainOffering": {
+      "page": "Pain_Offering",
+      "art": "Art/2DItems/Gems/New/WitchPainOfferingSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemTempestFlurry": {
+      "page": "Tempest_Flurry",
+      "art": "Art/2DItems/Gems/New/TempestFlurrySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemStaggeringPalm": {
+      "page": "Staggering_Palm",
+      "art": "Art/2DItems/Gems/New/WindPalmSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemChargedStaff": {
+      "page": "Charged_Staff",
+      "art": "Art/2DItems/Gems/New/ChargedStaffSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemSiphoningStrike": {
+      "page": "Siphoning_Strike",
+      "art": "Art/2DItems/Gems/New/SiphoningStrikeSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemTempestBell": {
+      "page": "Tempest_Bell",
+      "art": "Art/2DItems/Gems/New/TempestBellSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemMoltenForge": {
+      "page": "Molten_Forge",
+      "art": "Art/2DItems/Gems/New/AnvilofFaithSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFrozenLocus": {
+      "page": "Frozen_Locus",
+      "art": "Art/2DItems/Gems/New/IceAmbushSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemBonestorm": {
+      "page": "Bonestorm",
+      "art": "Art/2DItems/Gems/New/WitchBoneStormSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemBoneCage": {
+      "page": "Bone_Cage",
+      "art": "Art/2DItems/Gems/New/WitchBoneCageSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemUnearth": {
+      "page": "Unearth",
+      "art": "Art/2DItems/Gems/New/WitchUnearthSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemDetonatingArrow": {
+      "page": "Detonating_Arrow",
+      "art": "Art/2DItems/Gems/New/DetonatingArrowSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemPoisonBurstArrow": {
+      "page": "Poisonburst_Arrow",
+      "art": "Art/2DItems/Gems/New/RangerPoisonArrowSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemToxicGrowth": {
+      "page": "Toxic_Growth",
+      "art": "Art/2DItems/Gems/New/PoisonBloomSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemStormcallerArrow": {
+      "page": "Stormcaller_Arrow",
+      "art": "Art/2DItems/Gems/New/ShockingArrowSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemLightningRod": {
+      "page": "Lightning_Rod",
+      "art": "Art/2DItems/Gems/New/RangerLightningRodRainSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemSnipe": {
+      "page": "Snipe",
+      "art": "Art/2DItems/Gems/New/RangerSnipeSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemGasArrow": {
+      "page": "Gas_Arrow",
+      "art": "Art/2DItems/Gems/New/GasCloudArrowSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFireball": {
+      "page": "Fireball",
+      "art": "Art/2DItems/Gems/New/GreaterFireballSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemElectrocutingArrow": {
+      "page": "Electrocuting_Arrow",
+      "art": "Art/2DItems/Gems/New/ElectrocutingRodSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemColdSnap": {
+      "page": "Snap",
+      "art": "Art/2DItems/Gems/New/ColdSnapSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemPerfectStrike": {
+      "page": "Perfect_Strike",
+      "art": "Art/2DItems/Gems/New/PerfectStrikeSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemResonatingShield": {
+      "page": "Resonating_Shield",
+      "art": "Art/2DItems/Gems/New/ResonatingShieldSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemManaRemnants": {
+      "page": "Mana_Remnants",
+      "art": "Art/2DItems/Gems/New/EnergyRemnantsSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemMagmaBarrier": {
+      "page": "Magma_Barrier",
+      "art": "Art/2DItems/Gems/New/MagmaBarrierSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemArcaneParry": {
+      "page": "Arcane_Parry",
+      "art": "Art/2DItems/Gems/New/DuelistArcaneParrySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemVineArrow": {
+      "page": "Vine_Arrow",
+      "art": "Art/2DItems/Gems/New/PoisonVineSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemRhoaMount": {
+      "page": "Rhoa_Mount",
+      "art": "Art/2DItems/Gems/New/RhoaMountSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemIgnition": {
+      "page": "Ignite_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/IgnitionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemIgnitionTwo": {
+      "page": "Ignite_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/IgnitionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemIgnitionThree": {
+      "page": "Ignite_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/IgnitionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBludgeon": {
+      "page": "Knockback",
+      "art": "Art/2DItems/Gems/New/NewSupport/KnockbackSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOverpower": {
+      "page": "Stun_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/OverpowerSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOverpowerTwo": {
+      "page": "Stun_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/OverpowerSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOverpowerThree": {
+      "page": "Relentless_Stun",
+      "art": "Art/2DItems/Gems/New/NewSupport/OverpowerSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPersistence": {
+      "page": "Prolonged_Duration_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/MoreDurationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPersistenceTwo": {
+      "page": "Prolonged_Duration_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/MoreDurationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFastForward": {
+      "page": "Compressed_Duration_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/LessDurationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFastForwardTwo": {
+      "page": "Compressed_Duration_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/LessDurationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemRage": {
+      "page": "Rage_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/RageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemRageTwo": {
+      "page": "Rage_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/RageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemRageThree": {
+      "page": "Rage_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/RageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLifetap": {
+      "page": "Lifetap",
+      "art": "Art/2DItems/Gems/New/NewSupport/BloodMagicSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExecute": {
+      "page": "Execute_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExecuteSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExecuteTwo": {
+      "page": "Execute_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExecuteSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExecuteThree": {
+      "page": "Execute_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExecuteSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSearingFlame": {
+      "page": "Searing_Flame_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/SearingFlameSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSearingFlameTwo": {
+      "page": "Searing_Flame_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/SearingFlameSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSearingFlameThree": {
+      "page": "Searing_Flame_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/SearingFlameSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBehead": {
+      "page": "Behead_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/BeheadSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBeheadTwo": {
+      "page": "Behead_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/BeheadSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemJaggedGround": {
+      "page": "Jagged_Ground",
+      "art": "Art/2DItems/Gems/New/NewSupport/JaggedGroundSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemJaggedGroundTwo": {
+      "page": "Tectonic_Ground",
+      "art": "Art/2DItems/Gems/New/NewSupport/JaggedGroundSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExploitWeakness": {
+      "page": "Exploit_Weakness",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExploitWeaknessSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemImpactShockwave": {
+      "page": "Impact_Shockwave",
+      "art": "Art/2DItems/Gems/New/NewSupport/ImpactShockwaveSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFireExposure": {
+      "page": "Fire_Exposure",
+      "art": "Art/2DItems/Gems/New/NewSupport/FireExposureSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEnragedWarcry": {
+      "page": "Enraged_Warcry_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/EnragedWarcrySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEnragedWarcryTwo": {
+      "page": "Enraged_Warcry_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/EnragedWarcrySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFistOfWar": {
+      "page": "Fist_of_War_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/FistofWarSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFistOfWarTwo": {
+      "page": "Fist_of_War_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/FistofWarSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFistOfWarThree": {
+      "page": "Fist_of_War_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/FistofWarSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFireAncestralBoost": {
+      "page": "Ancestral_Inferno",
+      "art": "Art/2DItems/Gems/New/NewSupport/InfernalAncestorsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemHeavySwing": {
+      "page": "Heavy_Swing",
+      "art": "Art/2DItems/Gems/New/NewSupport/MeleePhysicalDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLifeThief": {
+      "page": "Life_Leech_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/LifeLeechSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLifeThiefTwo": {
+      "page": "Life_Leech_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/LifeLeechSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLifeThiefThree": {
+      "page": "Life_Leech_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/LifeLeechSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBrutality": {
+      "page": "Brutality_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBrutalityTwo": {
+      "page": "Brutality_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBrutalityThree": {
+      "page": "Pure_Brutality",
+      "art": "Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMeatShield": {
+      "page": "Meat_Shield_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/MeatShieldSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo": {
+      "page": "Meat_Shield_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/MeatShieldSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBreakEndurance": {
+      "page": "Break_Endurance",
+      "art": "Art/2DItems/Gems/New/NewSupport/BreakEnduranceSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEternalFlame": {
+      "page": "Eternal_Flame_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/EternalFlameSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEternalFlameTwo": {
+      "page": "Eternal_Flame_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/EternalFlameSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEternalFlameThree": {
+      "page": "Inferno",
+      "art": "Art/2DItems/Gems/New/NewSupport/InfernoSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemInfernalLegion": {
+      "page": "Infernal_Legion_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/InfernalLegionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemInfernalLegionTwo": {
+      "page": "Infernal_Legion_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/InfernalLegionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFireInfusion": {
+      "page": "Fire_Attunement",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedFireDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemInspiration": {
+      "page": "Efficiency_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/InspirationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemInspirationTwo": {
+      "page": "Efficiency_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/InspirationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemImmolate": {
+      "page": "Immolate",
+      "art": "Art/2DItems/Gems/New/NewSupport/ImmolationSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRagingCry": {
+      "page": "Raging_Cry",
+      "art": "Art/2DItems/Gems/New/NewSupport/RagingCrySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDemolisher": {
+      "page": "Armour_Demolisher_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/IncreasedArmourBreakSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDemolisherTwo": {
+      "page": "Armour_Demolisher_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/IncreasedArmourBreakSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRageforged": {
+      "page": "Rageforged_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/RageforgedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRageforgedTwo": {
+      "page": "Rageforged_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/RageforgedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemArmourExplosion": {
+      "page": "Armour_Explosion",
+      "art": "Art/2DItems/Gems/New/NewSupport/ArmourExplosionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemArmourImplosion": {
+      "page": "Armour_Implosion",
+      "art": "Art/2DItems/Gems/New/NewSupport/ArmourImplosionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemStompingGround": {
+      "page": "Stomping_Ground",
+      "art": "Art/2DItems/Gems/New/NewSupport/StompingGroundSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCorruptingCry": {
+      "page": "Corrupting_Cry_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/CorruptingCrySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCorruptingCryTwo": {
+      "page": "Corrupting_Cry_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/CorruptingCrySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDeepCuts": {
+      "page": "Deep_Cuts_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/DeepCutsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDeepCutsTwo": {
+      "page": "Deep_Cuts_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/DeepCutsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRupture": {
+      "page": "Compound_Fracture",
+      "art": "Art/2DItems/Gems/New/NewSupport/RuptureSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPrimalArmament": {
+      "page": "Elemental_Armament_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo": {
+      "page": "Elemental_Armament_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPrimalArmamentThree": {
+      "page": "Elemental_Confluence",
+      "art": "Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemVitality": {
+      "page": "Vitality_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/VitalitySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemVitalityTwo": {
+      "page": "Vitality_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/VitalitySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemHerbalism": {
+      "page": "Herbalism_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/HerbalismSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemHerbalismTwo": {
+      "page": "Herbalism_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/HerbalismSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCannibalism": {
+      "page": "Cannibalism_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/CannibalismSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCannibalismTwo": {
+      "page": "Cannibalism_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/CannibalismSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAftershock": {
+      "page": "Aftershock_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/AftershockSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAftershockTwo": {
+      "page": "Aftershock_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/AftershockSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSlamAftershocks": {
+      "page": "Tectonic_Slams",
+      "art": "Art/2DItems/Gems/New/NewSupport/CascadingSlamsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemConduction": {
+      "page": "Shock",
+      "art": "Art/2DItems/Gems/New/NewSupport/ConductionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPierce": {
+      "page": "Pierce_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/PierceSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPierceTwo": {
+      "page": "Pierce_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/PierceSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPierceThree": {
+      "page": "Pierce_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/PierceSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemScattershot": {
+      "page": "Multishot_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/MultipleProjectilesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemScattershotTwo": {
+      "page": "Multishot_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/MultipleProjectilesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemNovaProjectiles": {
+      "page": "Nova_Projectiles",
+      "art": "Art/2DItems/Gems/New/NewSupport/NovaProjectilesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMaim": {
+      "page": "Maim",
+      "art": "Art/2DItems/Gems/New/NewSupport/MaimSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBlind": {
+      "page": "Surprise_Attack",
+      "art": "Art/2DItems/Gems/New/NewSupport/BlindSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBlindTwo": {
+      "page": "Blinding_Potency",
+      "art": "Art/2DItems/Gems/New/NewSupport/BlindSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAcceleration": {
+      "page": "Projectile_Acceleration",
+      "art": "Art/2DItems/Gems/New/NewSupport/FasterProjectilesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAccelerationTwo": {
+      "page": "Phasing",
+      "art": "Art/2DItems/Gems/New/NewSupport/FasterProjectilesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDeceleration": {
+      "page": "Heavy_Projectiles_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/SlowerProjectilesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDecelerationTwo": {
+      "page": "Heavy_Projectiles_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/SlowerProjectilesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemElectrocute": {
+      "page": "Electrocute",
+      "art": "Art/2DItems/Gems/New/NewSupport/ElectrocuteSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOverabundance": {
+      "page": "Overabundance_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/IncreaseLimitSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOverabundanceTwo": {
+      "page": "Overabundance_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/IncreaseLimitSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMobility": {
+      "page": "Mobility",
+      "art": "Art/2DItems/Gems/New/NewSupport/MobilitySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOvercharge": {
+      "page": "Overamplification",
+      "art": "Art/2DItems/Gems/New/NewSupport/OverchargeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAmplification": {
+      "page": "Amplification",
+      "art": "Art/2DItems/Gems/New/NewSupport/OverchargeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPerpetualCharge": {
+      "page": "Perpetual_Charge",
+      "art": "Art/2DItems/Gems/New/NewSupport/PerpetualChargeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPin": {
+      "page": "Pin",
+      "art": "Art/2DItems/Gems/New/NewSupport/PinSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemChain": {
+      "page": "Chain_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChainSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemChainTwo": {
+      "page": "Chain_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChainSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemChainThree": {
+      "page": "Chain_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChainSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLightningExposure": {
+      "page": "Lightning_Exposure",
+      "art": "Art/2DItems/Gems/New/NewSupport/LightningExposureSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSecondWind": {
+      "page": "Second_Wind_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/SecondWindSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSecondWindTwo": {
+      "page": "Second_Wind_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/SecondWindSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSecondWindThree": {
+      "page": "Second_Wind_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/SecondWindSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemNeuralOverload": {
+      "page": "Neural_Overload",
+      "art": "Art/2DItems/Gems/New/NewSupport/NeuralOverloadSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBurstingPlague": {
+      "page": "Bursting_Plague",
+      "art": "Art/2DItems/Gems/New/NewSupport/BurstingPlagueSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDeadlyHeralds": {
+      "page": "Deadly_Herald",
+      "art": "Art/2DItems/Gems/New/NewSupport/DeadlyHeraldSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCorrosion": {
+      "page": "Corrosion",
+      "art": "Art/2DItems/Gems/New/NewSupport/CorrosionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFork": {
+      "page": "Fork",
+      "art": "Art/2DItems/Gems/New/NewSupport/ForkSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBounty": {
+      "page": "Bounty",
+      "art": "Art/2DItems/Gems/New/NewSupport/LifeFlaskSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLastingShock": {
+      "page": "Lasting_Shock",
+      "art": "Art/2DItems/Gems/New/NewSupport/LastingShockSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLightningInfusion": {
+      "page": "Lightning_Attunement",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedLightningDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLifeDrain": {
+      "page": "Life_Drain",
+      "art": "Art/2DItems/Gems/New/NewSupport/LifeOnCullSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSoulDrain": {
+      "page": "Soul_Drain",
+      "art": "Art/2DItems/Gems/New/NewSupport/ManaOnCullSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMartialTempo": {
+      "page": "Rapid_Attacks_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/FasterAttackSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMartialTempoTwo": {
+      "page": "Rapid_Attacks_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/FasterAttackSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBullseye": {
+      "page": "Heightened_Accuracy_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/AdditionalAccuracySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBullseyeTwo": {
+      "page": "Heightened_Accuracy_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/AdditionalAccuracySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemInnervate": {
+      "page": "Innervate",
+      "art": "Art/2DItems/Gems/New/NewSupport/InnervateSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemProfusion": {
+      "page": "Charge_Profusion_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/MultipleChargesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemProfusionTwo": {
+      "page": "Charge_Profusion_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/MultipleChargesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemComorbidity": {
+      "page": "Escalating_Poison",
+      "art": "Art/2DItems/Gems/New/NewSupport/MultiplePoisonSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMomentum": {
+      "page": "Momentum",
+      "art": "Art/2DItems/Gems/New/NewSupport/MomentumSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCrescendo": {
+      "page": "Crescendo_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExtendedComboSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCrescendoTwo": {
+      "page": "Crescendo_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExtendedComboSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCrescendoThree": {
+      "page": "Ancestral_Crescendo",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExtendedComboSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDeadlyPoison": {
+      "page": "Deadly_Poison_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/DeadlyPoisonSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDeadlyPoisonTwo": {
+      "page": "Deadly_Poison_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/DeadlyPoisonSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemWindowOfOpportunity": {
+      "page": "Window_of_Opportunity_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/WindowOfOpportunitySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemWindowOfOpportunityTwo": {
+      "page": "Window_of_Opportunity_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/WindowOfOpportunitySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSwiftAffliction": {
+      "page": "Swift_Affliction_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/SwiftAfflictionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSwiftAfflictionTwo": {
+      "page": "Swift_Affliction_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/SwiftAfflictionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSwiftAfflictionThree": {
+      "page": "Acute_Affliction",
+      "art": "Art/2DItems/Gems/New/NewSupport/SwiftAfflictionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemComboFinisher": {
+      "page": "Combo_Finisher_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ComboFinisherSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemComboFinisherTwo": {
+      "page": "Combo_Finisher_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ComboFinisherSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEncumbrance": {
+      "page": "Slow_Potency",
+      "art": "Art/2DItems/Gems/New/NewSupport/EncumberanceSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLongshot": {
+      "page": "Longshot_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/FarCombatSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLongshotTwo": {
+      "page": "Longshot_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/FarCombatSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCullingStrike": {
+      "page": "Culling_Strike_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/CullingStrikeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCullingStrikeTwo": {
+      "page": "Culling_Strike_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/CullingStrikeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBreakPosture": {
+      "page": "Break_Posture",
+      "art": "Art/2DItems/Gems/New/NewSupport/DazedBreakSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemIngenuity": {
+      "page": "Cooldown_Recovery_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/CooldownReductionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemIngenuityTwo": {
+      "page": "Cooldown_Recovery_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/CooldownReductionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPrecision": {
+      "page": "Precision_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/PrecisionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPrecisionTwo": {
+      "page": "Precision_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/PrecisionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemGlaciation": {
+      "page": "Freeze",
+      "art": "Art/2DItems/Gems/New/NewSupport/HypothermiaSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemWildfire": {
+      "page": "Wildfire",
+      "art": "Art/2DItems/Gems/New/NewSupport/IgniteProliferationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFrostNexus": {
+      "page": "Frost_Nexus",
+      "art": "Art/2DItems/Gems/New/NewSupport/FrozenNexusSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCoursingCurrent": {
+      "page": "Shock_Conduction_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ShockingProliferationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMagnifiedEffect": {
+      "page": "Magnified_Area_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/IncreasedAreaOfEffectSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo": {
+      "page": "Magnified_Area_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/IncreasedAreaOfEffectSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemConcentratedEffect": {
+      "page": "Concentrated_Area",
+      "art": "Art/2DItems/Gems/New/NewSupport/ConcentratedEffectSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSpellEcho": {
+      "page": "Spell_Echo",
+      "art": "Art/2DItems/Gems/New/NewSupport/SpellEchoSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExpand": {
+      "page": "Expand",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExpandSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemUnleash": {
+      "page": "Unleash",
+      "art": "Art/2DItems/Gems/New/NewSupport/UnleashSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAmbush": {
+      "page": "Find_Weakness",
+      "art": "Art/2DItems/Gems/New/NewSupport/AmbushSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBitingFrost": {
+      "page": "Biting_Frost_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/BitingFrostSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBitingFrostTwo": {
+      "page": "Biting_Frost_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/BitingFrostSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemWitheringTouch": {
+      "page": "Withering_Touch",
+      "art": "Art/2DItems/Gems/New/NewSupport/WitheringTouchSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemHourglass": {
+      "page": "Hourglass",
+      "art": "Art/2DItems/Gems/New/NewSupport/HourglassSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFortress": {
+      "page": "Fortress_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/WallFortressSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFortressTwo": {
+      "page": "Fortress_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/WallFortressSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemColdExposure": {
+      "page": "Cold_Exposure",
+      "art": "Art/2DItems/Gems/New/NewSupport/ColdExposureSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFieryDeath": {
+      "page": "Fiery_Death",
+      "art": "Art/2DItems/Gems/New/NewSupport/FieryDeathSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCombustion": {
+      "page": "Combustion",
+      "art": "Art/2DItems/Gems/New/NewSupport/ImmolationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFrostfire": {
+      "page": "Frostfire",
+      "art": "Art/2DItems/Gems/New/NewSupport/FrostfireSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemStormfire": {
+      "page": "Stormfire",
+      "art": "Art/2DItems/Gems/New/NewSupport/StormfireSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemElementalDischarge": {
+      "page": "Elemental_Discharge",
+      "art": "Art/2DItems/Gems/New/NewSupport/ElementalDischargeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemManaFlare": {
+      "page": "Mana_Flare",
+      "art": "Art/2DItems/Gems/New/NewSupport/ManaFlareSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemHexBloom": {
+      "page": "Hex_Bloom",
+      "art": "Art/2DItems/Gems/New/NewSupport/HexBloomSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSoulThief": {
+      "page": "Mana_Leech",
+      "art": "Art/2DItems/Gems/New/NewSupport/ManaLeechSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemElementalFocus": {
+      "page": "Elemental_Focus",
+      "art": "Art/2DItems/Gems/New/NewSupport/ElementalFocusSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemElementalArmy": {
+      "page": "Elemental_Army",
+      "art": "Art/2DItems/Gems/New/NewSupport/ElementalArmySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemMinionInstability": {
+      "page": "Minion_Instability",
+      "art": "Art/2DItems/Gems/New/NewSupport/MinionInstabilitySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDeepFreeze": {
+      "page": "Deep_Freeze",
+      "art": "Art/2DItems/Gems/New/NewSupport/DeepFreezeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFeedingFrenzy": {
+      "page": "Feeding_Frenzy_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/FeedingFrenzySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo": {
+      "page": "Feeding_Frenzy_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/FeedingFrenzySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemArcaneSurge": {
+      "page": "Arcane_Surge",
+      "art": "Art/2DItems/Gems/New/NewSupport/ArcaneSurgeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemHeightenedCurse": {
+      "page": "Heightened_Curse",
+      "art": "Art/2DItems/Gems/New/NewSupport/CurseEffectSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCorpseConservation": {
+      "page": "Corpse_Conservation",
+      "art": "Art/2DItems/Gems/New/NewSupport/CorpseConservationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemColdInfusion": {
+      "page": "Cold_Attunement",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedColdDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemArcaneTempo": {
+      "page": "Rapid_Casting_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/FasterCastSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemArcaneTempoTwo": {
+      "page": "Rapid_Casting_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/FasterCastSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemArcaneTempoThree": {
+      "page": "Shifting_Rapid_Casting",
+      "art": "Art/2DItems/Gems/New/NewSupport/FasterCastSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDecayingHex": {
+      "page": "Decaying_Hex",
+      "art": "Art/2DItems/Gems/New/NewSupport/CorpseConservationSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemWastingHex": {
+      "page": "Wasting_Hex",
+      "art": "Art/2DItems/Gems/New/NewSupport/CorpseConservationSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemFocusedCurse": {
+      "page": "Focused_Curse",
+      "art": "Art/2DItems/Gems/New/NewSupport/FocusedHexSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRitualisticCurse": {
+      "page": "Ritualistic_Curse",
+      "art": "Art/2DItems/Gems/New/NewSupport/RitualisticCurseSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemLastGasp": {
+      "page": "Last_Gasp",
+      "art": "Art/2DItems/Gems/New/NewSupport/LastGaspSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemControlledDestruction": {
+      "page": "Controlled_Destruction",
+      "art": "Art/2DItems/Gems/New/NewSupport/ControlledDestructionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemImpendingDoom": {
+      "page": "Impending_Doom",
+      "art": "Art/2DItems/Gems/New/NewSupport/ImpendingDoomSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSupercritical": {
+      "page": "Supercritical",
+      "art": "Art/2DItems/Gems/New/NewSupport/IncreasedCriticalDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemIceBite": {
+      "page": "Ice_Bite_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/IceBiteSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemIceBiteTwo": {
+      "page": "Ice_Bite_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/IceBiteSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemChaosInfusion": {
+      "page": "Chaos_Attunement",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedChaosDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFireMastery": {
+      "page": "Fire_Mastery",
+      "art": "Art/2DItems/Gems/New/NewSupport/FireMasterySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemColdMastery": {
+      "page": "Cold_Mastery",
+      "art": "Art/2DItems/Gems/New/NewSupport/ColdMasterySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLightningMastery": {
+      "page": "Lightning_Mastery",
+      "art": "Art/2DItems/Gems/New/NewSupport/LightningMasterySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemChaosMastery": {
+      "page": "Chaos_Mastery",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChaosMasterySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPhysicalMastery": {
+      "page": "Physical_Mastery",
+      "art": "Art/2DItems/Gems/New/NewSupport/PhysicalMasterySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMinionMastery": {
+      "page": "Minion_Mastery",
+      "art": "Art/2DItems/Gems/New/NewSupport/PhysicalMasterySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemChaoticFreeze": {
+      "page": "Chaotic_Freeze",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChaoticFreezeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemIntenseAgony": {
+      "page": "Intense_Agony",
+      "art": "Art/2DItems/Gems/New/NewSupport/IntenseAgonySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDrainAilments": {
+      "page": "Drain_Ailments",
+      "art": "Art/2DItems/Gems/New/NewSupport/DrainAfflictionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSpellCascade": {
+      "page": "Spell_Cascade",
+      "art": "Art/2DItems/Gems/New/NewSupport/SpellCascadeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCursedGround": {
+      "page": "Cursed_Ground",
+      "art": "Art/2DItems/Gems/New/NewSupport/CursedGroundSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemClarity": {
+      "page": "Clarity_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ClaritySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemClarityTwo": {
+      "page": "Clarity_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ClaritySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemRagingSpirits": {
+      "page": "Raging_Spirits",
+      "art": "Art/2DItems/Gems/New/WitchReservationRagingSpiritsSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemTwister": {
+      "page": "Twister",
+      "art": "Art/2DItems/Gems/New/TwisterSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemExplosiveSpear": {
+      "page": "Explosive_Spear",
+      "art": "Art/2DItems/Gems/New/RemoteMineSpearSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemThunderousLeap": {
+      "page": "Thunderous_Leap",
+      "art": "Art/2DItems/Gems/New/ThunderousLeapSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWindDancer": {
+      "page": "Wind_Dancer",
+      "art": "Art/2DItems/Gems/New/WindDancerSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemProfaneRitual": {
+      "page": "Profane_Ritual",
+      "art": "Art/2DItems/Gems/New/WitchProfaneRitualSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemSoulOffering": {
+      "page": "Soul_Offering",
+      "art": "Art/2DItems/Gems/New/WitchPowerOfferingSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemDarkEffigy": {
+      "page": "Dark_Effigy",
+      "art": "Art/2DItems/Gems/New/WitchDarkEffigySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemGrimFeast": {
+      "page": "Grim_Feast",
+      "art": "Art/2DItems/Gems/New/WitchGrimFeastSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemCastOnMinionDeath": {
+      "page": "Cast_on_Minion_Death",
+      "art": "Art/2DItems/Gems/New/CastOnCritMinionDeathSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemScavengedPlating": {
+      "page": "Scavenged_Plating",
+      "art": "Art/2DItems/Gems/New/ScavengedPlatingSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemBlink": {
+      "page": "Blink",
+      "art": "Art/2DItems/Gems/New/BlinkReservationSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemMoltenBlast": {
+      "page": "Molten_Blast",
+      "art": "Art/2DItems/Gems/New/BruteMoltenBlastSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemHammerOfTheGods": {
+      "page": "Hammer_of_the_Gods",
+      "art": "Art/2DItems/Gems/New/HammerOfTheGodsSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemLivingBombPlayer": {
+      "page": "Living_Bomb",
+      "art": "Art/2DItems/Gems/New/LivingBombSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemStampede": {
+      "page": "Stampede",
+      "art": "Art/2DItems/Gems/New/StampedeSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemShieldWall": {
+      "page": "Shield_Wall",
+      "art": "Art/2DItems/Gems/New/BruteShieldWallSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFortifyingCry": {
+      "page": "Fortifying_Cry",
+      "art": "Art/2DItems/Gems/New/WarriorShieldingCrySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEmberFusillade": {
+      "page": "Ember_Fusillade",
+      "art": "Art/2DItems/Gems/New/BlazingClusterSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemHighVelocityRounds": {
+      "page": "High_Velocity_Rounds",
+      "art": "Art/2DItems/Gems/New/PowerShotPhysicalSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFragmentationRounds": {
+      "page": "Fragmentation_Rounds",
+      "art": "Art/2DItems/Gems/New/BurstShotPhysicalSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemSiegeCascade": {
+      "page": "Siege_Cascade",
+      "art": "Art/2DItems/Gems/New/SiegeCascadePhysicalSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemArmourPiercingRounds": {
+      "page": "Armour_Piercing_Rounds",
+      "art": "Art/2DItems/Gems/New/RapidShotPhysicalSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemExplosiveShot": {
+      "page": "Explosive_Shot",
+      "art": "Art/2DItems/Gems/New/PowerShotIncendiarySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemIncendiaryShot": {
+      "page": "Incendiary_Shot",
+      "art": "Art/2DItems/Gems/New/BurstShotIncendiarySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemRapidShot": {
+      "page": "Rapid_Shot",
+      "art": "Art/2DItems/Gems/New/RapidShotIncendiarySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemGlacialBolt": {
+      "page": "Glacial_Bolt",
+      "art": "Art/2DItems/Gems/New/PowerShotPermafrostSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemPermafrostBolts": {
+      "page": "Permafrost_Bolts",
+      "art": "Art/2DItems/Gems/New/BurstShotPermafrostSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemHailstormRounds": {
+      "page": "Hailstorm_Rounds",
+      "art": "Art/2DItems/Gems/New/SiegeCascadePermafrostSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemIceShards": {
+      "page": "Ice_Shards",
+      "art": "Art/2DItems/Gems/New/RapidShotPermafrostSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemPlasmaBlast": {
+      "page": "Plasma_Blast",
+      "art": "Art/2DItems/Gems/New/PowerShotStormblastSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemGalvanicShards": {
+      "page": "Shockburst_Shards",
+      "art": "Art/2DItems/Gems/New/BurstShotStormblastSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemStormblastBolts": {
+      "page": "Stormblast_Bolts",
+      "art": "Art/2DItems/Gems/New/SiegeCascadeStormblastSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemShockburstRounds": {
+      "page": "Galvanic_Rounds",
+      "art": "Art/2DItems/Gems/New/RapidShotStormblastSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemShockchainArrow": {
+      "page": "Shockchain_Arrow",
+      "art": "Art/2DItems/Gems/New/RangerShockchainArrowSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemVaultingImpact": {
+      "page": "Vaulting_Impact",
+      "art": "Art/2DItems/Gems/New/VaultingImpactSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemStormWave": {
+      "page": "Storm_Wave",
+      "art": "Art/2DItems/Gems/New/StormWaveSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemMantraOfDestruction": {
+      "page": "Mantra_of_Destruction",
+      "art": "Art/2DItems/Gems/New/MantraOfDestructionSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemIceShot": {
+      "page": "Ice_Shot",
+      "art": "Art/2DItems/Gems/New/IceShotSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWarBanner": {
+      "page": "War_Banner",
+      "art": "Art/2DItems/Gems/New/WarBannerSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemDefianceBanner": {
+      "page": "Defiance_Banner",
+      "art": "Art/2DItems/Gems/New/DefianceBannerSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFreezingMark": {
+      "page": "Freezing_Mark",
+      "art": "Art/2DItems/Gems/New/FreezingMarkSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemVoltaicMark": {
+      "page": "Voltaic_Mark",
+      "art": "Art/2DItems/Gems/New/ShockingMarkSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemHandOfChayula": {
+      "page": "Hand_of_Chayula",
+      "art": "Art/2DItems/Gems/New/AcolyteOfChayulaSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemTimeOfNeed": {
+      "page": "Time_of_Need",
+      "art": "Art/2DItems/Gems/New/TimeOfNeedSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemElementalInvocation": {
+      "page": "Elemental_Invocation",
+      "art": "Art/2DItems/Gems/New/ElementalInvocationMetaSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemExplosiveGrenade": {
+      "page": "Explosive_Grenade",
+      "art": "Art/2DItems/Gems/New/ExplosiveGrenadeMercGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFlashGrenade": {
+      "page": "Flash_Grenade",
+      "art": "Art/2DItems/Gems/New/FlashbangGrenadeMercGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemOilGrenade": {
+      "page": "Oil_Grenade",
+      "art": "Art/2DItems/Gems/New/OilGrenadeMercGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemGasGrenade": {
+      "page": "Gas_Grenade",
+      "art": "Art/2DItems/Gems/New/ToxicGrenadeMercGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemVoltaicGrenade": {
+      "page": "Voltaic_Grenade",
+      "art": "Art/2DItems/Gems/New/ShockGrenadeMercGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemAttrition": {
+      "page": "Attrition",
+      "art": "Art/2DItems/Gems/New/AttritionSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemElementalConflux": {
+      "page": "Elemental_Conflux",
+      "art": "Art/2DItems/Gems/New/ElementalConfluxSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemEmergencyReload": {
+      "page": "Emergency_Reload",
+      "art": "Art/2DItems/Gems/New/EmergencyReloadMercGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFontofBlood": {
+      "page": "Font_of_Blood",
+      "art": "Art/2DItems/Gems/New/NewSupport/FontOfBloodSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFontofMana": {
+      "page": "Font_of_Mana",
+      "art": "Art/2DItems/Gems/New/NewSupport/ManaFountainSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemClusterGrenade": {
+      "page": "Cluster_Grenade",
+      "art": "Art/2DItems/Gems/New/ClusterGrenadeSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemDreadBanner": {
+      "page": "Dread_Banner",
+      "art": "Art/2DItems/Gems/New/DreadBannerSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemTornadoShot": {
+      "page": "Tornado_Shot",
+      "art": "Art/2DItems/Gems/New/TornadoShotSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemChargeInfusion": {
+      "page": "Charge_Regulation",
+      "art": "Art/2DItems/Gems/New/ChargeMasterySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemHolyDescent": {
+      "page": "Holy_Descent",
+      "art": "Art/2DItems/Gems/New/NewSupport/HolyDescentSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBurningInscription": {
+      "page": "Burning_Inscription",
+      "art": "Art/2DItems/Gems/New/NewSupport/BurningRunesSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemShardScavenger": {
+      "page": "Shard_Scavenger",
+      "art": "Art/2DItems/Gems/New/ShardDespoilerSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDoubleBarrel": {
+      "page": "Double_Barrel_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/DoubleBarrelSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDoubleBarrelTwo": {
+      "page": "Double_Barrel_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/DoubleBarrelSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDoubleBarrelThree": {
+      "page": "Double_Barrel_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/DoubleBarrelSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAmmoConservation": {
+      "page": "Ammo_Conservation_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChanceToNotConsumeAmmoSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAmmoConservationTwo": {
+      "page": "Ammo_Conservation_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChanceToNotConsumeAmmoSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAmmoConservationThree": {
+      "page": "Measured_Ammo_Conservation",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChanceToNotConsumeAmmoSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemNimbleReload": {
+      "page": "Nimble_Reload",
+      "art": "Art/2DItems/Gems/New/NewSupport/ReloadSpeedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemFreshClip": {
+      "page": "Fresh_Clip",
+      "art": "Art/2DItems/Gems/New/NewSupport/DamagePerBoltReloadedRecentlySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemFreshClipTwo": {
+      "page": "Rapid_Clip",
+      "art": "Art/2DItems/Gems/New/NewSupport/DamagePerBoltReloadedRecentlySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSacrificialLamb": {
+      "page": "Sacrificial_Lamb_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/SacrificialLambSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSacrificialLambTwo": {
+      "page": "Sacrificial_Lamb_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/SacrificialLambSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemOverwhelmingPresence": {
+      "page": "Overwhelming_Presence",
+      "art": "Art/2DItems/Gems/New/OverwhelmingPressureSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemAlchemistsBoon": {
+      "page": "Alchemists_Boon",
+      "art": "Art/2DItems/Gems/New/AlchemistsBoonSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemReapersInvocation": {
+      "page": "Reapers_Invocation",
+      "art": "Art/2DItems/Gems/New/MeleeKillInvocationSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemSacrifice": {
+      "page": "Sacrifice",
+      "art": "Art/2DItems/Gems/New/HarvesterSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemArchmage": {
+      "page": "Archmage",
+      "art": "Art/2DItems/Gems/New/ArchmageSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemMagneticSalvo": {
+      "page": "Magnetic_Salvo",
+      "art": "Art/2DItems/Gems/New/RangerMagneticSalvoSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFreezingSalvo": {
+      "page": "Freezing_Salvo",
+      "art": "Art/2DItems/Gems/New/RangerFreezingSalvoSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemBerserk": {
+      "page": "Berserk",
+      "art": "Art/2DItems/Gems/New/BeserkSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemHeraldOfPlague": {
+      "page": "Herald_of_Plague",
+      "art": "Art/2DItems/Gems/New/HeraldOfAgonySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemHeraldOfBlood": {
+      "page": "Herald_of_Blood",
+      "art": "Art/2DItems/Gems/New/HeraldofBloodSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWitheringPresence": {
+      "page": "Withering_Presence",
+      "art": "Art/2DItems/Gems/New/WitchWitheringPresenceSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemRavenousSwarm": {
+      "page": "Ravenous_Swarm",
+      "art": "Art/2DItems/Gems/New/WitchRavenousSwarmSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemMirageArcher": {
+      "page": "Projected_Mirage",
+      "art": "Art/2DItems/Gems/New/LingeringMirageSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemCombatFrenzy": {
+      "page": "Combat_Frenzy",
+      "art": "Art/2DItems/Gems/New/RangerCombatFrenzySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemGatheringStorm": {
+      "page": "Gathering_Storm",
+      "art": "Art/2DItems/Gems/New/GatheringStormSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemUpheaval": {
+      "page": "Upheaval",
+      "art": "Art/2DItems/Gems/New/NewSupport/UpheavalSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemUpheavalTwo": {
+      "page": "Seismic_Upheaval",
+      "art": "Art/2DItems/Gems/New/NewSupport/UpheavalSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRicochet": {
+      "page": "Ricochet_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/TerrainChainSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRicochetTwo": {
+      "page": "Ricochet_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/TerrainChainSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAncestralUrgency": {
+      "page": "Urgent_Totems_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/TotemPlacementSpeedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAncestralUrgencyTwo": {
+      "page": "Urgent_Totems_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/TotemPlacementSpeedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemLongFuse": {
+      "page": "Long_Fuse_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/LongFuseSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemLongFuseTwo": {
+      "page": "Long_Fuse_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/LongFuseSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemPayload": {
+      "page": "Payload",
+      "art": "Art/2DItems/Gems/New/NewSupport/PayloadSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemStripAway": {
+      "page": "Potent_Exposure",
+      "art": "Art/2DItems/Gems/New/NewSupport/StripAwaySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemConsideredCasting": {
+      "page": "Considered_Casting",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedConsideredCastingSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemWildshards": {
+      "page": "Wildshards_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/WildshardsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemWildshardsTwo": {
+      "page": "Wildshards_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/WildshardsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemIcicle": {
+      "page": "Icicle",
+      "art": "Art/2DItems/Gems/New/NewSupport/IceCrystalLessLifeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemGlacier": {
+      "page": "Glacier",
+      "art": "Art/2DItems/Gems/New/NewSupport/IceCrystalMoreLifeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemHeft": {
+      "page": "Heft",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedHeftSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemRisingTempest": {
+      "page": "Rising_Tempest",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedTempestTempoSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemExtraction": {
+      "page": "Extraction",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExtractionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAstralProjection": {
+      "page": "Astral_Projection",
+      "art": "Art/2DItems/Gems/New/NewSupport/AstralProjectionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemPracticedCombo": {
+      "page": "Practiced_Combo",
+      "art": "Art/2DItems/Gems/New/NewSupport/PracticedComboSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCulmination": {
+      "page": "Culmination_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/CulminationSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCulminationTwo": {
+      "page": "Culmination_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/CulminationSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemExpanse": {
+      "page": "Expanse",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExecrateSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemEnergyRetention": {
+      "page": "Energy_Retention",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedEnergyRetentionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAblation": {
+      "page": "Sacrificial_Offering",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedAblationSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDanseMacabre": {
+      "page": "Danse_Macabre",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedDanseMacabreSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCapacitor": {
+      "page": "Energy_Capacitor",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedCapacitorSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemImpetus": {
+      "page": "Boundless_Energy_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedImpetusSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemImpetusTwo": {
+      "page": "Boundless_Energy_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/AddedImpetusSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDissipate": {
+      "page": "Harmonic_Remnants_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/RushedRemnantsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDissipateTwo": {
+      "page": "Harmonic_Remnants_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/RushedRemnantsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemFluke": {
+      "page": "Fluke",
+      "art": "Art/2DItems/Gems/New/NewSupport/RandomisedTriggerSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemZenith": {
+      "page": "Zenith_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ManatenanceSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemZenithTwo": {
+      "page": "Zenith_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ManatenanceSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBidding": {
+      "page": "Bidding_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/BiddingSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBiddingTwo": {
+      "page": "Bidding_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/BiddingSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBiddingThree": {
+      "page": "Masters_Will",
+      "art": "Art/2DItems/Gems/New/NewSupport/BiddingSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAdhere": {
+      "page": "Adhesive_Grenades_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/StickyBombSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAdhereTwo": {
+      "page": "Adhesive_Grenades_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/StickyBombSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRetaliate": {
+      "page": "Retaliate_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/SteelyNerveSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRetaliateTwo": {
+      "page": "Retaliate_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/SteelyNerveSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSalvo": {
+      "page": "Salvo",
+      "art": "Art/2DItems/Gems/New/NewSupport/SalvoSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCadence": {
+      "page": "Cadence",
+      "art": "Art/2DItems/Gems/New/NewSupport/MeasuredSpeedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemVolt": {
+      "page": "Volt",
+      "art": "Art/2DItems/Gems/New/NewSupport/VoltSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBoneShrapnel": {
+      "page": "Bone_Shrapnel",
+      "art": "Art/2DItems/Gems/New/NewSupport/BoneShrapnelSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDerange": {
+      "page": "Derange",
+      "art": "Art/2DItems/Gems/New/NewSupport/DerangeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemChargedShots": {
+      "page": "Charged_Shots_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChargedShotsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemChargedShotsTwo": {
+      "page": "Charged_Shots_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChargedShotsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemProfanity": {
+      "page": "Profanity",
+      "art": "Art/2DItems/Gems/New/NewSupport/ProfanitySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemProfanityTwo": {
+      "page": "Pervasive_Profanity",
+      "art": "Art/2DItems/Gems/New/NewSupport/ProfanitySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBurgeon": {
+      "page": "Burgeon_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChannellingDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBurgeonTwo": {
+      "page": "Burgeon_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChannellingDamageSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSteadfast": {
+      "page": "Steadfast_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChannellingAilmentThresholdSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSteadfastTwo": {
+      "page": "Steadfast_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChannellingAilmentThresholdSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemVerglas": {
+      "page": "Verglas",
+      "art": "Art/2DItems/Gems/New/NewSupport/VerglasSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemEmbitter": {
+      "page": "Embitter",
+      "art": "Art/2DItems/Gems/New/NewSupport/EmbitterSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBattershout": {
+      "page": "Battershout",
+      "art": "Art/2DItems/Gems/New/NewSupport/BattershoutSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAbidingHex": {
+      "page": "Abiding_Hex",
+      "art": "Art/2DItems/Gems/New/NewSupport/PowerChargetogiveCurseDurationSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCrazedMinions": {
+      "page": "Crazed_Minions",
+      "art": "Art/2DItems/Gems/New/NewSupport/CrazedMinionsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCrazedMinionsTwo": {
+      "page": "From_the_Icy_Brink",
+      "art": "Art/2DItems/Gems/New/NewSupport/CrazedMinionsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSpectralVolley": {
+      "page": "Spectral_Volley",
+      "art": "Art/2DItems/Gems/New/NewSupport/SpectralArrowsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDeathmarch": {
+      "page": "Deathmarch",
+      "art": "Art/2DItems/Gems/New/NewSupport/CleansingSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAcrimony": {
+      "page": "Acrimony",
+      "art": "Art/2DItems/Gems/New/NewSupport/AcrimonySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemConcoct": {
+      "page": "Concoct_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ConcoctSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemConcoctTwo": {
+      "page": "Concoct_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ConcoctSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAmbrosia": {
+      "page": "Ambrosia_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/AmbrosiaSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAmbrosiaTwo": {
+      "page": "Ambrosia_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/AmbrosiaSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDomain": {
+      "page": "Persistent_Ground_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/DomainSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDomainTwo": {
+      "page": "Persistent_Ground_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/DomainSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemFigurehead": {
+      "page": "Selfless_Remnants",
+      "art": "Art/2DItems/Gems/New/NewSupport/FigureheadSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemInterlude": {
+      "page": "Remnant_Potency",
+      "art": "Art/2DItems/Gems/New/NewSupport/InterludeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemInterludeTwo": {
+      "page": "Remnant_Resonance",
+      "art": "Art/2DItems/Gems/New/NewSupport/InterludeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemClash": {
+      "page": "Clash",
+      "art": "Art/2DItems/Gems/New/NewSupport/ClashSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRetreat": {
+      "page": "Retreat_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/RetreatingAssaultSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRetreatTwo": {
+      "page": "Retreat_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/RetreatingAssaultSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRetreatThree": {
+      "page": "Retreat_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/RetreatingAssaultSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemPursuit": {
+      "page": "Pursuit_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/PursuitSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemPursuitTwo": {
+      "page": "Pursuit_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/PursuitSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemPursuitThree": {
+      "page": "Pursuit_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/PursuitSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemHitAndRun": {
+      "page": "Hit_and_Run",
+      "art": "Art/2DItems/Gems/New/NewSupport/MobileAssaultSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDefy": {
+      "page": "Defy_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/DefySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDefyTwo": {
+      "page": "Defy_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/DefySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemMuster": {
+      "page": "Muster",
+      "art": "Art/2DItems/Gems/New/NewSupport/VariedTroopsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemEnormity": {
+      "page": "Hulking_Minions",
+      "art": "Art/2DItems/Gems/New/NewSupport/EnormitySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCaltrops": {
+      "page": "Caltrops",
+      "art": "Art/2DItems/Gems/New/NewSupport/CaltropsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemHaemocrystals": {
+      "page": "Haemocrystals",
+      "art": "Art/2DItems/Gems/New/NewSupport/HaemocrystalsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAncestralCall": {
+      "page": "Ancestral_Call_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/AncestralCallSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAncestralCallTwo": {
+      "page": "Ancestral_Call_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/AncestralCallSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemQuillBurst": {
+      "page": "Quill_Burst",
+      "art": "Art/2DItems/Gems/New/NewSupport/SpikedGauntletsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemShockingLeap": {
+      "page": "Shocking_Leap",
+      "art": "Art/2DItems/Gems/New/NewSupport/ShockingLeapSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBarbs": {
+      "page": "Barbs_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/BarbsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBarbsTwo": {
+      "page": "Barbs_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/BarbsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemThornskin": {
+      "page": "Thornskin_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ThornskinSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemThornskinTwo": {
+      "page": "Thornskin_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ThornskinSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemMysticism": {
+      "page": "Mysticism_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/MysticismSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemMysticismTwo": {
+      "page": "Mysticism_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/MysticismSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDireStrike": {
+      "page": "Direstrike_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/DireStrikeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDireStrikeTwo": {
+      "page": "Direstrike_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/DireStrikeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemWarmBlooded": {
+      "page": "Warm_Blooded",
+      "art": "Art/2DItems/Gems/New/NewSupport/WarmBloodedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCoolHeaded": {
+      "page": "Cool_Headed",
+      "art": "Art/2DItems/Gems/New/NewSupport/CoolHeadedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemStrongHearted": {
+      "page": "Strong_Hearted",
+      "art": "Art/2DItems/Gems/New/NewSupport/StrongHeartedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRefraction": {
+      "page": "Refraction_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/TemperedValourSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRefractionTwo": {
+      "page": "Refraction_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/TemperedValourSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRefractionThree": {
+      "page": "Subjugation",
+      "art": "Art/2DItems/Gems/New/NewSupport/TemperedValourSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSplinteringTotem": {
+      "page": "Splinter_Totem_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/SplinterTotemSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSplinteringTotemTwo": {
+      "page": "Splinter_Totem_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/SplinterTotemSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemPunchThrough": {
+      "page": "Punch_Through",
+      "art": "Art/2DItems/Gems/New/NewSupport/PunchThroughSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRip": {
+      "page": "Rip",
+      "art": "Art/2DItems/Gems/New/NewSupport/RipSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemTear": {
+      "page": "Tear",
+      "art": "Art/2DItems/Gems/New/NewSupport/TearSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBrink": {
+      "page": "Brink_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/BrinkSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBrinkTwo": {
+      "page": "Brink_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/BrinkSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemTireless": {
+      "page": "Tireless",
+      "art": "Art/2DItems/Gems/New/NewSupport/TirelessSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemVolcanicEruption": {
+      "page": "Volcanic_Eruption",
+      "art": "Art/2DItems/Gems/New/NewSupport/VolcanicEruptionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRetort": {
+      "page": "Frenzied_Riposte",
+      "art": "Art/2DItems/Gems/New/NewSupport/RetortSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemTwofold": {
+      "page": "Heightened_Charges",
+      "art": "Art/2DItems/Gems/New/NewSupport/PotencySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDelayedGratification": {
+      "page": "Delayed_Gratification",
+      "art": "Art/2DItems/Gems/New/NewSupport/AdversitySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemLoyalty": {
+      "page": "Loyalty",
+      "art": "Art/2DItems/Gems/New/NewSupport/TrustyCompanionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRearm": {
+      "page": "Rearm_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/RearmSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemRearmTwo": {
+      "page": "Rearm_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/RearmSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDelayedReaction": {
+      "page": "Delayed_Reaction",
+      "art": "Art/2DItems/Gems/New/NewSupport/DelayedReactionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemGambleshot": {
+      "page": "Gambleshot",
+      "art": "Art/2DItems/Gems/New/NewSupport/GambleshotSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemImpale": {
+      "page": "Impale",
+      "art": "Art/2DItems/Gems/New/NewSupport/ImpaleSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemPerfection": {
+      "page": "Perfection",
+      "art": "Art/2DItems/Gems/New/NewSupport/PerfectionSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDeliberation": {
+      "page": "Deliberation",
+      "art": "Art/2DItems/Gems/New/NewSupport/CessationSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemExpedite": {
+      "page": "Short_Fuse_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExpediteSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemExpediteTwo": {
+      "page": "Short_Fuse_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExpediteSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSingleOut": {
+      "page": "Mark_for_Death_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/SingleOutSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSingleOutTwo": {
+      "page": "Mark_for_Death_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/SingleOutSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemStoicism": {
+      "page": "Stoicism_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/NoFearSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemStoicismTwo": {
+      "page": "Stoicism_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/NoFearSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemBrambleslam": {
+      "page": "Brambleslam",
+      "art": "Art/2DItems/Gems/New/NewSupport/BriarpatchSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemInhibitor": {
+      "page": "Charge_Inhibitor",
+      "art": "Art/2DItems/Gems/New/NewSupport/InhibitorSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemInfusionInhibitor": {
+      "page": "Infusion_Inhibitor",
+      "art": "Art/2DItems/Gems/New/NewSupport/InfusionInhibitorAllSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemFireInhibitor": {
+      "page": "Fire_Inhibitor",
+      "art": "Art/2DItems/Gems/New/NewSupport/FireInfusionInhibitorSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemColdInhibitor": {
+      "page": "Cold_Inhibitor",
+      "art": "Art/2DItems/Gems/New/NewSupport/ColdInfusionInhibitorSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemLightningInhibitor": {
+      "page": "Lightning_Inhibitor",
+      "art": "Art/2DItems/Gems/New/NewSupport/LightningInfusionInhibitorSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemStaticShocks": {
+      "page": "Static_Shocks",
+      "art": "Art/2DItems/Gems/New/NewSupport/GroundingShocksSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemGroundingRod": {
+      "page": "Grounding_Rod",
+      "art": "Art/2DItems/Gems/New/NewSupport/GroundingRodSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemHardyTotems": {
+      "page": "Hardy_Totems_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/MoreTotemLifeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemHardyTotemsTwo": {
+      "page": "Hardy_Totems_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/MoreTotemLifeSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSuffuse": {
+      "page": "Encroaching_Ground",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExpandingGroundSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWhirlwindLance": {
+      "page": "Whirlwind_Lance",
+      "art": "Art/2DItems/Gems/New/WindstormLanceSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemPrimalStrikes": {
+      "page": "Primal_Strikes",
+      "art": "Art/2DItems/Gems/New/PrimalStrikesSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemCullTheWeak": {
+      "page": "Cull_The_Weak",
+      "art": "Art/2DItems/Gems/New/FrenziedLungeSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFangsOfFrost": {
+      "page": "Fangs_of_Frost",
+      "art": "Art/2DItems/Gems/New/FangsofFrostSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWindSerpentsFury": {
+      "page": "Wind_Serpents_Fury",
+      "art": "Art/2DItems/Gems/New/WindSerpentsFurySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemRake": {
+      "page": "Rake",
+      "art": "Art/2DItems/Gems/New/BloodHuntSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemBloodhoundsMark": {
+      "page": "Bloodhounds_Mark",
+      "art": "Art/2DItems/Gems/New/MarkoftheBloodHoundSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemTameBeast": {
+      "page": "Tame_Beast",
+      "art": "Art/2DItems/Gems/New/TameBeastSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemSpearOfSolaris": {
+      "page": "Spear_of_Solaris",
+      "art": "Art/2DItems/Gems/New/SolarisSpearSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemStormLance": {
+      "page": "Storm_Lance",
+      "art": "Art/2DItems/Gems/New/OverchargedSpearSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemElementalSundering": {
+      "page": "Elemental_Sundering",
+      "art": "Art/2DItems/Gems/New/ExtraElementsSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemTrinity": {
+      "page": "Trinity",
+      "art": "Art/2DItems/Gems/New/HuntressTrinitySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemTrailOfCaltrops": {
+      "page": "Trail_of_Caltrops",
+      "art": "Art/2DItems/Gems/New/CaltropsOnDodgeSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemConvalescence": {
+      "page": "Convalescence",
+      "art": "Art/2DItems/Gems/New/ConvalescenceSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWingBlast": {
+      "page": "Wing_Blast",
+      "art": "Art/2DItems/Gems/New/DruidWingBlastSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemOilBarrage": {
+      "page": "Oil_Barrage",
+      "art": "Art/2DItems/Gems/New/DruidElectricSpittleSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemIronWard": {
+      "page": "Iron_Ward",
+      "art": "Art/2DItems/Gems/New/WardingSteelSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWyvernFlameBreath": {
+      "page": "Flame_Breath",
+      "art": "Art/2DItems/Gems/New/DruidFlameBreathSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemEntangle": {
+      "page": "Entangle",
+      "art": "Art/2DItems/Gems/New/DruidEntangleSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemBearFuryOfTheMountain": {
+      "page": "Fury_of_the_Mountain",
+      "art": "Art/2DItems/Gems/New/DruidFuryoftheMountainSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWolfCrossSlash": {
+      "page": "Cross_Slash",
+      "art": "Art/2DItems/Gems/New/DruidCrossSlashSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemLunarAssault": {
+      "page": "Lunar_Assault",
+      "art": "Art/2DItems/Gems/New/DruidLunarAssaultSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWyvernDevour": {
+      "page": "Devour",
+      "art": "Art/2DItems/Gems/New/DruidDevourShockSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemThrashingVines": {
+      "page": "Thrashing_Vines",
+      "art": "Art/2DItems/Gems/New/DruidAwakenedForestSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWolfLunarBlessing": {
+      "page": "Lunar_Blessing",
+      "art": "Art/2DItems/Gems/New/DruidLunarBlessingSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemWolfArcticHowl": {
+      "page": "Arctic_Howl",
+      "art": "Art/2DItems/Gems/New/DruidTundraHunterSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemLivingLightning": {
+      "page": "Living_Lightning_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/LivingLightningSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemLivingLightningTwo": {
+      "page": "Living_Lightning_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/LivingLightningSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemFrozenSpite": {
+      "page": "Frozen_Spite",
+      "art": "Art/2DItems/Gems/New/NewSupport/FrozenSpiteSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemShockingRift": {
+      "page": "Electromagnetism",
+      "art": "Art/2DItems/Gems/New/NewSupport/ShockingRiftSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemStreamlinedRounds": {
+      "page": "Streamlined_Rounds",
+      "art": "Art/2DItems/Gems/New/NewSupport/AutoShotgunSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemPerfectedEndurance": {
+      "page": "Perfected_Endurance",
+      "art": "Art/2DItems/Gems/New/NewSupport/EnduranceChargeonPerfectTimingSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemEnduringImpact": {
+      "page": "Enduring_Impact_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/EnduranceOnHeavyStunSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemEnduringImpactTwo": {
+      "page": "Enduring_Impact_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/EnduranceOnHeavyStunSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCrater": {
+      "page": "Crater",
+      "art": "Art/2DItems/Gems/New/NewSupport/FissureOnLandingSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemVanguard": {
+      "page": "Vanguard_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/GuardonStunSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemVanguardTwo": {
+      "page": "Vanguard_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/GuardonStunSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemCrystallineShards": {
+      "page": "Crystalline_Shards",
+      "art": "Art/2DItems/Gems/New/NewSupport/CrystallineShardsSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSkitteringStone": {
+      "page": "Skittering_Stone_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/SkitteringStoneSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSkitteringStoneTwo": {
+      "page": "Skittering_Stone_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/SkitteringStoneSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDurability": {
+      "page": "Durability_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/DurabilitySupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAtzirisCall": {
+      "page": "Atziris_Call",
+      "art": "Art/2DItems/Gems/New/NewSupport/BlankRedSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemForgeHammer": {
+      "page": "Forge_Hammer",
+      "art": "Art/2DItems/Gems/New/WarriorForgeHammerSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemMortarCannon": {
+      "page": "Mortar_Cannon",
+      "art": "Art/2DItems/Gems/New/GrenadeBallistaMetaSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemAncestralCry": {
+      "page": "Ancestral_Cry",
+      "art": "Art/2DItems/Gems/New/WarriorAncestralCrySkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemToxicDomain": {
+      "page": "Toxic_Domain",
+      "art": "Art/2DItems/Gems/New/ToxicDomainSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemIceTippedArrows": {
+      "page": "Ice-Tipped_Arrows",
+      "art": "Art/2DItems/Gems/New/RangerShearingBoltsSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemSiphonElements": {
+      "page": "Siphon_Elements",
+      "art": "Art/2DItems/Gems/New/SiphonElementsSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFrostDarts": {
+      "page": "Frost_Darts",
+      "art": "Art/2DItems/Gems/New/FrostDartsSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemElementalWeakness": {
+      "page": "Elemental_Weakness",
+      "art": "Art/2DItems/Gems/New/ElementalWeaknessSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCreepingChill": {
+      "page": "Creeping_Chill",
+      "art": "Art/2DItems/Gems/New/NewSupport/CreepingChillSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBriarpatch": {
+      "page": "Briarpatch",
+      "art": "Art/2DItems/Gems/New/DruidBriarpatchSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEternalRage": {
+      "page": "Eternal_Rage",
+      "art": "Art/2DItems/Gems/New/CeaselessRage.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSavageFury": {
+      "page": "Savage_Fury",
+      "art": "Art/2DItems/Gems/New/DruidWildBeastSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWalkingCalamity": {
+      "page": "Walking_Calamity",
+      "art": "Art/2DItems/Gems/New/DruidWalkingCalamitySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMarkOfSiphoning": {
+      "page": "Mark_of_Siphoning_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/MarkedForDrainSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMarkOfSiphoningTwo": {
+      "page": "Mark_of_Siphoning_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/MarkedForDrainSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemThrillOfTheKill": {
+      "page": "Thrill_of_the_Kill_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ThrilloftheKillSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemThrillOfTheKillTwo": {
+      "page": "Thrill_of_the_Kill_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ThrilloftheKillSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExposingCry": {
+      "page": "Exposing_Cry",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExpositionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOpeningMove": {
+      "page": "Opening_Move",
+      "art": "Art/2DItems/Gems/New/NewSupport/OpeningMoveSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExplosiveGrowth": {
+      "page": "Accelerated_Growth",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExplosiveGrowthSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExplosiveGrowthTwo": {
+      "page": "Malignant_Growth",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExplosiveGrowthSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFanTheFlames": {
+      "page": "Fan_The_Flames_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/FantheFlamesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFanTheFlamesTwo": {
+      "page": "Fan_The_Flames_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/FantheFlamesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDeadlyCurrent": {
+      "page": "Coursing_Current",
+      "art": "Art/2DItems/Gems/New/NewSupport/DeadlyCurrentSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemBarkskin": {
+      "page": "Barkskin",
+      "art": "Art/2DItems/Gems/New/DruidBarkSkinSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemFeralInvocation": {
+      "page": "Feral_Invocation",
+      "art": "Art/2DItems/Gems/New/DruidFeralInvocationSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemPoisonSpores": {
+      "page": "Poison_Spores",
+      "art": "Art/2DItems/Gems/New/NewSupport/PoisonSporesSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDeadlyResolve": {
+      "page": "Deadly_Resolve",
+      "art": "Art/2DItems/Gems/New/NewSupport/DangerousResolveSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemAdvancingStorm": {
+      "page": "Advancing_Storm",
+      "art": "Art/2DItems/Gems/New/NewSupport/MovingStormSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEchoingCry": {
+      "page": "Echoing_Cry",
+      "art": "Art/2DItems/Gems/New/NewSupport/EchoingCrySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemGorge": {
+      "page": "Gorge",
+      "art": "Art/2DItems/Gems/New/NewSupport/MortuarySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEmpoweredSparks": {
+      "page": "Charged_Sparks",
+      "art": "Art/2DItems/Gems/New/NewSupport/EmpoweredSparksSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEmpoweredSparksTwo": {
+      "page": "Polar_Sparks",
+      "art": "Art/2DItems/Gems/New/NewSupport/EmpoweredSparksSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemLunarBombardment": {
+      "page": "Lunar_Bombardment",
+      "art": "Art/2DItems/Gems/New/NewSupport/EmpoweredMoonbeamsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemControlledHazard": {
+      "page": "Controlled_Hazard",
+      "art": "Art/2DItems/Gems/New/NewSupport/ControlledHazardSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBrittleArmour": {
+      "page": "Brittle_Armour",
+      "art": "Art/2DItems/Gems/New/NewSupport/BrittleArmourSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPracticalMagic": {
+      "page": "Practical_Magic",
+      "art": "Art/2DItems/Gems/New/NewSupport/StunningMagicSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBlazingCritical": {
+      "page": "Blazing_Critical",
+      "art": "Art/2DItems/Gems/New/NewSupport/BlazingCritsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemConcussiveSpells": {
+      "page": "Concussive_Spells",
+      "art": "Art/2DItems/Gems/New/NewSupport/DazeonCritSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEternalMark": {
+      "page": "Eternal_Mark",
+      "art": "Art/2DItems/Gems/New/NewSupport/UndeterredSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCatalysingElements": {
+      "page": "Catalysing_Elements",
+      "art": "Art/2DItems/Gems/New/NewSupport/CatalysingElementsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemNovaProjectilesTwo": {
+      "page": "Burst_Nova",
+      "art": "Art/2DItems/Gems/New/NewSupport/NovaProjectilesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemChargedMark": {
+      "page": "Charged_Mark",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChargedMarkSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMinionMeleeSplash": {
+      "page": "Minion_Splash_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/MinionMeleeSplashSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMinionMeleeSplashTwo": {
+      "page": "Minion_Splash_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/MinionMeleeSplashSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBloodiedBlade": {
+      "page": "Bloodied_Blade",
+      "art": "Art/2DItems/Gems/New/DuelistBloodyChannelledDash.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSandScour": {
+      "page": "Sand_Scour",
+      "art": "Art/2DItems/Gems/New/DuelistSandBladeGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemCyclone": {
+      "page": "Cyclone",
+      "art": "Art/2DItems/Gems/New/DuelistSwordCycloneGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEngage": {
+      "page": "Engage",
+      "art": "Art/2DItems/Gems/New/DuelistEngageGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemRendingDash": {
+      "page": "Rending_Dash",
+      "art": "Art/2DItems/Gems/New/DuelistDashGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemPerforate": {
+      "page": "Perforate",
+      "art": "Art/2DItems/Gems/New/DuelistPerforateGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemChargedSlash": {
+      "page": "Charged_Slash",
+      "art": "Art/2DItems/Gems/New/DuelistLightningAssaultGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemHaemorrhage": {
+      "page": "Haemorrhage",
+      "art": "Art/2DItems/Gems/New/DuelistBloodlossSlashGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEchoingStrikes": {
+      "page": "Echoing_Strikes",
+      "art": "Art/2DItems/Gems/New/DuelistEchoingStrikesGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWorldcutter": {
+      "page": "Worldcutter",
+      "art": "Art/2DItems/Gems/New/DuelistBigSwordWorldCutterBaseGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSlicingWinds": {
+      "page": "Slicing_Winds",
+      "art": "Art/2DItems/Gems/New/DuelistSlicingWindsGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEviscerate": {
+      "page": "Eviscerate",
+      "art": "Art/2DItems/Gems/New/DuelistKillZoneGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemRainOfSteel": {
+      "page": "Rain_of_Steel",
+      "art": "Art/2DItems/Gems/New/DuelistSwordStormRainGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemIntimidate": {
+      "page": "Intimidate",
+      "art": "Art/2DItems/Gems/New/DuelistInsultingCryGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSeethingMetal": {
+      "page": "Seething_Metal",
+      "art": "Art/2DItems/Gems/New/SeethingMetalGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOverpoweringFury": {
+      "page": "Overpowering_Fury",
+      "art": "Art/2DItems/Gems/New/NewSupport/FurySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBladeConduit": {
+      "page": "Blade_Conduit",
+      "art": "Art/2DItems/Gems/New/DuelistShockedGroundSwordCallGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemElementalPenetration": {
+      "page": "Elemental_Penetration",
+      "art": "Art/2DItems/Gems/New/NewSupport/ColdPenetrationSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSharpenedBlades": {
+      "page": "Sharpened_Blades",
+      "art": "Art/2DItems/Gems/New/NewSupport/SharpenedBladesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBloodReave": {
+      "page": "Blood_Reave",
+      "art": "Art/2DItems/Gems/New/NewSupport/BloodCoatingSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemShatteringParry": {
+      "page": "Shattering_Parry",
+      "art": "Art/2DItems/Gems/New/NewSupport/ApplyingParriedBreaksArmourSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOpenWound": {
+      "page": "Open_Wound",
+      "art": "Art/2DItems/Gems/New/NewSupport/VulnerablewhileBleedingSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOpenWoundTwo": {
+      "page": "Open_Wound_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/VulnerablewhileBleedingSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemErodingSands": {
+      "page": "Eroding_Sands",
+      "art": "Art/2DItems/Gems/New/NewSupport/SandDisksBreakArmourSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemVampirism": {
+      "page": "Vampirism",
+      "art": "Art/2DItems/Gems/New/NewSupport/VampiricStrikeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSandstorm": {
+      "page": "Sandstorm",
+      "art": "Art/2DItems/Gems/New/NewSupport/SandstormSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemWindBlades": {
+      "page": "Wind_Blades",
+      "art": "Art/2DItems/Gems/New/NewSupport/WindBladesOnHitSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBladeEruption": {
+      "page": "Blade_Eruption",
+      "art": "Art/2DItems/Gems/New/NewSupport/BuriedBladeOnHitSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemOverchannel": {
+      "page": "Overchannel",
+      "art": "Art/2DItems/Gems/New/NewSupport/ReadierStanceSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAncestralAdvantage": {
+      "page": "Ancestral_Advantage",
+      "art": "Art/2DItems/Gems/New/NewSupport/ConsumeParryEmpowerSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDefensiveStance": {
+      "page": "Defensive_Stance",
+      "art": "Art/2DItems/Gems/New/NewSupport/GuardonReadyStanceSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAdditionalRemnant": {
+      "page": "Abundant_Remnants_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/AdditionalRemnantSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAdditionalRemnantTwo": {
+      "page": "Abundant_Remnants_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/AdditionalRemnantSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemImpendingDoomTwo": {
+      "page": "Imminent_Doom",
+      "art": "Art/2DItems/Gems/New/NewSupport/ImminentDoomSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemImpalingBlade": {
+      "page": "Impaling_Blade_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/FowardSwordSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemAtmosphericMana": {
+      "page": "Atmospheric_Mana",
+      "art": "Art/2DItems/Gems/New/NewSupport/AtmosphericManaSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSpectralTwinshot": {
+      "page": "Spectral_Twinshot",
+      "art": "Art/2DItems/Gems/New/NewSupport/SpectralArrowsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSpectralStaggershot": {
+      "page": "Spectral_Staggershot",
+      "art": "Art/2DItems/Gems/New/NewSupport/SpectralArrowsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDurabilityTwo": {
+      "page": "Durability_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/DurabilitySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDecay": {
+      "page": "Decay",
+      "art": "Art/2DItems/Gems/New/NewSupport/DecaySupportSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPinned": {
+      "page": "Pinned",
+      "art": "Art/2DItems/Gems/New/NewSupport/PinnedSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemGloriousCarnage": {
+      "page": "Glorious_Carnage",
+      "art": "Art/2DItems/Gems/New/NewSupport/GloryonKillSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBloodRage": {
+      "page": "Bloodthirst",
+      "art": "Art/2DItems/Gems/New/NewSupport/BloodRageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCleavingStance": {
+      "page": "Cleaving_Stance",
+      "art": "Art/2DItems/Gems/New/NewSupport/ReadyforAreaSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemReprieve": {
+      "page": "Reprieve",
+      "art": "Art/2DItems/Gems/New/NewSupport/ReprieveSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemGouge": {
+      "page": "Gouge",
+      "art": "Art/2DItems/Gems/New/NewSupport/GougeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDismember": {
+      "page": "Dismember_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/FleshFragmentsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDismemberTwo": {
+      "page": "Dismember_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/FleshFragmentsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemGrowingStorms": {
+      "page": "Growing_Storm",
+      "art": "Art/2DItems/Gems/New/NewSupport/GrowingStormsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPuppetMaster": {
+      "page": "Puppet_Master_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/UpwellingSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPuppetMasterTwo": {
+      "page": "Puppet_Master_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/UpwellingSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemUnstableGround": {
+      "page": "Unstable_Ground",
+      "art": "Art/2DItems/Gems/New/NewSupport/UnstableGroundSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemEscalatingTotems": {
+      "page": "Escalating_Totems",
+      "art": "Art/2DItems/Gems/New/NewSupport/TotemPlacementSpeedSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBreakingPin": {
+      "page": "Breaking_Pin",
+      "art": "Art/2DItems/Gems/New/NewSupport/BreakingPinSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSittingDuck": {
+      "page": "Sitting_Duck",
+      "art": "Art/2DItems/Gems/New/NewSupport/SittingDuckSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemFontofAnger": {
+      "page": "Font_of_Anger",
+      "art": "Art/2DItems/Gems/New/NewSupport/FontOfRageSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemInfernalEmpowerment": {
+      "page": "Infernal_Empowerment",
+      "art": "Art/2DItems/Gems/New/NewSupport/EmpoweredFireExplosionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemQuench": {
+      "page": "Quench",
+      "art": "Art/2DItems/Gems/New/NewSupport/QuenchSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemGalvanisingBlades": {
+      "page": "Galvanising_Blades_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/IncreasedDamagePerSwordSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemGalvanisingBladesTwo": {
+      "page": "Galvanising_Blades_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/IncreasedDamagePerSwordSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemShroud": {
+      "page": "Shroud",
+      "art": "Art/2DItems/Gems/New/ShadowSmokeBombSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemPoisonTrap": {
+      "page": "Poison_Trap",
+      "art": "Art/2DItems/Gems/New/ShadowNoxiousTrapSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFireTrap": {
+      "page": "Fire_Trap",
+      "art": "Art/2DItems/Gems/New/ShadowFireTrapSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemConcussiveTrap": {
+      "page": "Concussive_Trap",
+      "art": "Art/2DItems/Gems/New/ShadowConcussiveTrapSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemFreezingTrap": {
+      "page": "Freezing_Trap",
+      "art": "Art/2DItems/Gems/New/ShadowFreezingTrapSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemElectrocutionTrap": {
+      "page": "Electrocution_Trap",
+      "art": "Art/2DItems/Gems/New/ShadowParalysisTrapSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBloodRage": {
+      "page": "Blood_Rage",
+      "art": "Art/2DItems/Gems/New/DuelistBloodRageSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemDetonate": {
+      "page": "Detonate",
+      "art": "Art/2DItems/Gems/New/ShadowMachinationsSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemImpalingBladeTwo": {
+      "page": "Impaling_Blade_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/FowardSwordSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemImpalingBladeThree": {
+      "page": "Impaling_Blade_III",
+      "art": "Art/2DItems/Gems/New/NewSupport/FowardSwordSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemSplinteringIce": {
+      "page": "Splintering_Ice",
+      "art": "Art/2DItems/Gems/New/NewSupport/FrozenFragmentsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemProlongedElectrocution": {
+      "page": "Prolonged_Electrocution",
+      "art": "Art/2DItems/Gems/New/NewSupport/ProlongedElectrocutionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEtherealKnives": {
+      "page": "Ethereal_Knives",
+      "art": "Art/2DItems/Gems/New/ShadowEtherealKnivesSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemPestilentVolley": {
+      "page": "Pestilent_Volley",
+      "art": "Art/2DItems/Gems/New/ShadowPestilentVolleySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBladeOfNight": {
+      "page": "Blade_of_Night",
+      "art": "Art/2DItems/Gems/New/ShadowBladeofNightSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemShadowAssault": {
+      "page": "Shadow_Assault",
+      "art": "Art/2DItems/Gems/New/ShadowAssaultSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemShadowExtraction": {
+      "page": "Shadow_Extraction",
+      "art": "Art/2DItems/Gems/New/ShadowExtractionSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWhirlingBlades": {
+      "page": "Whirling_Blades",
+      "art": "Art/2DItems/Gems/New/ShadowWhirlingBladesSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemNullTrap": {
+      "page": "Null_Trap",
+      "art": "Art/2DItems/Gems/New/ShadowNullTrapSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemClusterTrap": {
+      "page": "Cluster_Trap",
+      "art": "Art/2DItems/Gems/New/ShadowClusterTrapSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWhispersOfTheDamned": {
+      "page": "Whispers_of_the_Damned",
+      "art": "Art/2DItems/Gems/New/ShadowDarkWhispersSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemContingencyPlan": {
+      "page": "Contingency_Plan",
+      "art": "Art/2DItems/Gems/New/ShadowContingencyPlanSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemPlannedFuse": {
+      "page": "Planned_Fuse",
+      "art": "Art/2DItems/Gems/New/NewSupport/LongFuseSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemBladeVortex": {
+      "page": "Blade_Vortex",
+      "art": "Art/2DItems/Gems/New/ShadowBladeVortexGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemVipersBite": {
+      "page": "Vipers_Bite",
+      "art": "Art/2DItems/Gems/New/ShadowVipersBiteSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemCobraLash": {
+      "page": "Cobra_Lash",
+      "art": "Art/2DItems/Gems/New/ShadowCobraLashSkillGem.dds"
+    },
+    "Metadata/Items/Gem/SkillGemScrapCollector": {
+      "page": "Scrap_Collector",
+      "art": "Art/2DItems/Gems/New/ShadowPartsScavengerSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemGrimBargain": {
+      "page": "Grim_Bargain",
+      "art": "Art/2DItems/Gems/New/ShadowGrimBargainGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemCloakOfDarkness": {
+      "page": "Cloak_of_Darkness",
+      "art": "Art/2DItems/Gems/New/ShadowCloakOfDarknessGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemEclipse": {
+      "page": "Eclipse",
+      "art": "Art/2DItems/Gems/New/ShadowEclipseSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemJaggedEdge": {
+      "page": "Jagged_Edge",
+      "art": "Art/2DItems/Gems/New/ShadowJaggedEdgeSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemVolatileShades": {
+      "page": "Volatile_Shades",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExplosiveShadeSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemBeguilingShades": {
+      "page": "Beguiling_Shades",
+      "art": "Art/2DItems/Gems/New/NewSupport/BeguilingShadesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemResilientShades": {
+      "page": "Resilient_Shades_I",
+      "art": "Art/2DItems/Gems/New/NewSupport/ResilientShadesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemResilientShadesTwo": {
+      "page": "Resilient_Shades_II",
+      "art": "Art/2DItems/Gems/New/NewSupport/ResilientShadesSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExcision": {
+      "page": "Excision",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExcisionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemNightmare": {
+      "page": "Nightmare",
+      "art": "Art/2DItems/Gems/New/ShadowNightmareGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemConceal": {
+      "page": "Conceal",
+      "art": "Art/2DItems/Gems/New/NewSupport/GainDarknessStealthSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemDuplicity": {
+      "page": "Duplicity",
+      "art": "Art/2DItems/Gems/New/ShadowDuplicityGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemExplosiveRetreat": {
+      "page": "Explosive_Retreat",
+      "art": "Art/2DItems/Gems/New/NewSupport/ExplosiveRetreatSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemStunforged": {
+      "page": "Stunforged",
+      "art": "Art/2DItems/Gems/New/NewSupport/StunforgedSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemMultitrap": {
+      "page": "Multitrap",
+      "art": "Art/2DItems/Gems/New/NewSupport/MultiTrapSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCalculatedTraps": {
+      "page": "Calculated_Traps",
+      "art": "Art/2DItems/Gems/New/NewSupport/PlannedTrapSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemGladiatorsProwess": {
+      "page": "Gladiators_Prowess",
+      "art": "Art/2DItems/Gems/New/DuelistDualWildReadyStanceGlorySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSkewer": {
+      "page": "Skewer",
+      "art": "Art/2DItems/Gems/New/DuelistOpenWoundSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemShockAndAwe": {
+      "page": "Shock_and_Awe",
+      "art": "Art/2DItems/Gems/New/DuelistLightningGlorySkillGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSandblast": {
+      "page": "Sandblast",
+      "art": "Art/2DItems/Gems/New/DuelistSandVortexSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemInnerRage": {
+      "page": "Inner_Rage",
+      "art": "Art/2DItems/Gems/New/NewSupport/DeathsFurySupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemDarkTorture": {
+      "page": "Dark_Torture",
+      "art": "Art/2DItems/Gems/New/NewSupport/DarkTortureSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemChainReaction": {
+      "page": "Chain_Reaction",
+      "art": "Art/2DItems/Gems/New/NewSupport/ChainReactionSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemCloudOfVipers": {
+      "page": "Cloud_Of_Vipers",
+      "art": "Art/2DItems/Gems/New/NewSupport/CloudofVipersSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemWeaverTrap": {
+      "page": "Weavers_Trap",
+      "art": "Art/2DItems/Gems/New/ShadowWeaverTrapSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSkitterbots": {
+      "page": "Skitterbots",
+      "art": "Art/2DItems/Gems/New/NewSupport/SkitterbotsSupportGem.dds"
+    },
+    "Metadata/Items/Gems/SkillGemSpiritsOfSolerai": {
+      "page": "Spirits_of_Solerai",
+      "art": "Art/2DItems/Gems/New/SpiritsofSoleraiSkillGem.dds"
+    },
+    "Metadata/Items/Gems/SupportGemSandCoated": {
+      "page": "Sand_and_Death",
+      "art": "Art/2DItems/Gems/New/NewSupport/SandReaveSupportGem.dds"
+    },
+    "Metadata/Items/Gem/SupportGemDeatheater": {
+      "page": "Deatheater",
+      "art": "Art/2DItems/Gems/New/NewSupport/DeatheaterSupportGem.dds"
+    }
+  }
+}

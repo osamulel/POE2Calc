@@ -19,13 +19,14 @@ import {
 } from 'lucide-react'
 import { advance, attemptCost, type Step, type Branch, type Row } from '@core/recipe-generator'
 import { Button } from './ui/button'
+import { WellStats } from './well-stats'
 import { GoalState, Well } from './well'
-import { BaseQuote } from './base-quote'
+import { BaseQuote, QuoteSummary } from './base-quote'
 import { lineLabel, searchRows } from '@/lib/modifiers'
 import { Attempt, RollDetails } from './natural'
 import { Back, Heading, Notice, Empty, Art, SearchBox } from './common'
 import { className, ex, percent, time, fmt, valueLabels, describe } from '@/lib/data'
-import type { Session, Sheet, View, Target, Recipe, Item, Inputs, Base, Coverage } from '@/lib/types'
+import type { Session, Sheet, View, Target, Recipe, Item, RunInputs, Base, Coverage } from '@/lib/types'
 import { usePlans } from '@/lib/store'
 
 export const decisions = {
@@ -56,7 +57,7 @@ type ResultProps = {
   go: (v: View) => void
   update: (s: Session) => void
   show: (k: Sheet) => void
-  run: (prefs?: Inputs) => void
+  run: (prefs?: RunInputs) => void
   save: () => void
   begin: () => void
   record: (step: Step, b: Branch, cost: number) => void
@@ -193,8 +194,8 @@ function Metrics({ r, s }: { r: Recipe; s: Session }) {
   if (r.guided)
     return (
       <Notice>
-        Alternativa guiada com chance desconhecida. O Omen direciona o lado. A distribuição das três
-        ofertas e o custo de confirmação ainda são desconhecidos. Esta alternativa fica fora do ranking.
+        Alternativa guiada com chance desconhecida no modelo do jogo. O Omen direciona o lado. Confira as
+        três opções e o custo no Well. A amostra pessoal estima apenas a primeira oferta.
       </Notice>
     )
   const m = r.metrics
@@ -497,7 +498,7 @@ export function Current({
   return (
     <div className="current">
       <div className="row">
-        <Art id={artId(item)} name={bases.find((b) => b.id === item.baseId)?.name} small />
+        <Art selected id={artId(item)} name={bases.find((b) => b.id === item.baseId)?.name} small />
         <b>{bases.find((b) => b.id === item.baseId)?.name ?? item.name ?? className(item.classId)}</b>
       </div>
       <p>
@@ -779,6 +780,7 @@ export function Results(props: ResultProps) {
     )
   const selectedItem = r?.steps[0]?.outcomes[0]?.after ?? r?.initial
   const selectedBase = p.bases.find((b) => b.id === selectedItem?.baseId)
+  const estimates = { ...p.baseQuotes, ...s.estimates }
   function quote(step: Step) {
     if (
       s.step !== undefined ||
@@ -790,6 +792,12 @@ export function Results(props: ResultProps) {
       <BaseQuote
         key={r?.id + ':' + step.id}
         step={step}
+        applied={estimates[step.resources[0]!.id]}
+        onEstimate={(id, next) => {
+          const prices = { ...s.manual }
+          delete prices[id]
+          run({ prices, owned: s.owned, estimates: { [id]: next } })
+        }}
         onQuote={(id, price, count) => {
           const prices = { ...s.manual }
           if (price === undefined) delete prices[id]
@@ -902,7 +910,7 @@ export function Results(props: ResultProps) {
                         {v.guided === 'roll'
                           ? 'Rolagem natural · Chance desconhecida'
                           : v.guided
-                            ? 'Well of Souls · Chance desconhecida'
+                            ? 'Well of Souls · Revelação guiada'
                             : titleFor(v)}
                         <small>
                           {[
@@ -959,8 +967,12 @@ export function Results(props: ResultProps) {
                         : 'Completar cotações'}
                 </h2>
                 <AttemptSummary r={r} />
+                {r.shopping.map(
+                  ({ id }) => estimates[id] && <QuoteSummary key={id} quote={estimates[id]} />,
+                )}
                 <Attempt recipe={r} />
                 <Metrics r={r} s={s} />
+                {r.guided === 'well' && <WellStats s={s} />}
                 <Missing recipe={r} {...{ s, run, show }} />
               </div>
             </>
@@ -969,7 +981,7 @@ export function Results(props: ResultProps) {
         <aside className="flow">
           <div className="panel padded flow">
             <div className="row">
-              <Art small id={artId(selectedItem)} name={selectedBase?.name} />
+              <Art small selected id={artId(selectedItem)} name={selectedBase?.name} />
               <h2>{selectedBase?.name ?? s.title}</h2>
             </div>
             {s.form.goals.map((g, i) => {

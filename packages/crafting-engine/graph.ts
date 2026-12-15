@@ -266,6 +266,54 @@ function inputs(request: PlanRequest, catalog: Catalog, errors: string[], report
   return contexts
 }
 
+function startingActions(contexts: Map<string, Context>, report: Report, compact: boolean) {
+  const variants = levelSearch()
+  return [...contexts.values()].map((ctx) => {
+    const offers = acquisitions(ctx, report)
+    return compact ? offers : offers.flatMap((a) => variants(ctx, a))
+  })
+}
+
+/** A cotação usa as mesmas entradas e os mesmos pontos de mudança de iLvl do grafo. */
+export function purchaseCandidates(
+  request: PlanRequest,
+  catalog: Catalog,
+): { id: string; item: Item }[] {
+  if (request.item?.desecration === 'hidden' || request.item?.desecration === 'offered') return []
+  const errors: string[] = []
+  const report: Report = () => {}
+  const contexts = inputs(request, catalog, errors, report)
+  if (errors.length) return []
+  const groups = startingActions(contexts, report, false).map((actions) =>
+    actions.flatMap((action) => {
+      const item = action.outcomes[0]?.item
+      const id = action.ingredients[0]?.id
+      if (
+        !action.id.startsWith('buy-') ||
+        action.id.startsWith('buy-offer-') ||
+        !item?.ilvl ||
+        !['normal', 'magic'].includes(item.rarity) ||
+        item.corrupted ||
+        !id ||
+        request.prices[id] != null
+      )
+        return []
+      return [{ id, item }]
+    }),
+  )
+  // Intercalar as bases para que muitas preparações da primeira não ocupem toda a cota.
+  const purchases = new Map<string, Item>()
+  const limit = 4 * MAX_BASES
+  for (let i = 0; groups.some((group) => i < group.length) && purchases.size < limit; i++) {
+    for (const group of groups) {
+      const entry = group[i]
+      if (entry) purchases.set(entry.id, entry.item)
+      if (purchases.size === limit) break
+    }
+  }
+  return [...purchases].map(([id, item]) => ({ id, item }))
+}
+
 function itemActions(item: Item, ctx: Context, report: Report): Transition[] {
   if (item.desecration === 'hidden') {
     report(
@@ -483,11 +531,7 @@ function explore(
     report('Afixos', 'missing-data', message)
   }
   logCoverage(request.classId, report)
-  const variants = levelSearch()
-  let starts = [...contexts.values()].flatMap((ctx) => {
-    const offers = acquisitions(ctx, report)
-    return compact ? offers : offers.flatMap((a) => variants(ctx, a))
-  })
+  let starts = startingActions(contexts, report, compact).flat()
   if (compact) {
     report(
       'Busca',

@@ -5,7 +5,10 @@ import swagger from '@fastify/swagger'
 import rateLimit from '@fastify/rate-limit'
 import { z } from 'zod'
 import { planSchema, itemSchema, actionSchema } from '../../packages/contracts/schema.js'
-import { wellSchema } from '../../packages/contracts/well.js'
+import { gemArt } from '../../packages/game-data/gem-art.js'
+import { getBaseQuote } from '../../packages/market/listings.js'
+import type { purchaseCandidates } from '../../packages/crafting-engine/graph.js'
+import { wellEstimateSchema, wellSchema } from '../../packages/contracts/well.js'
 import { baseSearchSchema } from '../../packages/market/search.js'
 import type { Archive } from '../../packages/database/index.js'
 import { closeThreads } from '../worker/thread.js'
@@ -16,6 +19,7 @@ export interface Options {
   service: (operation: string, input: unknown) => unknown
   prices: () => Promise<unknown>
   jobs: Jobs
+  baseQuote?: typeof getBaseQuote
   db?: Archive
   logger?: boolean
 }
@@ -53,7 +57,10 @@ const routeId = (req: FastifyRequest) => (req.params as { id: string }).id
 const missing = () => new RequestError(404, 'Resultado indisponível ou expirado. Recalcule o plano.')
 const isOver = (view: JobStatus) => ['completed', 'failed', 'cancelled'].includes(view.status)
 
-export async function buildApp({ service, prices, jobs, db, logger = false }: Options) {
+export async function buildApp({ service, prices, jobs, db, baseQuote, logger = false }: Options) {
+  const feed =
+    baseQuote ??
+    (process.env.BASE_LISTINGS_URL && process.env.MARKET_DISABLED !== '1' ? getBaseQuote : undefined)
   const app = Fastify({
     logger,
     logController: new LogController({ disableRequestLogging: true }),
@@ -199,6 +206,12 @@ export async function buildApp({ service, prices, jobs, db, logger = false }: Op
       'Verificar opções e confirmar uma escolha no Well of Souls',
       schemaOf(wellSchema),
     ],
+    [
+      'crafting/well/estimate',
+      'wellEstimate',
+      'Medir primeiras ofertas comparáveis do Well',
+      schemaOf(wellEstimateSchema),
+    ],
     ['crafting/validate', 'validateAction', 'Verificar a ação', action],
     ['crafting/simulate', 'simulate', 'Simular uma ação', action],
     ['market/base-search', 'baseSearch', 'Preparar busca no Trade', schemaOf(baseSearchSchema)],
@@ -208,6 +221,31 @@ export async function buildApp({ service, prices, jobs, db, logger = false }: Op
     )
   }
 
+  const gemInput = z.strictObject({ id: z.string().min(1).max(250) })
+  app.post(
+    '/api/items/gem-art',
+    {
+      schema: { summary: 'Conferir a imagem da gema selecionada', body: schemaOf(gemInput) },
+      config: { rateLimit: { max: 20, timeWindow: 60_000 } },
+    },
+    async (req) => {
+      const { id } = gemInput.parse(req.body)
+      return process.env.NEXT_PUBLIC_ITEM_ART === 'off' ? { url: null } : gemArt(id)
+    },
+  )
+
+  const quoteInput = z.strictObject({ item: itemSchema, imported: z.unknown().optional() })
+  app.post(
+    '/api/market/base-quote',
+    {
+      schema: { summary: 'Cotar uma base por anúncios comparáveis', body: schemaOf(quoteInput) },
+      config: { rateLimit: { max: 24, timeWindow: 60_000 } },
+    },
+    async (req) => {
+      const { item, imported } = quoteInput.parse(req.body)
+      return (feed ?? getBaseQuote)(item, imported)
+    },
+  )
   app.get('/api/market/prices', { schema: { summary: 'Cotações na liga atual' } }, async () => {
     const snapshot = await prices()
     await db?.prices(snapshot)
@@ -226,7 +264,20 @@ export async function buildApp({ service, prices, jobs, db, logger = false }: Op
       },
       async (req, reply) => {
         const input = planSchema.parse(req.body)
-        const state = await jobs.submit(input, scope(req, reply))
+        let jobInput: unknown = input
+        if (feed) {
+          const candidates = (await invoke('purchaseCandidates', input)) as ReturnType<
+            typeof purchaseCandidates
+          >
+          if (candidates.length) {
+            // One cached capture, never propagate offers or seller identifiers to the worker.
+            const quotes = await Promise.all(
+              candidates.map(async ({ id, item }) => [id, await feed(item)] as const),
+            )
+            jobInput = { ...input, baseQuotes: Object.fromEntries(quotes) }
+          }
+        }
+        const state = await jobs.submit(jobInput, scope(req, reply))
         stats.plans++
         if (state.cached) stats.hits++
         return reply

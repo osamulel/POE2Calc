@@ -21,8 +21,10 @@ import {
   useCatalog,
   useMarket,
 } from '@/lib/data'
+import { PersonalArtSettings } from '@/components/item-art'
+import { sessionEstimates } from '@/lib/estimates'
 import { usePlans } from '@/lib/store'
-import type { Form, Job, PlanResult, Session, Sheet, View, Inputs, Base, Item } from '@/lib/types'
+import type { Form, Job, PlanResult, Session, Sheet, View, RunInputs, Base, Item } from '@/lib/types'
 
 function Browse({ bases, select }: { bases: Base[]; select: (b: Base) => void }) {
   const [q, search] = useState(''),
@@ -151,7 +153,7 @@ function Workspace() {
     task.current = null
     progress(undefined)
   }
-  async function run(p: Inputs = prefs, f: Form = form, resume?: Session) {
+  async function run(p: RunInputs = prefs, f: Form = form, resume?: Session) {
     if (task.current) return
     function warn(message: string) {
       report(message)
@@ -181,13 +183,19 @@ function Workspace() {
     const signal = controller.signal
     progress({ id: '', status: 'queued', progress: 0, cached: false })
     try {
-      if ((!resume && p !== prefs) || (resume && !resume.logs.length && !resume.step)) await update(p)
+      if ((!resume && p !== prefs) || (resume && !resume.logs.length && !resume.step))
+        await update({ prices: p.prices, owned: p.owned })
       const snapshot = market.isStale || !market.data ? (await market.refetch()).data : market.data
       const stale = snapshot?.updatedAt && Date.now() - Date.parse(snapshot.updatedAt) > marketMaxAge
+      const imported = sessionEstimates(p.prices, { ...resume?.estimates, ...p.estimates })
       const body = {
         ...f,
         owned: p.owned,
-        prices: { ...(stale ? { 'exalted-orb': 1 } : snapshot?.prices), ...p.prices },
+        prices: {
+          ...(stale ? { 'exalted-orb': 1 } : snapshot?.prices),
+          ...imported.prices,
+          ...p.prices,
+        },
       }
       let job = await api<Job>(
         'planning/' + (resume ? 'recalculate' : 'optimize'),
@@ -252,6 +260,7 @@ function Workspace() {
         form: f,
         owned: p.owned,
         manual: p.prices,
+        estimates: imported.estimates,
         plan,
         marketTime: stale ? null : snapshot?.updatedAt,
         completed: plan.recipes[0]?.steps.length === 0,
@@ -389,7 +398,7 @@ function Workspace() {
     }
     go(s.plan ? (s.step !== undefined || s.completed ? 'assistant' : 'result') : 'planner')
   }
-  function recalculate(v: Inputs) {
+  function recalculate(v: RunInputs) {
     if (session && sessionView && session.step === undefined && !session.completed)
       void run(v, form, session)
     else void run(v)
@@ -588,7 +597,12 @@ function Workspace() {
             />
           )}
           {sheet === 'starts' && <Offers form={form} set={change} close={close} />}
-          {sheet === 'version' && <CoverageInfo coverage={coverage} />}
+          {sheet === 'version' && (
+            <>
+              <PersonalArtSettings />
+              <CoverageInfo coverage={coverage} />
+            </>
+          )}
           {sheet === 'trade' && (
             <Trade
               form={form}

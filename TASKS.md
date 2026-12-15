@@ -1,6 +1,6 @@
 # Backlog de execução
 
-Referência de 14/12/2026. Cada linha DONE indica o aceite do recorte descrito. O escopo global permanece o de [REQUIREMENTS.md](docs/REQUIREMENTS.md). Os 367 registros sem caso verificado em [missingCases](data/normalized/coverage.json) e os pares condicionais ainda sem teste continuam no trabalho ativo. Para priorização por família, use [ITEMS_MATRIX](docs/ITEMS_MATRIX.md). Os bloqueios externos estão detalhados em [KNOWN_ISSUES](docs/KNOWN_ISSUES.md).
+Referência de 15/12/2026 UTC. Cada linha DONE indica o aceite do recorte descrito. O escopo global permanece o de [REQUIREMENTS.md](docs/REQUIREMENTS.md). Os 367 registros sem caso verificado em [missingCases](data/normalized/coverage.json) e os pares condicionais ainda sem teste continuam no trabalho ativo. Para priorização por família, use [ITEMS_MATRIX](docs/ITEMS_MATRIX.md). Os bloqueios externos estão detalhados em [KNOWN_ISSUES](docs/KNOWN_ISSUES.md).
 
 | ID | Dono | Prioridade | Depende de | Status | Critério de aceite |
 |---|---|---|---|---|---|
@@ -28,6 +28,9 @@ Referência de 14/12/2026. Cada linha DONE indica o aceite do recorte descrito. 
 | FIN-003 | Mercado e interface | P0 | FIN-001 | DONE | Cotação manual por compra, estoque, identidade da oferta e custo da tentativa |
 | UX-004 | Interface | P1 | CORE-007 | DONE | Pesquisa por fragmentos, restrições de linha, retomada de ofertas e identificação de arte ausente |
 | QA-004 | QA e revisão | P0 | CORE-007, FIN-003 | DONE | [Doze entradas do cetro e outras classes](docs/agents/CRAFT_REVIEW.md), migração de sessões e execução em Chromium |
+| ART-001 | Dados e interface | P1 | UX-004 | DONE | [Referências por ID](docs/ICONS.md), prioridade para os dois cetros, botas e oito materiais, consentimento e fallback |
+| FIN-004 | Mercado | P1 | FIN-003 | DONE | [Cotação automática](docs/MARKET.md) por anúncios comparáveis importados ou feed autorizado, validade e recálculo |
+| CORE-008 | Motor e matemática | P1 | CORE-007 | DONE | [Estimar primeiras revelações](docs/research/REVEAL.md) por trios comparáveis com intervalo e deduplicação |
 
 ## Trabalho restante por dependência
 
@@ -40,7 +43,7 @@ Referência de 14/12/2026. Cada linha DONE indica o aceite do recorte descrito. 
 | CORE-003 | Domínio | P0 | RES-002 | IN_PROGRESS | Completar Runeforging, Castle, Temple, Alloys, sistemas de classe, encontros e demais famílias da matriz |
 | CORE-004 | Domínio | P0 | RES-002, DATA-004 | IN_PROGRESS | Exceções de únicos, qualidade, Infusers, Essences, Omens e resultados exclusivos do Well |
 | OPT-002 | Otimização | P1 | CORE-002 | IN_PROGRESS | Comparar vantagens de ilvl, busca reversa por bloqueadores, dominância e alternativas em grafos maiores |
-| ART-001 | Dados e interface | P1 | UX-004 | BLOCKED | Obter pacote autorizado e validar imagens reais do [manifesto](docs/ICONS.md) em desktop e celular |
+| ART-002 | Dados e interface | P1 | ART-001 | IN_PROGRESS | Conferir disponibilidade real das gemas resolvidas sob demanda e permissões antes de uso público |
 | RES-007 | Pesquisa | P1 | CORE-007 | BLOCKED | Verificar distribuição conjunta das ofertas do Well, opções exclusivas e renovação por Echoes |
 | FIN-002 | Mercado | P1 | FIN-001 | BLOCKED | Obter fonte documentada e permitida de ofertas completas, preço de venda, disponibilidade e liquidez |
 | WEB-002 | Frontend | P1 | WEB-001 | IN_PROGRESS | Completar tradução e parser de textos compostos, variantes, navegação acessível e aparelhos reais |

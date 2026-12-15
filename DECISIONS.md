@@ -21,3 +21,9 @@
 - ADR 15. Separar caminhos até uma observação do grafo numérico. A reserva de vaga e o custo da aplicação são conhecidos. A geração de ofertas do Well e os sorteios sem pesos completos não recebem chances artificiais. A confirmação usa o servidor e o estado recebido do jogador.
 - ADR 16. Preservar origem confirmada, categoria, lado, valores e fratura como dimensões independentes. Uma linha antiga sem origem é desconhecida. Diferenciar estoque de preço e vincular uma oferta específica à peça e ao mercado. Exigir nova conferência para chaves por posição.
 - ADR 17. Relacionar arte por ID e variante, com manifesto e hash de arquivo autorizado. Usar identificação neutra até obter a imagem correta com permissão verificável.
+
+## 2026-12-15 UTC
+
+- ADR 18. Distinguir URLs confirmadas por ID e variante de páginas candidatas. Para as gemas sem imagem fixa, conferir a página individual apenas quando o usuário permitir a fonte e selecionar a gema. Não copiar o catálogo de imagens.
+- ADR 19. Calcular a mediana dos menores preços por vendedor para bases comparáveis. Exigir pelo menos três vendedores, no máximo 30 minutos de idade e razão de até dois entre extremos. Esses cortes são escolhas conservadoras do projeto. Manter o feed opcional, o ajuste do jogador prioritário e o histórico de estimativas separado das preferências.
+- ADR 20. Contar uma tentativa por primeira revelação completa do Well. Publicar a frequência observada a partir de 30 tentativas válidas e mostrar intervalo de Wilson de 95%. A coleta local é opcional. Preservar a ausência de distribuição geral, renovação e custo até o acerto no solver.

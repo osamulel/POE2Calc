@@ -1,4 +1,6 @@
-import { observeWell } from './well.js'
+import { purchaseCandidates } from '../crafting-engine/graph.js'
+import { baseQuoteSchema, type BaseQuoteResult } from '../market/listings.js'
+import { measureWell, observeWell } from './well.js'
 import { contextFor, matches } from '../crafting-engine/targets.js'
 import { weightsFor } from '../crafting-engine/natural.js'
 import { validateWell } from '../crafting-engine/desecration.js'
@@ -126,7 +128,11 @@ function rollMethod(id: string) {
   return start < 0 ? undefined : id.slice(start)
 }
 
-export function optimize(request: PlanRequest) {
+// The public request schema is strict. Only the API can attach a snapshot to a job.
+const jobSchema = planSchema.safeExtend({
+  baseQuotes: z.record(z.string(), baseQuoteSchema).optional(),
+})
+export function optimize(request: PlanRequest, baseQuotes?: Record<string, BaseQuoteResult>) {
   manualPricesSchema.parse(request.prices)
   const catalog = getCatalog()
   const result = buildGraph(request, catalog)
@@ -298,6 +304,7 @@ export function optimize(request: PlanRequest) {
     patch: version.patch,
     league: version.league,
     recipes: distinct,
+    ...(baseQuotes && { baseQuotes }),
     missingPrices,
     priceInputs: [...resources.values()],
     minimumLevel,
@@ -333,12 +340,32 @@ export function service(operation: string, input: unknown): unknown {
       const c = getCatalog()
       return { errors: [...validateItem(item, c), ...validateWell(item, c)] }
     }
+    case 'wellEstimate':
+      return measureWell(input, getCatalog(), version.patch)
+    case 'purchaseCandidates':
+      return purchaseCandidates(planSchema.parse(input), getCatalog())
     case 'well':
       return observeWell(input, getCatalog())
     case 'baseSearch':
       return baseSearch(baseSearchSchema.parse(input))
-    case 'optimize':
-      return optimize(planSchema.parse(input))
+    case 'optimize': {
+      const { baseQuotes, ...request } = jobSchema.parse(input)
+      const now = Date.now()
+      for (const [id, quote] of Object.entries(baseQuotes ?? {})) {
+        if (request.prices[id] != null || quote.status !== 'estimated' || quote.ex == null) continue
+        if (
+          !quote.expiresAt ||
+          Date.parse(quote.expiresAt) <= now ||
+          !quote.updatedAt ||
+          Date.parse(quote.updatedAt) > now
+        ) {
+          quote.ex = null
+          quote.status = 'unavailable'
+          quote.warnings.push('Cotação fora da validade no início do cálculo. Recalcule para atualizar.')
+        } else request.prices[id] = quote.ex
+      }
+      return optimize(request, baseQuotes)
+    }
     case 'advance': {
       const { recipe, stepId, outcomeId, budget } = z
         .object({

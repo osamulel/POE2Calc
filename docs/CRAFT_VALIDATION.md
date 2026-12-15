@@ -4,7 +4,17 @@ A regressão do Rattling Sceptre passou de **0 para 12 de 12 entradas com a opç
 
 [Revisão independente e matriz de cenários](agents/CRAFT_REVIEW.md) · [Entradas, estados e alternativas antes e depois](agents/craft-sceptre.json) · [Matriz por ação e classe](ITEMS_MATRIX.md) · [Aceite](ACCEPTANCE.md)
 
-## Escopo e reprodução
+## Nova validação em 15/12/2026 UTC
+
+O ponto de partida foi `95ac6da` na `main`. O GPT Astra e seis agentes revisaram arte, fontes, preços, registro das ofertas e testes. Mantivemos o catálogo e os pesos anteriores. Os preços e trios de teste são sintéticos. A decisão do jogador e a disponibilidade ao vivo de uma oferta continuam independentes da estimativa.
+
+- **Compra e orçamento.** O [fluxo do cetro](../tests/e2e/empirico.spec.ts) usa três ofertas de 9, 10 e 11 ex de vendedores distintos para a base mágica +3 iLvl 60. A mediana de 10 ex, a essência de 6,75 ex e os 2 ex da aplicação deixam 21,25 ex de 40. A taxa de 1 ex leva o total gasto a 19,75 ex. Retomar a prévia preserva saldo e uma única observação. O [teste de API](../tests/api/base-quote.test.ts) confere ainda o caso iLvl 55 com um feed simulado e uma alteração manual da cotação. Repetimos a cotação local com Crude Bow e Rough Greaves normais no iLvl 60, sem afixos, qualidade ou encaixes. Para os mesmos preços de teste o cliente reconheceu três vendedores em cada caso e calculou 10 ex.
+- **Well.** A mesma tela permite avaliar um arquivo separado. Com 12 sucessos em 30 primeiras ofertas, o resultado sintético é 40%, intervalo de 24,59% a 57,68%. O [controle matemático](../tests/crafting/well-estimate.test.ts) usa bisseção independente. [Arco e botas](../tests/crafting/well-eligibility.test.ts) exercitam o lado Dextral e materiais distintos, com 9 acertos em 30 trios de teste. O servidor verificou o fluxo com 120 ofertas e recusou troca de patch. Essas taxas não são medições do jogo.
+- **Arte.** As [capturas e fontes](ICONS.md) documentam a inspeção das imagens reais nos dois tamanhos de tela e a consulta de uma gema selecionada. As falhas de rede, a troca de base e o consentimento são exercitados no [Chromium](../tests/e2e/icons.spec.ts).
+
+**Resultado da rodada.** O build de produção passou nos 19 fluxos em Chromium em 2,3 minutos com `ICON_SCREENSHOTS=1`, incluindo dois testes adicionais com as imagens das CDNs. O Chromium usou um perfil temporário com a autoridade certificadora do ambiente, mantendo HTTPS verificado. A suíte Vitest passou com 410 testes em 40 arquivos, PostgreSQL 17 e Redis 7. Conferimos ainda validação do catálogo, pesos, ações naturais, pesquisa, cobertura, três testes Python de arte, os 11 hashes e dimensões, ESLint, TypeScript, benchmark, smoke e a configuração do Compose. Os testes de interface usaram o servidor Next de produção e a API local. Não houve acesso à conta do jogo.
+
+## Escopo e reprodução da rodada de 14/12
 
 O checkout existente passou para `main` com rastreamento de `origin/main`. O comando `git pull --ff-only origin main` confirmou `8cc61b6`. A única diferença desde `00e2468` era o [pedido de melhorias](PROMPT-MELHORIAS-CRAFT.md). A revisão de QA executou uma cópia isolada do código anterior. A coordenação integrou os contratos, o grafo, as receitas, a API e o assistente. Seis agentes GPT Astra dividiram mecânicas, domínio e importação, mercado, busca, ícones e revisão independente.
 
@@ -41,7 +51,7 @@ Na [captura do navegador](ux/well-cetro.png), só a Preserved recebeu cotação 
 | Mercado | O antigo texto de disponibilidade confundia a compra com seu efeito. Agora há cotação manual na etapa, conferência do item, estoque por identidade, gastos da tentativa e bloqueio de saldo. Ofertas antigas por posição pedem reconfirmação. | [Identidade](../packages/crafting-engine/acquisition.ts), [conferência](../packages/market/acquisition.ts), [cotação](../apps/web/components/base-quote.tsx), [testes](../tests/market/acquisition.test.ts). |
 | Pesquisa | A substring contínua não encontrava fragmentos invertidos. Agora todos os termos precisam aparecer no mesmo candidato. A ordenação prioriza o campo exato, a frase e os fragmentos, nessa ordem. | [Busca](../apps/web/lib/modifiers.ts), [testes de termos](../apps/web/lib/modifiers.test.ts), [edição por teclado](../tests/e2e/busca.spec.ts). |
 | Origem e estado | O nome do bônus não comprova procedência. O texto original, valores, origem e fratura sobrevivem à importação, ao histórico e às decisões. Uma linha híbrida ocupa uma única vaga. | [Modelo](DOMAIN_MODEL.md), [parser](../packages/item-parser/modifiers.ts), [metas](../packages/crafting-engine/targets.ts), [casos de origem](../tests/integration/origins.test.ts). |
-| Arte | Ilustrações de categoria podiam representar outra peça. O manifesto associa IDs e variantes a 1.899 caminhos distintos. Há 2.829 IDs mapeados, 2.829 imagens ausentes e zero ambiguidades. O nome e um símbolo neutro permanecem visíveis. | [Importador](../scripts/icons/import_icons.py), [componente](../apps/web/components/item-art.tsx), [direitos e capturas](ICONS.md). O aceite de imagens reais está pendente. |
+| Arte | Ilustrações de categoria podiam representar outra peça. O manifesto associa IDs e variantes a 1.899 caminhos distintos. Na revisão inicial havia 2.829 IDs mapeados, 2.829 imagens ausentes e zero ambiguidades. O nome e um símbolo neutro permanecem visíveis. | [Importador](../scripts/icons/import_icons.py), [componente](../apps/web/components/item-art.tsx), [direitos e capturas](ICONS.md). Consulte a revisão de 15/12 acima. |
 
 ## Outras classes e recuperação
 
@@ -54,7 +64,7 @@ Na [captura do navegador](ux/well-cetro.png), só a Preserved recebeu cotação 
 
 A [evidência de Necromancy](../tests/integration/validated-necromancy.json) marca oito pares até a linha oculta. Cinco já tinham evidência. A cobertura passou de 3.549 para **3.552 pares verificados em 488 das 865 ações**. Restam 367 ações sem cenário verificado e 10 indisponíveis. A matriz não afirma cobertura integral de interações.
 
-O guia usa uma preparação determinística por variante e lado até uma observação que possa resolver as condições restantes. Se uma etapa aleatória anteceder essa preparação, replaneje com o resultado observado. Uma rolagem com pesos incompletos pode aparecer como guia separado mesmo que outra base tenha uma estratégia estimável. A geração conjunta de ofertas, as linhas exclusivas sem equivalência e a renovação por Abyssal Echoes permanecem em aberto. O [mercado](MARKET.md) não fornece ofertas detalhadas autorizadas de peças preparadas. A [arte real](ICONS.md) depende de autorização e arquivos verificados.
+O guia usa uma preparação determinística por variante e lado até uma observação que possa resolver as condições restantes. Se uma etapa aleatória anteceder essa preparação, replaneje com o resultado observado. Uma rolagem com pesos incompletos pode aparecer como guia separado mesmo que outra base tenha uma estratégia estimável. A geração conjunta de ofertas, as linhas exclusivas sem equivalência e a renovação por Abyssal Echoes permanecem em aberto. A [cotação de bases](MARKET.md) depende de anúncios informados ou de um provedor configurado. A [arte](ICONS.md) usa referências externas com controles de privacidade.
 
 ## Como reproduzir a validação
 
@@ -79,12 +89,12 @@ pnpm lint
 pnpm test
 pnpm benchmark
 pnpm build
-CRAFT_SCREENSHOTS=1 pnpm test:e2e
+ICON_SCREENSHOTS=1 pnpm test:e2e
 pnpm smoke http://127.0.0.1:3000
 ```
 
-A validação de catálogo e pesos passou com sete testes Python. O ensaio de adições naturais manteve 291 de 552 combinações com distribuição estimável. O teste separado do importador de arte verificou arquivos sintéticos, colisões e cache. TypeScript, ESLint, **381 testes em 32 arquivos** sem omissões, build e smoke local passaram. Os dois testes HTTP que incluem inicialização de uma thread usaram limite de 30 segundos após excederem o padrão de 5 segundos sob carga. O tempo limite do produto não foi alterado.
+Na rodada de 14/12, a validação de catálogo e pesos passou com sete testes Python. O ensaio de adições naturais manteve 291 de 552 combinações com distribuição estimável. O teste separado do importador de arte verificou arquivos sintéticos, colisões e cache. TypeScript, ESLint, **381 testes em 32 arquivos** sem omissões, build e smoke local passaram. Os dois testes HTTP que incluem inicialização de uma thread usaram limite de 30 segundos após excederem o padrão de 5 segundos sob carga. O tempo limite do produto não foi alterado.
 
-A execução completa no build de produção passou nos **15 fluxos do Chromium em 1,9 min**. O Playwright iniciou web e API locais com mercado externo desativado. Conferimos a comparação de rotas a 1.440 px e as três escolhas a 390 px. A [grade de revisão](ICONS.md) documenta separadamente a falta de arte a 1.280 e 390 px. As verificações não incluem aparelhos físicos. A sessão antiga é inserida no IndexedDB apenas no navegador de teste. O catálogo, a validação, o planejamento e a confirmação usam a aplicação.
+A execução completa no build de produção passou nos **15 fluxos do Chromium em 1,9 min**. O Playwright iniciou web e API locais com mercado externo desativado. Conferimos a comparação de rotas a 1.440 px e as três escolhas a 390 px. A [grade de revisão](ICONS.md) foi atualizada em 15/12 com as imagens reais a 1.280 e 390 px. As verificações não incluem aparelhos físicos. A sessão antiga é inserida no IndexedDB apenas no navegador de teste. O catálogo, a validação, o planejamento e a confirmação usam a aplicação.
 
 A [comparação de desempenho](PERFORMANCE.md#comparação-da-integração-de-craft-em-14122026) inclui as mesmas consultas nas duas revisões. A resposta de seis metas das botas passou de 1,52 para 3,23 MB sem compressão. A cobertura da busca continua explicitamente parcial nesse cenário.

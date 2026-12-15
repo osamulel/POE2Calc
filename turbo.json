@@ -4,7 +4,7 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"],
-      "env": ["API_ORIGIN"]
+      "env": ["API_ORIGIN", "NEXT_PUBLIC_ITEM_ART"]
     },
     "dev": {
       "cache": false,
@@ -25,6 +25,8 @@
     "NODE_OPTIONS",
     "NEXT_TELEMETRY_DISABLED",
     "MARKET_*",
+    "NEXT_PUBLIC_ITEM_ART",
+    "BASE_LISTINGS_URL",
     "POE_*",
     "HTTP_PROXY",
     "HTTPS_PROXY",

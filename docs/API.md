@@ -44,8 +44,10 @@ Todos os caminhos da tabela têm prefixo `/api`. A notação `{id}` representa U
 | GET `/items/bases` | Filtros de página | Bases, propriedades e requisitos |
 | GET `/items/modifiers` | Filtros de página | Grupos, tags e tiers com pesos possivelmente nulos |
 | GET `/crafting/actions` | Filtros de página | Inventário de ações sem `baseId`, propriedades específicas quando a base é informada |
+| POST `/items/gem-art` | `{id}` com ID Metadata da gema | URL de inventário verificada ou `null` em `url`. [Escopo e limites](ICONS.md#gemas-selecionadas) |
 | POST `/items/parse` | `{text}` de até 65.536 caracteres | `item`, `choices`, `warnings` e linhas sem correspondência em `unresolved` |
 | POST `/items/validate` | `{item}` | Erros de compatibilidade em `errors` |
+| POST `/crafting/well/estimate` | `{request, actionId, observations}` | Acertos, amostra, exclusões, frequência condicional e intervalo de Wilson |
 | POST `/crafting/validate` | `{request,actionId,stateId?,seed?}` | `valid`, `errors` e detalhes de ação válida |
 | POST `/crafting/simulate` | Mesmo formato | Um resultado de ação, estado, item, probabilidade e descrição |
 | POST `/crafting/well` | `{request,options?,fee?,choice?}` | Candidatos, prévia das três decisões ou confirmação de uma oferta observada |
@@ -56,6 +58,7 @@ Todos os caminhos da tabela têm prefixo `/api`. A notação `{id}` representa U
 | DELETE `/planning/jobs/{id}` | Mesmo ID | Cancelamento do trabalho pendente ou estado atual quando já finalizado |
 | GET `/planning/results/{id}` | Mesmo ID | Resultado do planejamento com as receitas encontradas, auditoria e avisos |
 | GET `/market/prices` | — | Unidade, preços, detalhes de conversão, fonte, datas e avisos |
+| POST `/market/base-quote` | `{item, imported?}` | Estimativa por ofertas comparáveis do feed ou de uma captura local |
 | POST `/market/base-search` | Filtros do schema em `packages/market/search.ts` | Link para a liga e filtros a aplicar manualmente |
 | GET `/recipes/{id}` | ID da receita | Política, etapas, métricas e compras |
 | POST `/recipes/{id}/advance` | `{stepId,outcomeId,budget}` com saldo obrigatório no modo `chance` | Decisão e novo estado conforme a política e o orçamento informado |
@@ -113,3 +116,13 @@ A tela de importação transmite os campos de [itemSchema](../packages/contracts
 | Fraturar | `item.desecration="none"` e quatro ou mais afixos naturais reconhecidos, com o alvo `fractured` de valor textual `true` |
 
 `GET /api/game/coverage` contém `evidence` quando existe um relatório compatível. Os totais de ações com tutorial, ações verificadas e pares verificados têm denominadores distintos. A aplicação usa o catálogo de referência e somente o resumo da matriz. Para gerar novamente, use `pnpm data:coverage` e reinicie a API e os workers.
+
+## Ofertas de bases e primeiras revelações
+
+`POST /api/market/base-quote` exige o item exato da etapa de compra. O [formato de captura](MARKET.md#configuração-e-formato) em `imported` substitui a consulta ao feed nesta chamada. A resposta inclui `status`, `source`, `method`, `sample`, `min`, `max`, `ex`, `updatedAt`, `expiresAt` e `warnings`. Se a cotação for inviável, `ex` fica nulo. A rota rejeita URL enviada pelo cliente.
+
+Com o feed configurado, `optimize` e `recalculate` usam uma captura para até 96 entradas de compra alternadas entre as bases pesquisadas. O resultado inclui `baseQuotes` por ID de recurso consultado. A API reserva esse campo para a comunicação com o worker. O pedido público continua aceitando preços explícitos em `prices`. A validade do feed é conferida novamente ao iniciar o cálculo. Os preços locais que o jogador aplicou entram em `prices` após validação da idade no navegador.
+
+`POST /api/crafting/well/estimate` recebe o pedido com a peça `hidden` do último passo guiado e o respectivo `actionId`. Cada elemento de `observations` traz `id` estável por aplicação, `patch`, `actionId`, `firstReveal` booleano e a peça `item` em estado `offered` devolvida pela prévia de `/crafting/well`. Limite de 120 entradas, com o mesmo teto de 256 KiB por solicitação. O servidor valida a ação e reavalia cada trio para as metas do pedido. A amostra fica fora da fila e do armazenamento do servidor.
+
+A resposta contém `status`, `attempts`, `hits`, `excluded`, `probability`, `lower` e `upper`. O intervalo e a frequência usam escala de 0 a 1. Sem observações comparáveis, os três valores são nulos. A frequência permanece nula abaixo de 30 trios. Consulte a [metodologia](research/REVEAL.md#contrato-seleção-e-incerteza) antes de interpretar os números.

@@ -264,6 +264,9 @@ export function Configure({
         </div>
         <aside>
           <Preview {...{ base, form, targets, loading }} />
+          <button className="textbtn my-2" onClick={() => show('version')}>
+            Configurar imagens dos itens
+          </button>
           <Button
             className="cta"
             onClick={run}

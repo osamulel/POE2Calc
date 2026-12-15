@@ -97,6 +97,7 @@ const responses: Record<string, unknown> = {
     },
     'incomplete',
   ),
+  '/api/items/gem-art': body({ url: { type: 'string', nullable: true } }, 'url'),
   '/api/items/parse': body(
     { item: state, choices: objects, warnings: strings, unresolved: strings },
     'item',
@@ -111,6 +112,27 @@ const responses: Record<string, unknown> = {
     remaining: { type: 'number' },
     complete: { type: 'boolean' },
   }),
+  '/api/crafting/well/estimate': body(
+    {
+      status: { type: 'string', enum: ['estimated', 'insufficient'] },
+      hits: { type: 'integer' },
+      attempts: { type: 'integer' },
+      excluded: { type: 'integer' },
+      ...Object.fromEntries(
+        ['lower', 'upper', 'probability'].map((k) => [
+          k,
+          { type: 'number', minimum: 0, maximum: 1, nullable: true },
+        ]),
+      ),
+    },
+    'status',
+    'attempts',
+    'hits',
+    'probability',
+    'lower',
+    'upper',
+    'excluded',
+  ),
   '/api/crafting/validate': body(
     { valid: { type: 'boolean' }, errors: strings, action: state, observation: { type: 'boolean' } },
     'valid',
@@ -140,6 +162,23 @@ const responses: Record<string, unknown> = {
     'prices',
     'warnings',
   ),
+  '/api/market/base-quote': body(
+    {
+      source: text,
+      method: text,
+      warnings: strings,
+      sample: { type: 'integer' },
+      status: { type: 'string', enum: ['estimated', 'unavailable', 'insufficient', 'conflict'] },
+      updatedAt: { type: 'string', nullable: true },
+      expiresAt: { type: 'string', nullable: true },
+      ...Object.fromEntries(['min', 'max', 'ex'].map((k) => [k, { type: 'number', nullable: true }])),
+    },
+    'source',
+    'status',
+    'ex',
+    'sample',
+    'warnings',
+  ),
   '/api/market/base-search': body(
     { league: text, url: { type: 'string', nullable: true }, filters: strings, warnings: strings },
     'filters',
@@ -154,6 +193,7 @@ const responses: Record<string, unknown> = {
       missingPrices: strings,
       audit: objects,
       priceInputs: objects,
+      baseQuotes: { type: 'object' },
       statesEvaluated: { type: 'integer' },
       minimumLevel: { type: 'integer', nullable: true },
       recommendedLevel: { type: 'integer', nullable: true },

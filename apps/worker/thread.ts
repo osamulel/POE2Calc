@@ -2,7 +2,8 @@ import type { StoredResult } from '../../packages/database/index.js'
 import { Worker } from 'node:worker_threads'
 import { Cancelled, Full, InvalidInput, limits, type Planner } from './model.js'
 
-type Operation = 'optimize' | 'validateAction' | 'simulate' | 'parse'
+type Operation =
+  'wellEstimate' | 'purchaseCandidates' | 'optimize' | 'validateAction' | 'simulate' | 'parse'
 const idle = new Set<Worker>()
 
 // O catálogo pertence ao processo da thread. Reutilize apenas após a resposta

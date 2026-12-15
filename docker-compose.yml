@@ -72,6 +72,8 @@ services:
     environment:
       <<: *runtime
       MARKET_DISABLED: ${MARKET_DISABLED:-0}
+      NEXT_PUBLIC_ITEM_ART: ${NEXT_PUBLIC_ITEM_ART:-on}
+      BASE_LISTINGS_URL: ${BASE_LISTINGS_URL:-}
     depends_on: *after-init
     healthcheck:
       <<: *health
@@ -83,6 +85,8 @@ services:
     build:
       <<: *build
       target: web
+      args:
+        NEXT_PUBLIC_ITEM_ART: ${NEXT_PUBLIC_ITEM_ART:-on}
     ports:
       - '127.0.0.1:${WEB_PORT:-3000}:3000'
     depends_on:

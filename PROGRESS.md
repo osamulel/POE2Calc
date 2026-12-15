@@ -1,10 +1,20 @@
-# Estado do projeto em 14/12/2026
+# Estado do projeto em 15/12/2026 UTC
 
 **Versão funcional 0.2.0 com aceite parcial.** A [revisão dos 63 critérios](docs/ACCEPTANCE.md) registra 33 atendidos, 29 parciais e um sem demonstração universal de ponta a ponta. Esses critérios têm pesos distintos. O resultado não é um percentual de conclusão do produto. O código é compartilhado no [repositório privado](https://github.com/osamulel/POE2Calc). Não há site público nem contratação de serviços nesta entrega.
 
 ## Última rodada
 
-A [integração de craft](docs/CRAFT_VALIDATION.md) acrescentou rotas guiadas antes da poda, observações no Well, cotação por peça, pesquisa por fragmentos, origem e fratura, migração de ofertas e um manifesto de arte. A [revisão independente](docs/agents/CRAFT_REVIEW.md) confirmou o Rattling Sceptre iLvl 60 com três metas e cenários de arco, botas, luvas e anel. Permanecem abertas as distribuições de ofertas, a consulta automática de bases e a autorização das imagens.
+A [validação de craft](docs/CRAFT_VALIDATION.md#nova-validação-em-15122026-utc) inclui três avanços sobre a revisão `95ac6da`.
+
+- **Imagens.** O catálogo tem 642 referências oficiais e 1.417 opcionais do PoE2DB. As outras 770 gemas têm uma página identificada e consulta da imagem de inventário sob demanda. Foram conferidos os 11 itens prioritários em desktop e celular e duas páginas de gemas. Veja [fontes, capturas e limites](docs/ICONS.md).
+- **Preço de aquisição.** O [cálculo por anúncios](docs/MARKET.md) aceita capturas locais ou um feed HTTPS configurado na API. Pelo menos três vendedores distintos, dados de até 30 minutos e razão de até 2 entre extremos. O ajuste manual prevalece. Nenhum provedor contínuo de anúncios de PoE 2 foi habilitado por padrão.
+- **Well.** O [histórico opcional](docs/research/REVEAL.md) usa ofertas completas sem renovação. Com pelo menos 30 tentativas válidas calcula a frequência de completar as metas e mostra o intervalo de Wilson. Sem amostra do patch, o cetro segue com chance desconhecida no modelo do jogo. O histórico pessoal não altera o ranking.
+
+A suíte passou em **410 testes de 40 arquivos** com PostgreSQL 17 e Redis 7 isolados. O Chromium passou nos 19 fluxos do build de produção em 2,3 minutos, incluindo as verificações de rede de imagens. Passaram também as verificações de catálogo e pesquisa, pesos, cobertura, importação de arte, TypeScript, ESLint, benchmark, build e smoke local. Não houve publicação de site.
+
+## Integração anterior de 14/12/2026
+
+A [integração de craft](docs/CRAFT_VALIDATION.md) acrescentou rotas guiadas antes da poda, observações no Well, cotação por peça, pesquisa por fragmentos, origem e fratura, migração de ofertas e um manifesto de arte. A [revisão independente](docs/agents/CRAFT_REVIEW.md) confirmou o Rattling Sceptre iLvl 60 com três metas e cenários de arco, botas, luvas e anel. Essas entregas deram origem à rodada de 15/12 sobre ofertas e imagens.
 
 Os 381 testes Vitest em 32 arquivos passaram com PostgreSQL 17 e Redis 7 isolados. Os 15 fluxos do Chromium passaram no build de produção local. A suíte do catálogo, a matriz regenerada, o importador de arte, o lint, o TypeScript, o build e a verificação local passaram. Veja a [comparação de desempenho](docs/PERFORMANCE.md#comparação-da-integração-de-craft-em-14122026).
 

@@ -12,6 +12,7 @@ data/*
 !data/normalized
 data/normalized/*
 !data/normalized/coverage.json
+!data/normalized/gem-pages.json
 **/node_modules
 **/.next
 **/.turbo

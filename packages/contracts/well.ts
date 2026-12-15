@@ -2,7 +2,8 @@ import { z } from 'zod'
 import { itemSchema, planSchema } from './schema.js'
 import { desecrate, validateWell, wellCandidates } from '../crafting-engine/desecration.js'
 import { achieved, contextFor, matches, properties, validateItem } from '../crafting-engine/targets.js'
-import type { Catalog, Item } from '../domain/index.js'
+import { estimateWell } from '../crafting-engine/well-estimate.js'
+import type { Catalog, Item, PlanRequest } from '../domain/index.js'
 
 export const wellSchema = z.strictObject({
   request: planSchema,
@@ -11,12 +12,27 @@ export const wellSchema = z.strictObject({
   choice: z.number().int().min(0).max(2).optional(),
 })
 
-/** Os três resultados vêm da observação. A confirmação usa a transição do motor. */
-export function observeWell(input: unknown, catalog: Catalog) {
-  const { request, options, fee, choice } = wellSchema.parse(input)
-  const current = request.item
-  if (!current || (current.desecration !== 'hidden' && current.desecration !== 'offered'))
-    throw new Error('O Well exige uma linha oculta ou três ofertas já registradas.')
+const id = z.string().trim().min(1).max(200)
+export const wellEstimateSchema = z.strictObject({
+  request: planSchema.refine(
+    (r) => r.item?.desecration === 'hidden',
+    'A estimativa exige uma linha oculta.',
+  ),
+  actionId: id,
+  observations: z
+    .array(
+      z.strictObject({
+        id,
+        actionId: id,
+        patch: id,
+        firstReveal: z.boolean(),
+        item: itemSchema,
+      }),
+    )
+    .max(120),
+})
+
+function wellContext(request: PlanRequest, current: Item, catalog: Catalog) {
   const errors = [...validateItem(current, catalog), ...validateWell(current, catalog)]
   if (errors.length) throw new Error(errors.join(' '))
   const base = catalog.bases.find((b) => b.id === current.baseId)!
@@ -27,6 +43,34 @@ export function observeWell(input: unknown, catalog: Catalog) {
     request.goals.some((g) => !ctx.modifiers.has(g.id) && !properties.has(g.id))
   )
     throw new Error('Meta incompatível com a base.')
+  return ctx
+}
+
+/** Replays only the proposed bone and Omen. Never derives odds from the submitted action name. */
+export function measureWell(input: unknown, catalog: Catalog, patch: string) {
+  const { request, actionId, observations } = wellEstimateSchema.parse(input)
+  const hidden = request.item!
+  const ctx = wellContext(request, hidden, catalog)
+  const { unknownAffixes: _, desecrationSide: side, desecrationMinLevel: minimum, ...prior } = hidden
+  const actions = desecrate({ ...prior, desecration: 'none' }, ctx, () => {})
+  const result = actions.find((a) => a.id === actionId)?.outcomes[0]?.item
+  if (
+    !side ||
+    result?.desecration !== 'hidden' ||
+    result.desecrationSide !== side ||
+    result.desecrationMinLevel !== minimum
+  )
+    throw new Error('O material e o Omen não correspondem à linha oculta e às metas.')
+  return estimateWell(ctx, hidden, actionId, patch, observations)
+}
+
+/** Os três resultados vêm da observação. A confirmação usa a transição do motor. */
+export function observeWell(input: unknown, catalog: Catalog) {
+  const { request, options, fee, choice } = wellSchema.parse(input)
+  const current = request.item
+  if (!current || (current.desecration !== 'hidden' && current.desecration !== 'offered'))
+    throw new Error('O Well exige uma linha oculta ou três ofertas já registradas.')
+  const ctx = wellContext(request, current, catalog)
   if (current.desecration === 'hidden' && !options && choice == null && fee == null) {
     const candidates = wellCandidates(current, catalog)
     if (!candidates.length) throw new Error('Sem opções verificáveis para este item, nível e lado.')
